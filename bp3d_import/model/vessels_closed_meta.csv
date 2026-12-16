@@ -2854,1015 +2854,1164 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label
 2853,1,bp3d,systemic,FJ3659,3196,1.35,0.92,
 2854,1,bp3d,systemic,FJ3659,3197,1.35,1.83,
 2855,1,bp3d,systemic,FJ3659,3198,1.35,2.76,
-2856,0,bp3d,pulmonary,FJ2982,2090,0.37,1.41,
-2857,1,bp3d,systemic,FJ2201,1092,0.94,0.83,
-2858,0,bp3d,systemic,FJ3620,3013,0.23,0.97,
-2859,1,bp3d,systemic,FJ2217,1143,0.64,1.13,
-2860,0,bp3d,systemic,FJ1716,168,0.25,2.06,
-2861,1,bp3d,pulmonary,FJ3041,2189,0.42,1.25,
-2862,1,bp3d,pulmonary,FJ2936,2007,0.36,0.98,
-2863,1,bp3d,pulmonary,FJ3059,2213,0.31,3.56,
-2864,1,bp3d,pulmonary,FJ3064,2218,0.26,0.77,
-2865,1,bp3d,systemic,FJ2217,1146,0.64,1.63,
-2866,0,bp3d,pulmonary,FJ2908,1958,0.36,0.97,
-2867,1,bp3d,systemic,FJ1981,383,0.36,0.98,
-2868,0,bp3d,pulmonary,FJ2983,2092,0.4,2.25,
-2869,0,bp3d,pulmonary,FJ2982,2091,0.37,2.83,
-2870,1,bp3d,portal,FJ3647,3146,0.55,1.17,
-2871,1,bp3d,systemic,FJ2270,1313,0.74,1.11,
-2872,1,bp3d,systemic,FJ2118,711,0.6,2.18,
-2873,1,bp3d,pulmonary,FJ2959,2041,0.27,1.29,
-2874,0,bp3d,pulmonary,FJ2884,1916,0.46,1.68,
-2875,0,bridge,pulmonary,,,0.33,0.1,
-2876,1,bp3d,systemic,FJ2188,1005,0.84,0.84,
-2877,1,bridge,systemic,,,0.17,0.1,
-2878,1,bp3d,systemic,FJ2269,1309,0.64,0.86,
-2879,1,bridge,systemic,,,0.59,0.11,
-2880,1,bp3d,pulmonary,FJ2936,2008,0.36,1.61,
-2881,1,bridge,pulmonary,,,0.36,0.11,
-2882,1,bp3d,systemic,FJ2269,1306,0.64,1.44,
-2883,1,bridge,systemic,,,0.39,0.11,
-2884,1,bp3d,pulmonary,FJ3062,2216,0.2,1.99,
-2885,1,bridge,pulmonary,,,0.21,0.11,
-2886,0,bp3d,pulmonary,FJ2881,1910,0.58,2.5,
-2887,0,bridge,pulmonary,,,0.19,0.11,
-2888,1,bp3d,pulmonary,FJ2956,2035,0.31,1.77,
-2889,1,bridge,pulmonary,,,0.2,0.11,
-2890,1,bp3d,systemic,FJ2117,703,0.78,1.65,
-2891,1,bridge,systemic,,,0.24,0.11,
-2892,0,bp3d,pulmonary,FJ3019,2151,1.63,0.78,
-2893,0,bridge,pulmonary,,,0.33,0.12,
-2894,0,bp3d,systemic,FJ2086,629,0.83,2.55,
-2895,0,bridge,systemic,,,0.27,0.12,
-2896,0,bp3d,systemic,FJ2315,1458,0.14,1.49,
-2897,0,bridge,systemic,,,0.54,0.12,
-2898,1,bp3d,pulmonary,FJ3051,2202,0.28,1.73,
-2899,1,bridge,pulmonary,,,0.16,0.12,
-2900,1,bp3d,systemic,FJ2220,1159,0.85,4.4,
-2901,1,bridge,systemic,,,0.34,0.12,
-2902,0,bp3d,systemic,FJ3567,2825,0.82,3.32,
-2903,0,bridge,systemic,,,0.75,0.13,
-2904,0,bp3d,pulmonary,FJ2896,1936,0.62,7.04,
-2905,0,bridge,pulmonary,,,0.32,0.13,
-2906,1,bp3d,systemic,FJ2173,907,0.6,2.15,
-2907,1,bridge,systemic,,,0.55,0.13,
-2908,1,bp3d,systemic,FJ2099,666,0.61,1.67,
-2909,1,bridge,systemic,,,0.7,0.13,
-2910,0,bp3d,systemic,FJ2343,1518,0.14,1.47,
-2911,0,bridge,systemic,,,0.46,0.13,
-2912,1,bp3d,pulmonary,FJ3057,2210,0.17,1.64,
-2913,1,bridge,pulmonary,,,0.22,0.14,
-2914,1,bp3d,pulmonary,FJ2951,2029,0.35,2.11,
-2915,1,bridge,pulmonary,,,0.2,0.14,
-2916,1,bp3d,systemic,FJ3513,2668,0.44,2.33,
-2917,1,bridge,systemic,,,0.24,0.14,
-2918,1,bp3d,systemic,FJ3606,2955,0.43,0.88,
-2919,1,bridge,systemic,,,0.24,0.14,
-2920,1,bp3d,systemic,FJ3587,2890,0.59,2.14,
-2921,1,bridge,systemic,,,0.22,0.14,
-2922,0,bp3d,pulmonary,FJ2997,2113,0.39,2.03,
-2923,0,bridge,pulmonary,,,0.31,0.14,
-2924,0,bp3d,pulmonary,FJ2921,1976,0.55,1.14,
-2925,0,bridge,pulmonary,,,0.34,0.15,
-2926,0,bp3d,pulmonary,FJ2975,2082,0.26,1.48,
-2927,0,bridge,pulmonary,,,0.14,0.15,
-2928,1,bp3d,systemic,FJ2171,892,0.79,1.65,
-2929,1,bridge,systemic,,,0.24,0.16,
-2930,1,bp3d,portal,FJ3641,3118,0.33,3.67,
-2931,1,bridge,portal,,,0.36,0.16,
-2932,1,bp3d,pulmonary,FJ3023,2163,0.23,3.44,
-2933,1,bridge,pulmonary,,,0.17,0.16,
-2934,1,bp3d,portal,FJ3443,2492,0.36,1.91,
-2935,1,bridge,portal,,,0.16,0.18,
-2936,1,bp3d,systemic,FJ3652,3161,0.17,1.18,
-2937,1,bridge,systemic,,,0.11,0.18,
-2938,1,bp3d,systemic,FJ2706,1770,0.07,0.96,
-2939,1,bridge,systemic,,,0.07,0.18,
-2940,1,bp3d,systemic,FJ3451,2514,0.17,3.67,
-2941,1,bridge,systemic,,,0.11,0.19,
-2942,1,bp3d,systemic,FJ2218,1149,0.74,1.1,
-2943,1,bridge,systemic,,,0.34,0.19,
-2944,0,bp3d,systemic,FJ2219,1152,0.63,2.8,
-2945,0,bridge,systemic,,,0.65,0.2,
-2946,0,bp3d,pulmonary,FJ2888,1924,0.38,1.52,
-2947,0,bridge,pulmonary,,,0.13,0.2,
-2948,0,bp3d,systemic,FJ2170,888,0.82,0.93,
-2949,0,bridge,systemic,,,0.32,0.2,
-2950,1,bp3d,pulmonary,FJ3043,2191,0.28,1.11,
-2951,1,bridge,pulmonary,,,0.18,0.21,
-2952,0,bp3d,systemic,FJ2271,1316,0.63,1.46,
-2953,0,bridge,systemic,,,0.65,0.21,
-2954,1,bp3d,pulmonary,FJ3046,2195,0.16,0.79,
-2955,1,bridge,pulmonary,,,0.16,0.21,
-2956,0,bp3d,pulmonary,FJ3002,2120,0.2,1.0,
-2957,0,bridge,pulmonary,,,0.18,0.21,
-2958,1,bp3d,systemic,FJ2665,1720,0.22,1.75,
-2959,1,bridge,systemic,,,0.16,0.22,
-2960,0,bp3d,systemic,FJ3620,3015,0.23,1.13,
-2961,0,bridge,systemic,,,0.19,0.22,
-2962,1,bp3d,pulmonary,FJ2930,1998,0.31,2.99,
-2963,1,bridge,pulmonary,,,0.24,0.22,
-2964,0,bp3d,pulmonary,FJ2898,1940,0.39,0.79,
-2965,0,bridge,pulmonary,,,0.21,0.23,
-2966,0,bp3d,pulmonary,FJ3005,2124,0.37,1.67,
-2967,0,bridge,pulmonary,,,0.18,0.23,
-2968,0,bp3d,systemic,FJ3514,2671,0.26,2.8,
-2969,0,bridge,systemic,,,0.17,0.23,
-2970,0,bp3d,systemic,FJ2714,1777,0.14,0.91,
-2971,0,bridge,systemic,,,0.08,0.23,
-2972,0,bp3d,systemic,FJ2170,888,0.82,2.55,
-2973,0,bridge,systemic,,,0.28,0.23,
-2974,1,bp3d,pulmonary,FJ3028,2169,0.31,2.88,
-2975,1,bridge,pulmonary,,,0.18,0.23,
-2976,0,bp3d,pulmonary,FJ2967,2058,0.4,1.26,
-2977,0,bridge,pulmonary,,,0.25,0.24,
-2978,1,bp3d,pulmonary,FJ3041,2189,0.42,2.74,
-2979,1,bridge,pulmonary,,,0.28,0.25,
-2980,0,bp3d,pulmonary,FJ2997,2114,0.39,1.03,
-2981,0,bridge,pulmonary,,,0.18,0.25,
-2982,1,bp3d,systemic,FJ2117,703,0.78,3.36,
-2983,1,bridge,systemic,,,0.69,0.25,
-2984,0,bp3d,systemic,FJ2237,1218,0.54,2.56,
-2985,0,bridge,systemic,,,0.15,0.26,
-2986,0,bp3d,pulmonary,FJ2915,1969,0.39,2.38,
-2987,0,bridge,pulmonary,,,0.15,0.26,
-2988,1,bp3d,systemic,FJ2171,892,0.79,3.37,
-2989,1,bridge,systemic,,,0.7,0.26,
-2990,1,bp3d,pulmonary,FJ3049,2198,0.29,2.17,
-2991,1,bridge,pulmonary,,,0.26,0.26,
-2992,0,bp3d,pulmonary,FJ3006,2125,0.31,1.98,
-2993,0,bridge,pulmonary,,,0.2,0.26,
-2994,0,bp3d,systemic,FJ3514,2672,0.26,1.31,
-2995,0,bridge,systemic,,,0.29,0.26,
-2996,1,bp3d,systemic,FJ3585,2886,0.59,0.62,
-2997,1,bridge,systemic,,,1.21,0.26,
-2998,1,bp3d,systemic,FJ3083,2261,0.49,2.02,
-2999,1,bridge,systemic,,,0.25,0.26,
-3000,1,bp3d,systemic,FJ2272,1323,0.85,2.98,
-3001,1,bridge,systemic,,,0.34,0.27,
-3002,0,bp3d,systemic,FJ2670,1723,0.11,1.14,
-3003,0,bridge,systemic,,,0.07,0.27,
-3004,0,bp3d,systemic,FJ3466,2546,0.88,2.79,
-3005,0,bridge,systemic,,,0.82,0.28,
-3006,0,bp3d,systemic,FJ2242,1232,0.45,2.62,
-3007,0,bridge,systemic,,,0.16,0.28,
-3008,0,bp3d,pulmonary,FJ3013,2134,0.27,0.96,
-3009,0,bridge,pulmonary,,,0.2,0.29,
-3010,0,bp3d,systemic,FJ2294,1403,0.46,2.61,
-3011,0,bridge,systemic,,,0.18,0.29,
-3012,0,bp3d,systemic,FJ3620,3016,0.23,3.76,
-3013,0,bridge,systemic,,,0.14,0.29,
-3014,0,bp3d,systemic,FJ3567,2828,0.82,0.97,
-3015,0,bridge,systemic,,,0.32,0.31,
-3016,0,bp3d,systemic,FJ2693,1754,0.13,0.73,
-3017,0,bridge,systemic,,,0.06,0.31,
-3018,1,bp3d,pulmonary,FJ2949,2026,0.19,1.67,
-3019,1,bridge,pulmonary,,,0.19,0.31,
-3020,1,bp3d,systemic,FJ3648,3151,0.2,1.81,
-3021,1,bridge,systemic,,,0.12,0.32,
-3022,0,bp3d,systemic,FJ2268,1302,0.65,0.82,
-3023,0,bridge,systemic,,,0.36,0.33,
-3024,0,bp3d,pulmonary,FJ2900,1944,0.21,1.3,
-3025,0,bridge,pulmonary,,,0.17,0.33,
-3026,0,bp3d,systemic,FJ2342,1517,0.15,3.17,
-3027,0,bridge,systemic,,,0.46,0.33,
-3028,1,bp3d,systemic,FJ2102,680,1.08,1.1,
-3029,1,bridge,systemic,,,1.18,0.34,
-3030,1,bp3d,pulmonary,FJ2953,2031,0.2,1.98,
-3031,1,bridge,pulmonary,,,0.18,0.37,
-3032,1,bp3d,pulmonary,FJ2926,1991,0.25,2.68,
-3033,1,bridge,pulmonary,,,0.1,0.38,
-3034,1,bp3d,systemic,FJ3649,3152,0.12,1.49,
-3035,1,bridge,systemic,,,0.31,0.38,
-3036,0,bp3d,systemic,FJ3515,2677,0.29,0.88,
-3037,0,bridge,systemic,,,0.19,0.38,
-3038,1,bp3d,portal,FJ1853,218,0.63,1.4,
-3039,1,bridge,portal,,,0.24,0.39,
-3040,1,bp3d,systemic,FJ2701,1763,0.15,1.66,
-3041,1,bridge,systemic,,,0.07,0.39,
-3042,0,bp3d,pulmonary,FJ2911,1962,0.33,2.44,
-3043,0,bridge,pulmonary,,,0.45,0.39,
-3044,1,bp3d,portal,FJ3647,3145,0.55,1.83,
-3045,1,bridge,portal,,,1.04,0.39,
-3046,1,bp3d,pulmonary,FJ2961,2043,0.25,1.06,
-3047,1,bridge,pulmonary,,,0.15,0.4,
-3048,0,bp3d,pulmonary,FJ2911,1963,0.33,2.58,
-3049,0,bridge,pulmonary,,,0.08,0.4,
-3050,1,bp3d,systemic,FJ2103,686,1.18,4.48,
-3051,1,bridge,systemic,,,0.24,0.4,
-3052,0,bp3d,systemic,FJ2696,1758,0.09,2.35,
-3053,0,bridge,systemic,,,0.15,0.41,
-3054,1,bp3d,systemic,FJ2145,842,1.17,4.49,
-3055,1,bridge,systemic,,,0.24,0.41,
-3056,1,bp3d,systemic,FJ3099,2282,0.1,1.73,
-3057,1,bridge,systemic,,,0.08,0.41,
-3058,1,bp3d,pulmonary,FJ3032,2175,0.42,1.62,
-3059,1,bridge,pulmonary,,,0.22,0.42,
-3060,1,bp3d,systemic,FJ3486,2611,0.59,2.47,
-3061,1,bridge,systemic,,,0.22,0.43,
-3062,0,bp3d,systemic,FJ3115,2318,0.19,2.03,
-3063,0,bridge,systemic,,,0.15,0.43,
-3064,1,bp3d,systemic,FJ3083,2262,0.49,1.93,
-3065,1,bridge,systemic,,,0.42,0.44,
-3066,0,bp3d,systemic,FJ1696,123,0.13,1.81,
-3067,0,bridge,systemic,,,0.07,0.48,
-3068,1,bp3d,systemic,FJ3650,3155,0.11,0.38,
-3069,1,bridge,systemic,,,0.15,0.49,
-3070,0,bp3d,systemic,FJ2671,1724,0.12,0.65,
-3071,0,bridge,systemic,,,0.06,0.49,
-3072,1,bp3d,systemic,FJ2820,1843,5.15,1.41,
-3073,1,bridge,systemic,,,0.23,0.49,
-3074,1,bp3d,systemic,FJ2238,1222,0.15,0.64,
-3075,1,bridge,systemic,,,0.13,0.5,
-3076,1,bp3d,pulmonary,FJ3042,2190,0.22,1.96,
-3077,1,bridge,pulmonary,,,0.19,0.5,
-3078,1,bp3d,pulmonary,FJ3059,2213,0.31,2.38,
-3079,1,bridge,pulmonary,,,0.36,0.5,
-3080,1,bp3d,systemic,FJ3566,2821,1.04,1.3,
-3081,1,bridge,systemic,,,0.54,0.51,
-3082,1,bp3d,pulmonary,FJ3040,2187,0.69,0.93,
-3083,1,bridge,pulmonary,,,0.39,0.53,
-3084,0,bp3d,systemic,FJ1969,345,0.36,1.23,
-3085,0,bridge,systemic,,,0.12,0.53,
-3086,0,bp3d,systemic,FJ2642,1685,0.17,1.24,
-3087,0,bridge,systemic,,,0.11,0.54,
-3088,0,bp3d,systemic,FJ2054,517,0.32,1.02,
-3089,0,bridge,systemic,,,0.12,0.54,
-3090,0,bp3d,pulmonary,FJ2921,1977,0.55,2.99,
-3091,0,bridge,pulmonary,,,0.22,0.55,
-3092,1,bp3d,systemic,FJ3659,3194,1.35,0.94,
-3093,1,bridge,systemic,,,0.7,0.56,
-3094,0,bp3d,systemic,FJ2672,1725,0.14,1.95,
-3095,0,bridge,systemic,,,0.1,0.56,
-3096,0,bp3d,pulmonary,FJ2992,2106,0.21,0.86,
-3097,0,bridge,pulmonary,,,0.19,0.57,
-3098,0,bp3d,systemic,FJ3516,2681,0.17,1.59,
-3099,0,bridge,systemic,,,0.06,0.59,
-3100,1,bp3d,systemic,FJ3447,2501,0.27,1.26,
-3101,1,bridge,systemic,,,0.11,0.61,
-3102,0,bp3d,systemic,FJ3567,2828,0.82,2.95,
-3103,0,bridge,systemic,,,1.13,0.63,
-3104,0,bp3d,systemic,FJ3514,2670,0.26,0.75,
-3105,0,bridge,systemic,,,0.09,0.64,
-3106,1,bp3d,systemic,FJ3484,2602,0.95,1.19,
-3107,1,bridge,systemic,,,0.33,0.66,
-3108,1,bp3d,systemic,FJ2290,1392,0.15,0.42,
-3109,1,bridge,systemic,,,0.13,0.66,
-3110,1,bp3d,systemic,FJ2824,1895,6.22,0.77,
-3111,1,bridge,systemic,,,0.25,0.67,
-3112,1,bp3d,systemic,FJ3659,3193,1.35,0.86,
-3113,1,bridge,systemic,,,0.52,0.67,
-3114,0,bp3d,systemic,FJ3475,2569,0.09,0.54,
-3115,0,bridge,systemic,,,0.18,0.68,
-3116,1,bp3d,systemic,FJ3568,2830,1.01,0.6,
-3117,1,bridge,systemic,,,0.59,0.69,
-3118,0,bp3d,systemic,FJ3472,2564,0.2,1.5,
-3119,0,bridge,systemic,,,0.24,0.7,
-3120,0,bp3d,pulmonary,FJ2903,1950,0.34,0.51,
-3121,0,bridge,pulmonary,,,0.18,0.74,
-3122,1,bp3d,systemic,FJ2135,791,0.59,3.46,
-3123,1,bridge,systemic,,,0.94,0.77,
-3124,1,bp3d,pulmonary,FJ3049,2198,0.29,2.8,
-3125,1,bridge,pulmonary,,,0.14,0.77,
-3126,1,bp3d,systemic,FJ2099,668,0.61,3.48,
-3127,1,bridge,systemic,,,0.84,0.78,
-3128,0,bp3d,systemic,FJ3411,2385,2.14,0.77,
-3129,0,bridge,systemic,,,1.69,0.78,
-3130,0,bp3d,systemic,FJ1665,43,0.16,0.87,
-3131,0,bridge,systemic,,,0.15,0.78,
-3132,0,bp3d,systemic,FJ3411,2395,2.14,0.77,
-3133,0,bridge,systemic,,,0.48,0.79,
-3134,0,bp3d,systemic,FJ1931,276,1.63,2.93,
-3135,0,bridge,systemic,,,0.2,0.82,
-3136,0,bridge,systemic,,,0.25,0.83,
-3137,1,bp3d,systemic,FJ3648,3151,0.2,0.68,
-3138,1,bridge,systemic,,,0.11,0.83,
-3139,1,bridge,systemic,,,0.6,0.84,
-3140,0,bp3d,systemic,FJ3466,2548,0.88,0.2,
-3141,0,bridge,systemic,,,1.13,0.84,
-3142,0,bridge,systemic,,,0.08,0.86,
-3143,1,bridge,systemic,,,0.6,0.86,
-3144,1,bp3d,pulmonary,FJ3056,2209,0.26,0.43,
-3145,1,bridge,pulmonary,,,0.17,0.87,
-3146,1,bp3d,systemic,FJ1988,432,0.36,1.72,
-3147,1,bridge,systemic,,,0.11,0.89,
-3148,1,bp3d,pulmonary,FJ3026,2166,0.22,1.46,
-3149,1,bridge,pulmonary,,,0.3,0.92,
-3150,0,bp3d,pulmonary,FJ3011,2132,0.1,0.61,
-3151,0,bridge,pulmonary,,,0.12,0.92,
-3152,1,bp3d,systemic,FJ1988,431,0.36,1.13,
-3153,1,bridge,systemic,,,4.77,0.96,
-3154,0,bridge,systemic,,,0.32,0.99,
-3155,1,bp3d,pulmonary,FJ2946,2023,0.15,1.76,
-3156,1,bridge,pulmonary,,,0.3,1.21,
-3157,1,bridge,systemic,,,0.08,1.21,
-3158,0,bp3d,pulmonary,FJ2980,2088,0.23,0.77,
-3159,0,bridge,pulmonary,,,0.42,1.23,
-3160,0,bridge,systemic,,,0.1,1.29,
-3161,1,bp3d,systemic,FJ3482,2593,1.3,1.33,
-3162,1,bridge,systemic,,,0.36,1.31,
-3163,0,bp3d,systemic,FJ2162,869,0.31,2.11,
-3164,0,bridge,systemic,,,0.57,1.36,
-3165,0,bp3d,systemic,FJ2080,611,0.3,2.12,
-3166,0,bridge,systemic,,,0.59,1.36,
-3167,1,bridge,systemic,,,0.08,1.43,
-3168,0,bp3d,pulmonary,FJ3008,2128,0.63,2.85,
-3169,0,bridge,pulmonary,,,0.09,1.45,
-3170,1,bridge,systemic,,,1.49,1.46,
-3171,1,bp3d,pulmonary,FJ2936,2008,0.36,1.39,
-3172,1,bridge,pulmonary,,,0.2,0.13,
-3173,0,bp3d,systemic,FJ2170,887,0.82,3.83,
-3174,0,bridge,systemic,,,0.4,0.27,
-3175,0,gapfill,systemic,,,0.37,6.55,gap fill: right common carotid artery -> right internal carotid artery
-3176,0,bp3d,systemic,FJ3579,2873,0.57,0.22,
-3177,0,gapfill,systemic,,,0.31,5.59,gap fill: right subclavian artery -> right vertebral artery
-3178,0,bp3d,systemic,FJ2074,592,1.13,1.89,
-3179,0,gapfill,systemic,,,0.15,9.37,gap fill: left femoral artery -> left lateral circumflex femoral artery
-3180,0,gapfill,systemic,,,0.16,9.33,gap fill: right femoral artery -> right lateral circumflex femoral artery
-3181,0,gapfill,systemic,,,0.28,13.77,gap fill: left internal iliac artery -> left dorsal artery of penis
-3182,0,gapfill,systemic,,,0.29,13.78,gap fill: right internal iliac artery -> right dorsal artery of penis
-3183,2,heart,heart,,,,4.93,superior vena cava -> right atrium
-3184,2,heart,heart,,,,3.7,inferior vena cava -> right atrium
-3185,2,heart,heart,,,,1.41,coronary sinus -> right atrium
-3186,2,heart,heart,,,,5.35,right heart (pump) -> pulmonary trunk
-3187,2,heart,heart,,,,2.99,pulmonary vein -> left atrium
-3188,2,heart,heart,,,,2.9,pulmonary vein -> left atrium
-3189,2,heart,heart,,,,3.33,pulmonary vein -> left atrium
-3190,2,heart,heart,,,,2.35,pulmonary vein -> left atrium
-3191,2,heart,heart,,,,3.4,left heart (pump) -> ascending aorta
-3192,2,capillary,capillary,,,,13.94,capillary transition: head/neck
-3193,2,capillary,capillary,,,,10.19,capillary transition: head/neck
-3194,2,capillary,capillary,,,,17.42,capillary transition: head/neck
-3195,2,capillary,capillary,,,,16.42,capillary transition: head/neck
-3196,2,capillary,capillary,,,,14.57,capillary transition: head/neck
-3197,2,capillary,capillary,,,,17.49,capillary transition: head/neck
-3198,2,capillary,capillary,,,,18.39,capillary transition: head/neck
-3199,2,capillary,capillary,,,,17.41,capillary transition: head/neck
-3200,2,capillary,capillary,,,,17.34,capillary transition: head/neck
-3201,2,capillary,capillary,,,,23.09,capillary transition: head/neck
-3202,2,capillary,capillary,,,,24.51,capillary transition: head/neck
-3203,2,capillary,capillary,,,,23.46,capillary transition: head/neck
-3204,2,capillary,capillary,,,,23.92,capillary transition: head/neck
-3205,2,capillary,capillary,,,,22.29,capillary transition: head/neck
-3206,2,capillary,capillary,,,,20.44,capillary transition: head/neck
-3207,2,capillary,capillary,,,,22.4,capillary transition: head/neck
-3208,2,capillary,capillary,,,,20.65,capillary transition: head/neck
-3209,2,capillary,capillary,,,,21.76,capillary transition: head/neck
-3210,2,capillary,capillary,,,,22.82,capillary transition: head/neck
-3211,2,capillary,capillary,,,,19.21,capillary transition: head/neck
-3212,2,capillary,capillary,,,,17.32,capillary transition: head/neck
-3213,2,capillary,capillary,,,,23.15,capillary transition: head/neck
-3214,2,capillary,capillary,,,,16.58,capillary transition: head/neck
-3215,2,capillary,capillary,,,,13.52,capillary transition: head/neck
-3216,2,capillary,capillary,,,,18.98,capillary transition: head/neck
-3217,2,capillary,capillary,,,,18.83,capillary transition: head/neck
-3218,2,capillary,capillary,,,,20.35,capillary transition: head/neck
-3219,2,capillary,capillary,,,,17.19,capillary transition: head/neck
-3220,2,capillary,capillary,,,,13.93,capillary transition: head/neck
-3221,2,capillary,capillary,,,,18.35,capillary transition: head/neck
-3222,2,capillary,capillary,,,,23.1,capillary transition: head/neck
-3223,2,capillary,capillary,,,,16.45,capillary transition: head/neck
-3224,2,capillary,capillary,,,,17.05,capillary transition: head/neck
-3225,2,capillary,capillary,,,,24.75,capillary transition: head/neck
-3226,2,capillary,capillary,,,,25.45,capillary transition: head/neck
-3227,2,capillary,capillary,,,,18.16,capillary transition: head/neck
-3228,2,capillary,capillary,,,,16.16,capillary transition: head/neck
-3229,2,capillary,capillary,,,,14.94,capillary transition: head/neck
-3230,2,capillary,capillary,,,,17.11,capillary transition: head/neck
-3231,2,capillary,capillary,,,,13.31,capillary transition: head/neck
-3232,2,capillary,capillary,,,,15.11,capillary transition: head/neck
-3233,2,capillary,capillary,,,,12.97,capillary transition: head/neck
-3234,2,capillary,capillary,,,,14.51,capillary transition: head/neck
-3235,2,capillary,capillary,,,,14.86,capillary transition: head/neck
-3236,2,capillary,capillary,,,,14.66,capillary transition: head/neck
-3237,2,capillary,capillary,,,,15.66,capillary transition: head/neck
-3238,2,capillary,capillary,,,,24.22,capillary transition: head/neck
-3239,2,capillary,capillary,,,,17.41,capillary transition: head/neck
-3240,2,capillary,capillary,,,,15.79,capillary transition: head/neck
-3241,2,capillary,capillary,,,,18.4,capillary transition: head/neck
-3242,2,capillary,capillary,,,,24.5,capillary transition: head/neck
-3243,2,capillary,capillary,,,,22.86,capillary transition: head/neck
-3244,2,capillary,capillary,,,,18.14,capillary transition: head/neck
-3245,2,capillary,capillary,,,,19.84,capillary transition: head/neck
-3246,2,capillary,capillary,,,,1.92,capillary transition: liver
-3247,2,capillary,capillary,,,,1.67,capillary transition: liver
-3248,2,capillary,capillary,,,,1.84,capillary transition: liver
-3249,2,capillary,capillary,,,,2.79,capillary transition: liver
-3250,2,capillary,capillary,,,,0.91,capillary transition: liver
-3251,2,capillary,capillary,,,,1.61,capillary transition: liver
-3252,2,capillary,capillary,,,,1.34,capillary transition: liver
-3253,2,capillary,capillary,,,,3.73,capillary transition: liver
-3254,2,capillary,capillary,,,,0.85,capillary transition: liver
-3255,2,capillary,capillary,,,,1.76,capillary transition: thorax wall
-3256,2,capillary,capillary,,,,1.97,capillary transition: abdominal wall
-3257,2,capillary,capillary,,,,3.54,capillary transition: thorax wall
-3258,2,capillary,capillary,,,,2.68,capillary transition: thorax wall
-3259,2,capillary,capillary,,,,3.32,capillary transition: stomach
-3260,2,capillary,capillary,,,,1.44,capillary transition: thorax wall
-3261,2,capillary,capillary,,,,1.75,capillary transition: thorax wall
-3262,2,capillary,capillary,,,,2.23,capillary transition: thorax wall
-3263,2,capillary,capillary,,,,2.18,capillary transition: thorax wall
-3264,2,capillary,capillary,,,,3.97,capillary transition: abdominal wall
-3265,2,capillary,capillary,,,,3.59,capillary transition: stomach
-3266,2,capillary,capillary,,,,3.81,capillary transition: thorax wall
-3267,2,capillary,capillary,,,,2.1,capillary transition: thorax wall
-3268,2,capillary,capillary,,,,1.41,capillary transition: thorax wall
-3269,2,capillary,capillary,,,,0.15,capillary transition: abdominal wall
-3270,2,capillary,capillary,,,,4.45,capillary transition: abdominal wall
-3271,2,capillary,capillary,,,,1.69,capillary transition: thorax wall
-3272,2,capillary,capillary,,,,2.1,capillary transition: thorax wall
-3273,2,capillary,capillary,,,,0.15,capillary transition: abdominal wall
-3274,2,capillary,capillary,,,,1.12,capillary transition: abdominal wall
-3275,2,capillary,capillary,,,,2.16,capillary transition: thorax wall
-3276,2,capillary,capillary,,,,0.56,capillary transition: abdominal wall
-3277,2,capillary,capillary,,,,0.6,capillary transition: abdominal wall
-3278,2,capillary,capillary,,,,0.48,capillary transition: intestine
-3279,2,capillary,capillary,,,,0.91,capillary transition: intestine
-3280,2,capillary,capillary,,,,1.29,capillary transition: kidney R
-3281,2,capillary,capillary,,,,2.13,capillary transition: kidney R
-3282,2,capillary,capillary,,,,2.56,capillary transition: kidney R
-3283,2,capillary,capillary,,,,1.99,capillary transition: kidney L
-3284,2,capillary,capillary,,,,0.98,capillary transition: kidney L
-3285,2,capillary,capillary,,,,2.17,capillary transition: pelvis
-3286,2,capillary,capillary,,,,1.11,capillary transition: foot R
-3287,2,capillary,capillary,,,,1.84,capillary transition: foot L
-3288,2,capillary,capillary,,,,1.83,capillary transition: foot R
-3289,2,capillary,capillary,,,,1.44,capillary transition: foot L
-3290,2,capillary,capillary,,,,1.23,capillary transition: thigh/knee L
-3291,2,capillary,capillary,,,,0.68,capillary transition: foot L
-3292,2,capillary,capillary,,,,3.77,capillary transition: thigh/knee L
-3293,2,capillary,capillary,,,,4.9,capillary transition: foot L
-3294,2,capillary,capillary,,,,1.45,capillary transition: thigh/knee L
-3295,2,capillary,capillary,,,,1.92,capillary transition: thigh/knee L
-3296,2,capillary,capillary,,,,0.42,capillary transition: foot L
-3297,2,capillary,capillary,,,,1.77,capillary transition: thigh/knee L
-3298,2,capillary,capillary,,,,2.01,capillary transition: thigh/knee L
-3299,2,capillary,capillary,,,,2.33,capillary transition: thigh/knee L
-3300,2,capillary,capillary,,,,0.46,capillary transition: foot L
-3301,2,capillary,capillary,,,,2.68,capillary transition: foot L
-3302,2,capillary,capillary,,,,0.53,capillary transition: foot L
-3303,2,capillary,capillary,,,,1.29,capillary transition: foot L
-3304,2,capillary,capillary,,,,1.23,capillary transition: thigh/knee L
-3305,2,capillary,capillary,,,,1.59,capillary transition: thigh/knee L
-3306,2,capillary,capillary,,,,0.68,capillary transition: foot L
-3307,2,capillary,capillary,,,,1.65,capillary transition: thigh/knee L
-3308,2,capillary,capillary,,,,2.23,capillary transition: thigh/knee L
-3309,2,capillary,capillary,,,,3.54,capillary transition: foot L
-3310,2,capillary,capillary,,,,1.78,capillary transition: stomach
-3311,2,capillary,capillary,,,,0.74,capillary transition: thigh/knee L
-3312,2,capillary,capillary,,,,0.68,capillary transition: thigh/knee L
-3313,2,capillary,capillary,,,,1.34,capillary transition: thigh/knee R
-3314,2,capillary,capillary,,,,1.34,capillary transition: thigh/knee R
-3315,2,capillary,capillary,,,,0.68,capillary transition: foot R
-3316,2,capillary,capillary,,,,2.1,capillary transition: thigh/knee R
-3317,2,capillary,capillary,,,,3.72,capillary transition: thigh/knee R
-3318,2,capillary,capillary,,,,4.77,capillary transition: foot R
-3319,2,capillary,capillary,,,,0.68,capillary transition: foot R
-3320,2,capillary,capillary,,,,1.33,capillary transition: thigh/knee R
-3321,2,capillary,capillary,,,,1.88,capillary transition: thigh/knee R
-3322,2,capillary,capillary,,,,2.05,capillary transition: thigh/knee R
-3323,2,capillary,capillary,,,,2.22,capillary transition: thigh/knee R
-3324,2,capillary,capillary,,,,0.42,capillary transition: foot R
-3325,2,capillary,capillary,,,,1.63,capillary transition: foot R
-3326,2,capillary,capillary,,,,1.7,capillary transition: thigh/knee R
-3327,2,capillary,capillary,,,,1.96,capillary transition: thigh/knee R
-3328,2,capillary,capillary,,,,2.34,capillary transition: thigh/knee R
-3329,2,capillary,capillary,,,,0.46,capillary transition: foot R
-3330,2,capillary,capillary,,,,3.54,capillary transition: foot R
-3331,2,capillary,capillary,,,,1.85,capillary transition: stomach
-3332,2,capillary,capillary,,,,2.67,capillary transition: foot R
-3333,2,capillary,capillary,,,,0.73,capillary transition: thigh/knee R
-3334,2,capillary,capillary,,,,0.66,capillary transition: thigh/knee R
-3335,2,capillary,capillary,,,,1.0,capillary transition: foot L
-3336,2,capillary,capillary,,,,1.37,capillary transition: foot L
-3337,2,capillary,capillary,,,,1.26,capillary transition: foot L
-3338,2,capillary,capillary,,,,3.62,capillary transition: foot L
-3339,2,capillary,capillary,,,,3.35,capillary transition: pelvis
-3340,2,capillary,capillary,,,,1.23,capillary transition: pelvis
-3341,2,capillary,capillary,,,,3.48,capillary transition: thigh/knee L
-3342,2,capillary,capillary,,,,2.1,capillary transition: foot L
-3343,2,capillary,capillary,,,,0.53,capillary transition: foot L
-3344,2,capillary,capillary,,,,0.95,capillary transition: foot R
-3345,2,capillary,capillary,,,,1.18,capillary transition: foot R
-3346,2,capillary,capillary,,,,1.3,capillary transition: foot R
-3347,2,capillary,capillary,,,,1.42,capillary transition: foot R
-3348,2,capillary,capillary,,,,0.75,capillary transition: foot R
-3349,2,capillary,capillary,,,,1.72,capillary transition: foot R
-3350,2,capillary,capillary,,,,3.61,capillary transition: foot R
-3351,2,capillary,capillary,,,,3.43,capillary transition: pelvis
-3352,2,capillary,capillary,,,,1.29,capillary transition: pelvis
-3353,2,capillary,capillary,,,,0.54,capillary transition: foot R
-3354,2,capillary,capillary,,,,1.97,capillary transition: foot R
-3355,2,capillary,capillary,,,,0.54,capillary transition: foot R
-3356,2,capillary,capillary,,,,1.5,capillary transition: head/neck
-3357,2,capillary,capillary,,,,1.56,capillary transition: head/neck
-3358,2,capillary,capillary,,,,2.45,capillary transition: thorax wall
-3359,2,capillary,capillary,,,,0.56,capillary transition: upper arm L
-3360,2,capillary,capillary,,,,0.56,capillary transition: upper arm L
-3361,2,capillary,capillary,,,,3.02,capillary transition: forearm L
-3362,2,capillary,capillary,,,,1.61,capillary transition: upper arm L
-3363,2,capillary,capillary,,,,0.43,capillary transition: forearm L
-3364,2,capillary,capillary,,,,1.46,capillary transition: hand L
-3365,2,capillary,capillary,,,,1.62,capillary transition: thorax wall
-3366,2,capillary,capillary,,,,7.75,capillary transition: head/neck
-3367,2,capillary,capillary,,,,0.66,capillary transition: forearm L
-3368,2,capillary,capillary,,,,0.61,capillary transition: forearm L
-3369,2,capillary,capillary,,,,1.16,capillary transition: thorax wall
-3370,2,capillary,capillary,,,,8.62,capillary transition: thorax wall
-3371,2,capillary,capillary,,,,1.41,capillary transition: abdominal wall
-3372,2,capillary,capillary,,,,1.92,capillary transition: upper arm L
-3373,2,capillary,capillary,,,,1.5,capillary transition: forearm L
-3374,2,capillary,capillary,,,,0.75,capillary transition: hand L
-3375,2,capillary,capillary,,,,1.02,capillary transition: hand L
-3376,2,capillary,capillary,,,,1.57,capillary transition: hand L
-3377,2,capillary,capillary,,,,1.92,capillary transition: upper arm L
-3378,2,capillary,capillary,,,,0.88,capillary transition: thorax wall
-3379,2,capillary,capillary,,,,0.9,capillary transition: forearm L
-3380,2,capillary,capillary,,,,1.07,capillary transition: thorax wall
-3381,2,capillary,capillary,,,,4.44,capillary transition: thorax wall
-3382,2,capillary,capillary,,,,2.53,capillary transition: thorax wall
-3383,2,capillary,capillary,,,,4.95,capillary transition: head/neck
-3384,2,capillary,capillary,,,,2.43,capillary transition: thorax wall
-3385,2,capillary,capillary,,,,0.62,capillary transition: upper arm R
-3386,2,capillary,capillary,,,,0.62,capillary transition: upper arm R
-3387,2,capillary,capillary,,,,3.01,capillary transition: forearm R
-3388,2,capillary,capillary,,,,0.49,capillary transition: forearm R
-3389,2,capillary,capillary,,,,1.45,capillary transition: hand R
-3390,2,capillary,capillary,,,,1.43,capillary transition: thorax wall
-3391,2,capillary,capillary,,,,0.62,capillary transition: thorax wall
-3392,2,capillary,capillary,,,,7.75,capillary transition: head/neck
-3393,2,capillary,capillary,,,,0.52,capillary transition: forearm R
-3394,2,capillary,capillary,,,,0.57,capillary transition: forearm R
-3395,2,capillary,capillary,,,,0.52,capillary transition: forearm R
-3396,2,capillary,capillary,,,,1.16,capillary transition: upper arm R
-3397,2,capillary,capillary,,,,7.66,capillary transition: thorax wall
-3398,2,capillary,capillary,,,,1.44,capillary transition: abdominal wall
-3399,2,capillary,capillary,,,,0.63,capillary transition: forearm R
-3400,2,capillary,capillary,,,,0.53,capillary transition: hand R
-3401,2,capillary,capillary,,,,1.55,capillary transition: hand R
-3402,2,capillary,capillary,,,,1.83,capillary transition: upper arm R
-3403,2,capillary,capillary,,,,0.58,capillary transition: upper arm R
-3404,2,capillary,capillary,,,,0.91,capillary transition: forearm R
-3405,2,capillary,capillary,,,,0.56,capillary transition: hand R
-3406,2,capillary,capillary,,,,4.74,capillary transition: upper arm R
-3407,2,capillary,capillary,,,,2.53,capillary transition: thorax wall
-3408,2,capillary,capillary,,,,4.95,capillary transition: head/neck
-3409,2,capillary,capillary,,,,1.64,capillary transition: forearm R
-3410,2,capillary,capillary,,,,0.49,capillary transition: hand L
-3411,2,capillary,capillary,,,,0.49,capillary transition: hand L
-3412,2,capillary,capillary,,,,0.96,capillary transition: hand L
-3413,2,capillary,capillary,,,,0.06,capillary transition: hand L
-3414,2,capillary,capillary,,,,0.42,capillary transition: hand L
-3415,2,capillary,capillary,,,,0.16,capillary transition: hand L
-3416,2,capillary,capillary,,,,0.54,capillary transition: hand L
-3417,2,capillary,capillary,,,,2.51,capillary transition: thorax wall
-3418,2,capillary,capillary,,,,0.54,capillary transition: hand L
-3419,2,capillary,capillary,,,,0.55,capillary transition: hand L
-3420,2,capillary,capillary,,,,0.46,capillary transition: hand L
-3421,2,capillary,capillary,,,,0.65,capillary transition: hand L
-3422,2,capillary,capillary,,,,1.07,capillary transition: hand L
-3423,2,capillary,capillary,,,,0.06,capillary transition: hand L
-3424,2,capillary,capillary,,,,0.16,capillary transition: hand L
-3425,2,capillary,capillary,,,,2.26,capillary transition: hand L
-3426,2,capillary,capillary,,,,0.57,capillary transition: hand R
-3427,2,capillary,capillary,,,,0.32,capillary transition: hand R
-3428,2,capillary,capillary,,,,0.32,capillary transition: hand R
-3429,2,capillary,capillary,,,,0.84,capillary transition: hand R
-3430,2,capillary,capillary,,,,0.07,capillary transition: hand R
-3431,2,capillary,capillary,,,,0.4,capillary transition: hand R
-3432,2,capillary,capillary,,,,0.16,capillary transition: hand R
-3433,2,capillary,capillary,,,,0.54,capillary transition: hand R
-3434,2,capillary,capillary,,,,0.43,capillary transition: hand R
-3435,2,capillary,capillary,,,,0.49,capillary transition: hand R
-3436,2,capillary,capillary,,,,1.4,capillary transition: thorax wall
-3437,2,capillary,capillary,,,,0.54,capillary transition: hand R
-3438,2,capillary,capillary,,,,0.55,capillary transition: hand R
-3439,2,capillary,capillary,,,,0.48,capillary transition: hand R
-3440,2,capillary,capillary,,,,0.49,capillary transition: hand R
-3441,2,capillary,capillary,,,,0.43,capillary transition: hand R
-3442,2,capillary,capillary,,,,1.07,capillary transition: hand R
-3443,2,capillary,capillary,,,,0.07,capillary transition: hand R
-3444,2,capillary,capillary,,,,0.16,capillary transition: hand R
-3445,2,capillary,capillary,,,,2.86,capillary transition: upper arm R
-3446,2,capillary,capillary,,,,2.85,capillary transition: upper arm L
-3447,2,capillary,capillary,,,,0.44,capillary transition: liver
-3448,2,capillary,capillary,,,,1.11,capillary transition: liver
-3449,2,capillary,capillary,,,,3.53,capillary transition: liver
-3450,2,capillary,capillary,,,,3.75,capillary transition: liver
-3451,2,capillary,capillary,,,,1.34,capillary transition: liver
-3452,2,capillary,capillary,,,,1.59,capillary transition: liver
-3453,2,capillary,capillary,,,,2.98,capillary transition: liver
-3454,2,capillary,capillary,,,,1.38,capillary transition: liver
-3455,2,capillary,capillary,,,,1.78,capillary transition: liver
-3456,2,capillary,capillary,,,,1.85,capillary transition: liver
-3457,2,capillary,capillary,,,,1.78,capillary transition: spleen
-3458,2,capillary,capillary,,,,1.18,capillary transition: spleen
-3459,2,capillary,capillary,,,,0.33,capillary transition: heart wall
-3460,2,capillary,capillary,,,,1.11,capillary transition: heart wall
-3461,2,capillary,capillary,,,,0.65,capillary transition: heart wall
-3462,2,capillary,capillary,,,,0.98,capillary transition: heart wall
-3463,2,capillary,capillary,,,,1.56,capillary transition: heart wall
-3464,2,capillary,capillary,,,,1.15,capillary transition: heart wall
-3465,2,capillary,capillary,,,,1.02,capillary transition: heart wall
-3466,2,capillary,capillary,,,,0.37,capillary transition: heart wall
-3467,2,capillary,capillary,,,,1.09,capillary transition: heart wall
-3468,2,capillary,capillary,,,,0.21,capillary transition: heart wall
-3469,2,capillary,capillary,,,,0.32,capillary transition: heart wall
-3470,2,capillary,capillary,,,,0.33,capillary transition: heart wall
-3471,2,capillary,capillary,,,,0.43,capillary transition: heart wall
-3472,2,capillary,capillary,,,,0.58,capillary transition: heart wall
-3473,2,capillary,capillary,,,,0.57,capillary transition: heart wall
-3474,2,capillary,capillary,,,,1.07,capillary transition: heart wall
-3475,2,capillary,capillary,,,,0.27,capillary transition: heart wall
-3476,2,capillary,capillary,,,,0.31,capillary transition: heart wall
-3477,2,capillary,capillary,,,,0.89,capillary transition: heart wall
-3478,2,capillary,capillary,,,,2.85,capillary transition: heart wall
-3479,2,capillary,capillary,,,,0.5,capillary transition: heart wall
-3480,2,capillary,capillary,,,,0.37,capillary transition: heart wall
-3481,2,capillary,capillary,,,,0.64,capillary transition: heart wall
-3482,2,capillary,capillary,,,,0.11,capillary transition: heart wall
-3483,2,capillary,capillary,,,,0.5,capillary transition: heart wall
-3484,2,capillary,capillary,,,,0.64,capillary transition: heart wall
-3485,2,capillary,capillary,,,,0.74,capillary transition: heart wall
-3486,2,capillary,capillary,,,,0.21,capillary transition: heart wall
-3487,2,capillary,capillary,,,,0.37,capillary transition: heart wall
-3488,2,capillary,capillary,,,,0.83,capillary transition: heart wall
-3489,2,capillary,capillary,,,,0.38,capillary transition: heart wall
-3490,2,capillary,capillary,,,,0.31,capillary transition: heart wall
-3491,2,capillary,capillary,,,,0.43,capillary transition: heart wall
-3492,2,capillary,capillary,,,,0.36,capillary transition: heart wall
-3493,2,capillary,capillary,,,,0.51,capillary transition: heart wall
-3494,2,capillary,capillary,,,,0.36,capillary transition: heart wall
-3495,2,capillary,capillary,,,,0.38,capillary transition: heart wall
-3496,2,capillary,capillary,,,,1.04,capillary transition: heart wall
-3497,2,capillary,capillary,,,,0.52,capillary transition: heart wall
-3498,2,capillary,capillary,,,,2.04,capillary transition: heart wall
-3499,2,capillary,capillary,,,,0.27,capillary transition: heart wall
-3500,2,capillary,capillary,,,,1.65,capillary transition: heart wall
-3501,2,capillary,capillary,,,,1.62,capillary transition: heart wall
-3502,2,capillary,capillary,,,,1.01,capillary transition: heart wall
-3503,2,capillary,capillary,,,,1.82,capillary transition: heart wall
-3504,2,capillary,capillary,,,,2.53,capillary transition: heart wall
-3505,2,capillary,capillary,,,,2.04,capillary transition: liver
-3506,2,capillary,capillary,,,,1.18,capillary transition: liver
-3507,2,capillary,capillary,,,,1.27,capillary transition: liver
-3508,2,capillary,capillary,,,,2.23,capillary transition: liver
-3509,2,capillary,capillary,,,,2.46,capillary transition: liver
-3510,2,capillary,capillary,,,,2.06,capillary transition: liver
-3511,2,capillary,capillary,,,,1.61,capillary transition: liver
-3512,2,capillary,capillary,,,,2.26,capillary transition: liver
-3513,2,capillary,capillary,,,,1.84,capillary transition: liver
-3514,2,capillary,capillary,,,,0.54,capillary transition: liver
-3515,2,capillary,capillary,,,,1.27,capillary transition: liver
-3516,2,capillary,capillary,,,,0.77,capillary transition: liver
-3517,2,capillary,capillary,,,,1.74,capillary transition: liver
-3518,2,capillary,capillary,,,,2.18,capillary transition: lung
-3519,2,capillary,capillary,,,,1.06,capillary transition: lung
-3520,2,capillary,capillary,,,,1.01,capillary transition: lung
-3521,2,capillary,capillary,,,,1.45,capillary transition: lung
-3522,2,capillary,capillary,,,,2.03,capillary transition: lung
-3523,2,capillary,capillary,,,,3.42,capillary transition: lung
-3524,2,capillary,capillary,,,,2.76,capillary transition: lung
-3525,2,capillary,capillary,,,,1.78,capillary transition: lung
-3526,2,capillary,capillary,,,,1.61,capillary transition: lung
-3527,2,capillary,capillary,,,,1.46,capillary transition: lung
-3528,2,capillary,capillary,,,,1.76,capillary transition: lung
-3529,2,capillary,capillary,,,,2.28,capillary transition: lung
-3530,2,capillary,capillary,,,,2.15,capillary transition: lung
-3531,2,capillary,capillary,,,,3.32,capillary transition: lung
-3532,2,capillary,capillary,,,,3.94,capillary transition: lung
-3533,2,capillary,capillary,,,,2.64,capillary transition: lung
-3534,2,capillary,capillary,,,,0.51,capillary transition: lung
-3535,2,capillary,capillary,,,,2.26,capillary transition: lung
-3536,2,capillary,capillary,,,,2.8,capillary transition: lung
-3537,2,capillary,capillary,,,,3.48,capillary transition: lung
-3538,2,capillary,capillary,,,,2.39,capillary transition: lung
-3539,2,capillary,capillary,,,,1.68,capillary transition: lung
-3540,2,capillary,capillary,,,,2.36,capillary transition: lung
-3541,2,capillary,capillary,,,,0.22,capillary transition: lung
-3542,2,capillary,capillary,,,,1.44,capillary transition: lung
-3543,2,capillary,capillary,,,,2.52,capillary transition: lung
-3544,2,capillary,capillary,,,,1.07,capillary transition: lung
-3545,2,capillary,capillary,,,,1.62,capillary transition: lung
-3546,2,capillary,capillary,,,,2.91,capillary transition: lung
-3547,2,capillary,capillary,,,,0.48,capillary transition: lung
-3548,2,capillary,capillary,,,,1.19,capillary transition: lung
-3549,2,capillary,capillary,,,,3.42,capillary transition: lung
-3550,2,capillary,capillary,,,,1.7,capillary transition: lung
-3551,2,capillary,capillary,,,,2.28,capillary transition: lung
-3552,2,capillary,capillary,,,,0.22,capillary transition: lung
-3553,2,capillary,capillary,,,,1.78,capillary transition: lung
-3554,2,capillary,capillary,,,,0.51,capillary transition: lung
-3555,2,capillary,capillary,,,,1.61,capillary transition: lung
-3556,2,capillary,capillary,,,,2.04,capillary transition: lung
-3557,2,capillary,capillary,,,,1.4,capillary transition: lung
-3558,2,capillary,capillary,,,,2.19,capillary transition: lung
-3559,2,capillary,capillary,,,,1.12,capillary transition: lung
-3560,2,capillary,capillary,,,,2.15,capillary transition: lung
-3561,2,capillary,capillary,,,,2.8,capillary transition: lung
-3562,2,capillary,capillary,,,,1.63,capillary transition: lung
-3563,2,capillary,capillary,,,,1.3,capillary transition: lung
-3564,2,capillary,capillary,,,,2.51,capillary transition: lung
-3565,2,capillary,capillary,,,,2.29,capillary transition: lung
-3566,2,capillary,capillary,,,,1.4,capillary transition: lung
-3567,2,capillary,capillary,,,,0.5,capillary transition: lung
-3568,2,capillary,capillary,,,,1.21,capillary transition: lung
-3569,2,capillary,capillary,,,,1.44,capillary transition: lung
-3570,2,capillary,capillary,,,,0.48,capillary transition: lung
-3571,2,capillary,capillary,,,,0.89,capillary transition: lung
-3572,2,capillary,capillary,,,,1.52,capillary transition: lung
-3573,2,capillary,capillary,,,,1.19,capillary transition: lung
-3574,2,capillary,capillary,,,,1.06,capillary transition: lung
-3575,2,capillary,capillary,,,,1.01,capillary transition: lung
-3576,2,capillary,capillary,,,,1.01,capillary transition: lung
-3577,2,capillary,capillary,,,,0.46,capillary transition: lung
-3578,2,capillary,capillary,,,,2.39,capillary transition: lung
-3579,2,capillary,capillary,,,,1.68,capillary transition: lung
-3580,2,capillary,capillary,,,,2.09,capillary transition: lung
-3581,2,capillary,capillary,,,,1.43,capillary transition: lung
-3582,2,capillary,capillary,,,,4.96,capillary transition: lung
-3583,2,capillary,capillary,,,,5.03,capillary transition: lung
-3584,2,capillary,capillary,,,,2.01,capillary transition: lung
-3585,2,capillary,capillary,,,,1.3,capillary transition: lung
-3586,2,capillary,capillary,,,,1.87,capillary transition: lung
-3587,2,capillary,capillary,,,,2.7,capillary transition: lung
-3588,2,capillary,capillary,,,,2.53,capillary transition: lung
-3589,2,capillary,capillary,,,,1.14,capillary transition: lung
-3590,2,capillary,capillary,,,,1.19,capillary transition: lung
-3591,2,capillary,capillary,,,,1.44,capillary transition: lung
-3592,2,capillary,capillary,,,,2.71,capillary transition: lung
-3593,2,capillary,capillary,,,,1.29,capillary transition: lung
-3594,2,capillary,capillary,,,,0.63,capillary transition: lung
-3595,2,capillary,capillary,,,,1.15,capillary transition: lung
-3596,2,capillary,capillary,,,,1.68,capillary transition: lung
-3597,2,capillary,capillary,,,,1.24,capillary transition: lung
-3598,2,capillary,capillary,,,,0.93,capillary transition: lung
-3599,2,capillary,capillary,,,,1.56,capillary transition: lung
-3600,2,capillary,capillary,,,,2.01,capillary transition: lung
-3601,2,capillary,capillary,,,,2.2,capillary transition: lung
-3602,2,capillary,capillary,,,,1.16,capillary transition: lung
-3603,2,capillary,capillary,,,,1.73,capillary transition: lung
-3604,2,capillary,capillary,,,,0.38,capillary transition: lung
-3605,2,capillary,capillary,,,,2.34,capillary transition: lung
-3606,2,capillary,capillary,,,,1.29,capillary transition: lung
-3607,2,capillary,capillary,,,,2.04,capillary transition: lung
-3608,2,capillary,capillary,,,,3.33,capillary transition: lung
-3609,2,capillary,capillary,,,,1.15,capillary transition: lung
-3610,2,capillary,capillary,,,,1.25,capillary transition: lung
-3611,2,capillary,capillary,,,,0.13,capillary transition: lung
-3612,2,capillary,capillary,,,,0.79,capillary transition: lung
-3613,2,capillary,capillary,,,,1.22,capillary transition: lung
-3614,2,capillary,capillary,,,,1.69,capillary transition: lung
-3615,2,capillary,capillary,,,,2.4,capillary transition: lung
-3616,2,capillary,capillary,,,,2.06,capillary transition: lung
-3617,2,capillary,capillary,,,,1.1,capillary transition: lung
-3618,2,capillary,capillary,,,,1.43,capillary transition: lung
-3619,2,capillary,capillary,,,,1.19,capillary transition: lung
-3620,2,capillary,capillary,,,,1.49,capillary transition: lung
-3621,2,capillary,capillary,,,,0.82,capillary transition: lung
-3622,2,capillary,capillary,,,,1.44,capillary transition: lung
-3623,2,capillary,capillary,,,,1.21,capillary transition: lung
-3624,2,capillary,capillary,,,,2.03,capillary transition: lung
-3625,2,capillary,capillary,,,,1.29,capillary transition: lung
-3626,2,capillary,capillary,,,,1.25,capillary transition: lung
-3627,2,capillary,capillary,,,,0.63,capillary transition: lung
-3628,2,capillary,capillary,,,,1.24,capillary transition: lung
-3629,2,capillary,capillary,,,,0.93,capillary transition: lung
-3630,2,capillary,capillary,,,,1.88,capillary transition: lung
-3631,2,capillary,capillary,,,,1.94,capillary transition: lung
-3632,2,capillary,capillary,,,,1.15,capillary transition: lung
-3633,2,capillary,capillary,,,,1.16,capillary transition: lung
-3634,2,capillary,capillary,,,,1.68,capillary transition: lung
-3635,2,capillary,capillary,,,,1.91,capillary transition: lung
-3636,2,capillary,capillary,,,,1.43,capillary transition: lung
-3637,2,capillary,capillary,,,,1.99,capillary transition: lung
-3638,2,capillary,capillary,,,,1.03,capillary transition: lung
-3639,2,capillary,capillary,,,,0.61,capillary transition: lung
-3640,2,capillary,capillary,,,,0.13,capillary transition: lung
-3641,2,capillary,capillary,,,,1.39,capillary transition: lung
-3642,2,capillary,capillary,,,,1.56,capillary transition: lung
-3643,2,capillary,capillary,,,,1.15,capillary transition: lung
-3644,2,capillary,capillary,,,,0.38,capillary transition: lung
-3645,2,capillary,capillary,,,,0.89,capillary transition: lung
-3646,2,capillary,capillary,,,,1.52,capillary transition: lung
-3647,2,capillary,capillary,,,,1.56,capillary transition: lung
-3648,2,capillary,capillary,,,,0.71,capillary transition: lung
-3649,2,capillary,capillary,,,,0.76,capillary transition: lung
-3650,2,capillary,capillary,,,,2.39,capillary transition: lung
-3651,2,capillary,capillary,,,,2.98,capillary transition: lung
-3652,2,capillary,capillary,,,,1.66,capillary transition: lung
-3653,2,capillary,capillary,,,,0.42,capillary transition: lung
-3654,2,capillary,capillary,,,,0.94,capillary transition: lung
-3655,2,capillary,capillary,,,,1.32,capillary transition: lung
-3656,2,capillary,capillary,,,,2.73,capillary transition: lung
-3657,2,capillary,capillary,,,,1.1,capillary transition: lung
-3658,2,capillary,capillary,,,,0.9,capillary transition: lung
-3659,2,capillary,capillary,,,,2.24,capillary transition: lung
-3660,2,capillary,capillary,,,,2.47,capillary transition: liver
-3661,2,capillary,capillary,,,,2.54,capillary transition: liver
-3662,2,capillary,capillary,,,,1.13,capillary transition: liver
-3663,2,capillary,capillary,,,,0.85,capillary transition: liver
-3664,2,capillary,capillary,,,,1.04,capillary transition: liver
-3665,2,capillary,capillary,,,,1.45,capillary transition: liver
-3666,2,capillary,capillary,,,,1.45,capillary transition: liver
-3667,2,capillary,capillary,,,,1.15,capillary transition: liver
-3668,2,capillary,capillary,,,,1.85,capillary transition: liver
-3669,2,capillary,capillary,,,,0.55,capillary transition: liver
-3670,2,capillary,capillary,,,,1.78,capillary transition: liver
-3671,2,capillary,capillary,,,,0.92,capillary transition: liver
-3672,2,capillary,capillary,,,,0.42,capillary transition: liver
-3673,2,capillary,capillary,,,,0.9,capillary transition: liver
-3674,2,capillary,capillary,,,,0.85,capillary transition: liver
-3675,2,capillary,capillary,,,,0.5,capillary transition: liver
-3676,2,capillary,capillary,,,,1.19,capillary transition: liver
-3677,2,capillary,capillary,,,,1.36,capillary transition: liver
-3678,2,capillary,capillary,,,,1.85,capillary transition: liver
-3679,2,capillary,capillary,,,,0.79,capillary transition: liver
-3680,2,capillary,capillary,,,,1.47,capillary transition: liver
-3681,2,capillary,capillary,,,,0.71,capillary transition: liver
-3682,2,capillary,capillary,,,,1.7,capillary transition: liver
-3683,2,capillary,capillary,,,,0.77,capillary transition: liver
-3684,2,capillary,capillary,,,,4.25,capillary transition: liver
-3685,2,capillary,capillary,,,,2.43,capillary transition: liver
-3686,2,capillary,capillary,,,,1.66,capillary transition: liver
-3687,2,capillary,capillary,,,,0.55,capillary transition: liver
-3688,2,capillary,capillary,,,,2.37,capillary transition: stomach
-3689,2,capillary,capillary,,,,1.86,capillary transition: liver
-3690,2,capillary,capillary,,,,3.55,capillary transition: liver
-3691,2,capillary,capillary,,,,1.61,capillary transition: liver
-3692,2,capillary,capillary,,,,1.29,capillary transition: liver
-3693,2,capillary,capillary,,,,2.07,capillary transition: liver
-3694,2,capillary,capillary,,,,0.48,capillary transition: spleen
-3695,2,capillary,capillary,,,,1.99,capillary transition: intestine
-3696,2,capillary,capillary,,,,2.02,capillary transition: thorax wall
-3697,2,capillary,capillary,,,,1.55,capillary transition: thorax wall
-3698,2,capillary,capillary,,,,3.02,capillary transition: thorax wall
-3699,2,capillary,capillary,,,,3.1,capillary transition: thorax wall
-3700,2,capillary,capillary,,,,0.56,capillary transition: intestine
-3701,2,capillary,capillary,,,,1.37,capillary transition: intestine
-3702,2,capillary,capillary,,,,0.74,capillary transition: intestine
-3703,2,capillary,capillary,,,,1.38,capillary transition: thorax wall
-3704,2,capillary,capillary,,,,2.05,capillary transition: thorax wall
-3705,2,capillary,capillary,,,,0.49,capillary transition: pancreas
-3706,2,capillary,capillary,,,,1.76,capillary transition: pelvis
-3707,2,capillary,capillary,,,,0.5,capillary transition: intestine
-3708,2,capillary,capillary,,,,0.5,capillary transition: spleen
-3709,2,capillary,capillary,,,,1.9,capillary transition: pancreas
-3710,2,capillary,capillary,,,,0.96,capillary transition: intestine
-3711,2,capillary,capillary,,,,0.96,capillary transition: intestine
-3712,2,capillary,capillary,,,,1.96,capillary transition: intestine
-3713,2,capillary,capillary,,,,0.81,capillary transition: pancreas
-3714,2,capillary,capillary,,,,1.33,capillary transition: thorax wall
-3715,2,capillary,capillary,,,,1.57,capillary transition: abdominal wall
-3716,2,capillary,capillary,,,,1.92,capillary transition: thorax wall
-3717,2,capillary,capillary,,,,1.09,capillary transition: abdominal wall
-3718,2,capillary,capillary,,,,0.46,capillary transition: abdominal wall
-3719,2,capillary,capillary,,,,0.37,capillary transition: kidney L
-3720,2,capillary,capillary,,,,0.07,capillary transition: kidney L
-3721,2,capillary,capillary,,,,0.12,capillary transition: kidney L
-3722,2,capillary,capillary,,,,1.75,capillary transition: pelvis
-3723,2,capillary,capillary,,,,1.34,capillary transition: kidney L
-3724,2,capillary,capillary,,,,1.36,capillary transition: kidney L
-3725,2,capillary,capillary,,,,2.65,capillary transition: pelvis
-3726,2,capillary,capillary,,,,6.2,capillary transition: pelvis
-3727,2,capillary,capillary,,,,1.74,capillary transition: kidney L
-3728,2,capillary,capillary,,,,0.89,capillary transition: kidney L
-3729,2,capillary,capillary,,,,1.09,capillary transition: kidney L
-3730,2,capillary,capillary,,,,0.07,capillary transition: kidney L
-3731,2,capillary,capillary,,,,1.74,capillary transition: kidney L
-3732,2,capillary,capillary,,,,1.63,capillary transition: kidney L
-3733,2,capillary,capillary,,,,1.23,capillary transition: head/neck
-3734,2,capillary,capillary,,,,1.39,capillary transition: head/neck
-3735,2,capillary,capillary,,,,1.01,capillary transition: abdominal wall
-3736,2,capillary,capillary,,,,1.2,capillary transition: intestine
-3737,2,capillary,capillary,,,,2.52,capillary transition: pelvis
-3738,2,capillary,capillary,,,,0.41,capillary transition: pelvis
-3739,2,capillary,capillary,,,,0.38,capillary transition: pelvis
-3740,2,capillary,capillary,,,,0.93,capillary transition: stomach
-3741,2,capillary,capillary,,,,0.77,capillary transition: stomach
-3742,2,capillary,capillary,,,,0.63,capillary transition: stomach
-3743,2,capillary,capillary,,,,1.19,capillary transition: stomach
-3744,2,capillary,capillary,,,,5.45,capillary transition: abdominal wall
-3745,2,capillary,capillary,,,,1.64,capillary transition: stomach
-3746,2,capillary,capillary,,,,0.4,capillary transition: stomach
-3747,2,capillary,capillary,,,,6.33,capillary transition: pelvis
-3748,2,capillary,capillary,,,,0.84,capillary transition: thorax wall
-3749,2,capillary,capillary,,,,2.88,capillary transition: thorax wall
-3750,2,capillary,capillary,,,,0.46,capillary transition: abdominal wall
-3751,2,capillary,capillary,,,,2.14,capillary transition: thorax wall
-3752,2,capillary,capillary,,,,3.27,capillary transition: abdominal wall
-3753,2,capillary,capillary,,,,2.46,capillary transition: abdominal wall
-3754,2,capillary,capillary,,,,1.69,capillary transition: abdominal wall
-3755,2,capillary,capillary,,,,1.24,capillary transition: pelvis
-3756,2,capillary,capillary,,,,4.08,capillary transition: pelvis
-3757,2,capillary,capillary,,,,3.23,capillary transition: pelvis
-3758,2,capillary,capillary,,,,7.02,capillary transition: stomach
-3759,2,capillary,capillary,,,,2.66,capillary transition: pelvis
-3760,2,capillary,capillary,,,,0.11,capillary transition: pelvis
-3761,2,capillary,capillary,,,,0.11,capillary transition: pelvis
-3762,2,capillary,capillary,,,,5.39,capillary transition: pelvis
-3763,2,capillary,capillary,,,,1.78,capillary transition: abdominal wall
-3764,2,capillary,capillary,,,,0.27,capillary transition: intestine
-3765,2,capillary,capillary,,,,0.3,capillary transition: intestine
-3766,2,capillary,capillary,,,,0.3,capillary transition: intestine
-3767,2,capillary,capillary,,,,0.27,capillary transition: intestine
-3768,2,capillary,capillary,,,,0.94,capillary transition: spleen
-3769,2,capillary,capillary,,,,0.3,capillary transition: pancreas
-3770,2,capillary,capillary,,,,0.68,capillary transition: pancreas
-3771,2,capillary,capillary,,,,1.17,capillary transition: intestine
-3772,2,capillary,capillary,,,,0.63,capillary transition: kidney R
-3773,2,capillary,capillary,,,,0.72,capillary transition: kidney R
-3774,2,capillary,capillary,,,,0.08,capillary transition: kidney R
-3775,2,capillary,capillary,,,,1.02,capillary transition: kidney R
-3776,2,capillary,capillary,,,,0.03,capillary transition: kidney R
-3777,2,capillary,capillary,,,,3.88,capillary transition: pelvis
-3778,2,capillary,capillary,,,,6.54,capillary transition: pelvis
-3779,2,capillary,capillary,,,,0.57,capillary transition: kidney R
-3780,2,capillary,capillary,,,,0.03,capillary transition: kidney R
-3781,2,capillary,capillary,,,,1.09,capillary transition: kidney R
-3782,2,capillary,capillary,,,,0.08,capillary transition: kidney R
-3783,2,capillary,capillary,,,,1.24,capillary transition: kidney R
-3784,2,capillary,capillary,,,,1.11,capillary transition: kidney R
-3785,2,capillary,capillary,,,,1.13,capillary transition: kidney R
-3786,2,capillary,capillary,,,,1.7,capillary transition: kidney R
-3787,2,capillary,capillary,,,,1.28,capillary transition: head/neck
-3788,2,capillary,capillary,,,,0.34,capillary transition: intestine
-3789,2,capillary,capillary,,,,0.58,capillary transition: intestine
-3790,2,capillary,capillary,,,,0.86,capillary transition: intestine
-3791,2,capillary,capillary,,,,0.58,capillary transition: intestine
-3792,2,capillary,capillary,,,,0.34,capillary transition: intestine
-3793,2,capillary,capillary,,,,1.01,capillary transition: pelvis
-3794,2,capillary,capillary,,,,0.44,capillary transition: pelvis
-3795,2,capillary,capillary,,,,1.18,capillary transition: pelvis
-3796,2,capillary,capillary,,,,0.34,capillary transition: stomach
-3797,2,capillary,capillary,,,,0.67,capillary transition: stomach
-3798,2,capillary,capillary,,,,1.29,capillary transition: stomach
-3799,2,capillary,capillary,,,,5.51,capillary transition: abdominal wall
-3800,2,capillary,capillary,,,,2.51,capillary transition: stomach
-3801,2,capillary,capillary,,,,0.4,capillary transition: stomach
-3802,2,capillary,capillary,,,,5.61,capillary transition: pelvis
-3803,2,capillary,capillary,,,,3.09,capillary transition: pelvis
-3804,2,capillary,capillary,,,,2.86,capillary transition: pelvis
-3805,2,capillary,capillary,,,,6.57,capillary transition: stomach
-3806,2,capillary,capillary,,,,2.19,capillary transition: pelvis
-3807,2,capillary,capillary,,,,0.11,capillary transition: pelvis
-3808,2,capillary,capillary,,,,0.11,capillary transition: pelvis
-3809,2,capillary,capillary,,,,1.65,capillary transition: thorax wall
-3810,2,capillary,capillary,,,,1.3,capillary transition: thorax wall
-3811,2,capillary,capillary,,,,1.12,capillary transition: thorax wall
-3812,2,capillary,capillary,,,,2.13,capillary transition: thorax wall
-3813,2,capillary,capillary,,,,1.47,capillary transition: thorax wall
-3814,2,capillary,capillary,,,,1.07,capillary transition: abdominal wall
-3815,2,capillary,capillary,,,,2.38,capillary transition: abdominal wall
-3816,2,capillary,capillary,,,,2.63,capillary transition: abdominal wall
-3817,2,capillary,capillary,,,,2.1,capillary transition: abdominal wall
-3818,2,capillary,capillary,,,,1.38,capillary transition: abdominal wall
-3819,2,capillary,capillary,,,,0.92,capillary transition: abdominal wall
-3820,2,capillary,capillary,,,,1.74,capillary transition: abdominal wall
-3821,2,capillary,capillary,,,,3.99,capillary transition: abdominal wall
-3822,2,capillary,capillary,,,,2.24,capillary transition: abdominal wall
-3823,2,capillary,capillary,,,,1.12,capillary transition: abdominal wall
-3824,2,capillary,capillary,,,,0.86,capillary transition: abdominal wall
-3825,2,capillary,capillary,,,,0.26,capillary transition: intestine
-3826,2,capillary,capillary,,,,0.26,capillary transition: spleen
-3827,2,capillary,capillary,,,,0.34,capillary transition: spleen
-3828,2,capillary,capillary,,,,1.13,capillary transition: spleen
-3829,2,capillary,capillary,,,,0.34,capillary transition: spleen
-3830,2,capillary,capillary,,,,1.57,capillary transition: thorax wall
-3831,2,capillary,capillary,,,,0.25,capillary transition: intestine
-3832,2,capillary,capillary,,,,1.91,capillary transition: thorax wall
-3833,2,capillary,capillary,,,,1.88,capillary transition: thorax wall
-3834,2,capillary,capillary,,,,0.99,capillary transition: thorax wall
-3835,2,capillary,capillary,,,,1.65,capillary transition: thorax wall
-3836,2,capillary,capillary,,,,1.61,capillary transition: abdominal wall
-3837,2,capillary,capillary,,,,1.07,capillary transition: abdominal wall
-3838,2,capillary,capillary,,,,0.39,capillary transition: abdominal wall
-3839,2,capillary,capillary,,,,0.91,capillary transition: pancreas
-3840,2,capillary,capillary,,,,0.34,capillary transition: intestine
-3841,2,capillary,capillary,,,,0.34,capillary transition: spleen
-3842,2,capillary,capillary,,,,1.76,capillary transition: abdominal wall
-3843,2,capillary,capillary,,,,1.1,capillary transition: thorax wall
-3844,2,capillary,capillary,,,,2.13,capillary transition: lung
-3845,2,capillary,capillary,,,,1.82,capillary transition: lung
-3846,2,capillary,capillary,,,,0.94,capillary transition: thorax wall
-3847,2,capillary,capillary,,,,1.35,capillary transition: lung
-3848,2,capillary,capillary,,,,1.4,capillary transition: lung
-3849,2,capillary,capillary,,,,3.46,capillary transition: lung
-3850,2,capillary,capillary,,,,0.94,capillary transition: lung
-3851,2,capillary,capillary,,,,1.02,capillary transition: lung
-3852,2,capillary,capillary,,,,2.14,capillary transition: lung
-3853,2,capillary,capillary,,,,0.5,capillary transition: lung
-3854,2,capillary,capillary,,,,1.72,capillary transition: lung
-3855,2,capillary,capillary,,,,1.9,capillary transition: heart wall
-3856,2,capillary,capillary,,,,0.39,capillary transition: abdominal wall
-3857,2,capillary,capillary,,,,3.88,capillary transition: lung
-3858,2,capillary,capillary,,,,1.66,capillary transition: lung
-3859,2,capillary,capillary,,,,0.52,capillary transition: heart wall
-3860,2,capillary,capillary,,,,1.06,capillary transition: lung
-3861,2,capillary,capillary,,,,2.01,capillary transition: lung
-3862,2,capillary,capillary,,,,2.37,capillary transition: thorax wall
-3863,2,capillary,capillary,,,,1.29,capillary transition: thorax wall
-3864,2,capillary,capillary,,,,1.53,capillary transition: lung
-3865,2,capillary,capillary,,,,2.36,capillary transition: lung
-3866,2,capillary,capillary,,,,0.73,capillary transition: thigh/knee R
-3867,2,capillary,capillary,,,,0.69,capillary transition: thigh/knee L
+2856,1,bp3d,systemic,FJ4654,3199,0.34,1.64,
+2857,1,bp3d,systemic,FJ4696,3204,0.72,1.11,
+2858,1,bp3d,systemic,FJ4696,3205,0.72,1.27,
+2859,1,bp3d,systemic,FJ4696,3206,0.72,3.05,
+2860,1,bp3d,systemic,FJ4696,3207,0.72,2.25,
+2861,1,bp3d,systemic,FJ4696,3208,0.72,2.19,
+2862,1,bp3d,systemic,FJ4696,3209,0.72,2.49,
+2863,1,bp3d,systemic,FJ4696,3210,0.72,1.35,
+2864,1,bp3d,systemic,FJ4696,3211,0.72,2.15,
+2865,1,bp3d,systemic,FJ4696,3212,0.72,5.91,
+2866,1,bp3d,systemic,FJ4696,3213,0.72,1.49,
+2867,1,bp3d,systemic,FJ4696,3214,0.72,2.71,
+2868,1,bp3d,systemic,FJ4696,3215,0.72,1.71,
+2869,1,bp3d,systemic,FJ4696,3216,0.72,1.56,
+2870,1,bp3d,systemic,FJ4697,3217,0.77,1.39,
+2871,1,bp3d,systemic,FJ4697,3218,0.77,1.17,
+2872,1,bp3d,systemic,FJ4697,3219,0.77,2.4,
+2873,1,bp3d,systemic,FJ4697,3220,0.77,1.8,
+2874,1,bp3d,systemic,FJ4697,3221,0.77,1.89,
+2875,1,bp3d,systemic,FJ4697,3222,0.77,3.33,
+2876,1,bp3d,systemic,FJ4697,3223,0.77,2.14,
+2877,1,bp3d,systemic,FJ4697,3224,0.77,0.88,
+2878,1,bp3d,systemic,FJ4697,3225,0.77,2.86,
+2879,1,bp3d,systemic,FJ4697,3226,0.77,4.56,
+2880,1,bp3d,systemic,FJ4697,3227,0.77,4.89,
+2881,1,bp3d,systemic,FJ4697,3228,0.77,1.7,
+2882,1,bp3d,systemic,FJ4697,3229,0.77,2.74,
+2883,1,bp3d,systemic,FJ4698,3231,0.09,1.33,
+2884,1,bp3d,systemic,FJ4698,3232,0.09,2.08,
+2885,1,bp3d,systemic,FJ4699,3233,0.03,1.06,
+2886,1,bp3d,systemic,FJ4700,3234,0.09,2.4,
+2887,1,bp3d,systemic,FJ4705,3235,0.35,4.57,
+2888,1,bp3d,systemic,FJ4707,3236,0.1,1.36,
+2889,1,bp3d,systemic,FJ4707,3237,0.1,1.26,
+2890,1,bp3d,systemic,FJ4714,3238,0.97,4.39,
+2891,1,bp3d,systemic,FJ4716,3239,0.44,1.34,
+2892,1,bp3d,systemic,FJ4716,3240,0.44,1.49,
+2893,1,bp3d,systemic,FJ4716,3241,0.44,1.19,
+2894,1,bp3d,systemic,FJ4716,3242,0.44,1.54,
+2895,1,bp3d,systemic,FJ4716,3243,0.44,1.11,
+2896,1,bp3d,systemic,FJ4716,3244,0.44,2.54,
+2897,1,bp3d,systemic,FJ4716,3245,0.44,1.23,
+2898,1,bp3d,systemic,FJ4716,3246,0.44,2.89,
+2899,1,bp3d,systemic,FJ4716,3247,0.44,1.96,
+2900,1,bp3d,systemic,FJ4979,3248,0.11,1.47,
+2901,1,bp3d,systemic,FJ4979,3249,0.11,1.42,
+2902,1,bp3d,systemic,FJ4985,3250,0.05,2.84,
+2903,1,bp3d,systemic,FJ4992,3251,0.11,2.77,
+2904,1,bp3d,systemic,FJ4992,3252,0.11,2.48,
+2905,1,bp3d,systemic,FJ4994,3253,0.06,1.01,
+2906,1,bp3d,systemic,FJ4994,3254,0.06,2.04,
+2907,1,bp3d,systemic,FJ4997,3255,0.1,2.5,
+2908,1,bp3d,systemic,FJ4997,3256,0.1,1.66,
+2909,1,bp3d,systemic,FJ5000,3257,0.06,1.45,
+2910,1,bp3d,systemic,FJ5001,3258,0.09,3.06,
+2911,1,bp3d,systemic,FJ5001,3259,0.09,1.27,
+2912,1,bp3d,systemic,FJ5002,3260,0.22,3.68,
+2913,1,bp3d,systemic,FJ5002,3261,0.22,1.2,
+2914,1,bp3d,systemic,FJ5002,3262,0.22,2.57,
+2915,1,bp3d,systemic,FJ5002,3263,0.22,1.9,
+2916,1,bp3d,systemic,FJ5002,3264,0.22,1.25,
+2917,1,bp3d,systemic,FJ5002,3265,0.22,0.91,
+2918,1,bp3d,systemic,FJ5002,3266,0.22,2.13,
+2919,1,bp3d,systemic,FJ5002,3267,0.22,1.86,
+2920,1,bp3d,systemic,FJ5002,3268,0.22,2.04,
+2921,1,bp3d,systemic,FJ5005,3269,0.45,2.32,
+2922,1,bp3d,systemic,FJ5005,3270,0.45,2.46,
+2923,1,bp3d,systemic,FJ5005,3271,0.45,1.42,
+2924,1,bp3d,systemic,FJ5010,3272,0.11,2.49,
+2925,1,bp3d,systemic,FJ5064,3273,0.82,1.18,
+2926,1,bp3d,systemic,FJ5064,3274,0.82,1.49,
+2927,1,bp3d,systemic,FJ5090,3275,0.27,1.76,
+2928,1,bp3d,systemic,FJ5090,3276,0.27,1.07,
+2929,1,bp3d,systemic,FJ5090,3277,0.27,3.25,
+2930,1,bp3d,systemic,FJ5090,3278,0.27,1.45,
+2931,1,bp3d,systemic,FJ5090,3279,0.27,2.0,
+2932,1,bp3d,systemic,FJ5090,3280,0.27,1.45,
+2933,1,bp3d,systemic,FJ5091,3281,0.18,2.78,
+2934,1,bp3d,systemic,FJ5091,3282,0.18,1.63,
+2935,1,bp3d,systemic,FJ5098,3283,0.19,2.05,
+2936,1,bp3d,systemic,FJ5098,3284,0.19,1.68,
+2937,1,bp3d,systemic,FJ5120,3285,0.22,0.81,
+2938,1,bp3d,systemic,FJ5120,3286,0.22,1.09,
+2939,1,bp3d,systemic,FJ5120,3287,0.22,1.41,
+2940,1,bp3d,systemic,FJ5120,3288,0.22,1.43,
+2941,1,bp3d,systemic,FJ5120,3289,0.22,3.1,
+2942,1,bp3d,systemic,FJ5140,3290,0.34,3.76,
+2943,1,bp3d,systemic,FJ5140,3291,0.34,2.86,
+2944,1,bp3d,systemic,FJ5140,3292,0.34,2.8,
+2945,1,bp3d,systemic,FJ5141,3293,0.25,1.84,
+2946,1,bp3d,systemic,FJ5141,3294,0.25,4.5,
+2947,1,bp3d,systemic,FJ5141,3295,0.25,4.02,
+2948,1,bp3d,systemic,FJ5141,3296,0.25,2.22,
+2949,1,bp3d,systemic,FJ5186,3297,0.12,2.93,
+2950,1,bp3d,systemic,FJ5186,3298,0.12,3.45,
+2951,1,bp3d,systemic,FJ5194,3299,0.31,3.19,
+2952,1,bp3d,systemic,FJ5194,3300,0.31,1.49,
+2953,1,bp3d,systemic,FJ5194,3301,0.31,1.54,
+2954,1,bp3d,systemic,FJ5194,3302,0.31,3.56,
+2955,1,bp3d,systemic,FJ5194,3304,0.31,2.39,
+2956,1,bp3d,systemic,FJ5194,3305,0.31,0.85,
+2957,1,bp3d,systemic,FJ5195,3306,0.17,1.05,
+2958,1,bp3d,systemic,FJ5195,3307,0.17,1.23,
+2959,1,bp3d,systemic,FJ5195,3308,0.17,1.36,
+2960,1,bp3d,systemic,FJ5196,3309,0.1,2.66,
+2961,1,bp3d,systemic,FJ5207,3310,0.29,1.49,
+2962,1,bp3d,systemic,FJ5207,3311,0.29,3.96,
+2963,1,bp3d,systemic,FJ5207,3312,0.29,1.64,
+2964,1,bp3d,systemic,FJ5222,3313,0.59,2.31,
+2965,1,bp3d,systemic,FJ5222,3314,0.59,1.2,
+2966,1,bp3d,systemic,FJ5232,3315,0.66,2.34,
+2967,1,bp3d,systemic,FJ5232,3316,0.66,4.28,
+2968,1,bp3d,systemic,FJ5232,3317,0.66,6.78,
+2969,1,bp3d,systemic,FJ5232,3318,0.66,4.35,
+2970,1,bp3d,systemic,FJ5232,3319,0.66,4.67,
+2971,1,bp3d,systemic,FJ5232,3320,0.66,2.56,
+2972,1,bp3d,systemic,FJ5232,3321,0.66,7.58,
+2973,1,bp3d,systemic,FJ5232,3322,0.66,2.0,
+2974,0,bp3d,pulmonary,FJ2982,2090,0.37,1.41,
+2975,1,bp3d,systemic,FJ2201,1092,0.94,0.83,
+2976,0,bp3d,systemic,FJ3620,3013,0.23,0.97,
+2977,1,bp3d,systemic,FJ2217,1143,0.64,1.13,
+2978,0,bp3d,systemic,FJ1716,168,0.25,2.06,
+2979,1,bp3d,pulmonary,FJ3041,2189,0.42,1.25,
+2980,1,bp3d,pulmonary,FJ2936,2007,0.36,0.98,
+2981,1,bp3d,pulmonary,FJ3059,2213,0.31,3.56,
+2982,1,bp3d,pulmonary,FJ3064,2218,0.26,0.77,
+2983,1,bp3d,systemic,FJ2217,1146,0.64,1.63,
+2984,0,bp3d,pulmonary,FJ2908,1958,0.36,0.97,
+2985,1,bp3d,systemic,FJ1981,383,0.36,0.98,
+2986,0,bp3d,pulmonary,FJ2983,2092,0.4,2.25,
+2987,0,bp3d,pulmonary,FJ2982,2091,0.37,2.83,
+2988,1,bp3d,portal,FJ3647,3146,0.55,1.17,
+2989,1,bp3d,systemic,FJ2270,1313,0.74,1.11,
+2990,1,bp3d,systemic,FJ2118,711,0.6,2.18,
+2991,1,bp3d,pulmonary,FJ2959,2041,0.27,1.29,
+2992,0,bp3d,pulmonary,FJ2884,1916,0.46,1.68,
+2993,0,bridge,pulmonary,,,0.33,0.1,
+2994,1,bp3d,systemic,FJ2188,1005,0.84,0.84,
+2995,1,bridge,systemic,,,0.17,0.1,
+2996,1,bp3d,systemic,FJ2269,1309,0.64,0.86,
+2997,1,bridge,systemic,,,0.59,0.11,
+2998,1,bp3d,pulmonary,FJ2936,2008,0.36,1.61,
+2999,1,bridge,pulmonary,,,0.36,0.11,
+3000,1,bp3d,systemic,FJ2269,1306,0.64,1.44,
+3001,1,bridge,systemic,,,0.39,0.11,
+3002,1,bp3d,pulmonary,FJ3062,2216,0.2,1.99,
+3003,1,bridge,pulmonary,,,0.21,0.11,
+3004,0,bp3d,pulmonary,FJ2881,1910,0.58,2.5,
+3005,0,bridge,pulmonary,,,0.19,0.11,
+3006,1,bp3d,pulmonary,FJ2956,2035,0.31,1.77,
+3007,1,bridge,pulmonary,,,0.2,0.11,
+3008,1,bp3d,systemic,FJ2117,703,0.78,1.65,
+3009,1,bridge,systemic,,,0.24,0.11,
+3010,0,bp3d,pulmonary,FJ3019,2151,1.63,0.78,
+3011,0,bridge,pulmonary,,,0.33,0.12,
+3012,0,bp3d,systemic,FJ2086,629,0.83,2.55,
+3013,0,bridge,systemic,,,0.27,0.12,
+3014,0,bp3d,systemic,FJ2315,1458,0.14,1.49,
+3015,0,bridge,systemic,,,0.54,0.12,
+3016,1,bp3d,pulmonary,FJ3051,2202,0.28,1.73,
+3017,1,bridge,pulmonary,,,0.16,0.12,
+3018,1,bp3d,systemic,FJ2220,1159,0.85,4.4,
+3019,1,bridge,systemic,,,0.34,0.12,
+3020,0,bp3d,systemic,FJ3567,2825,0.82,3.32,
+3021,0,bridge,systemic,,,0.75,0.13,
+3022,0,bp3d,pulmonary,FJ2896,1936,0.62,7.04,
+3023,0,bridge,pulmonary,,,0.32,0.13,
+3024,1,bp3d,systemic,FJ2173,907,0.6,2.15,
+3025,1,bridge,systemic,,,0.55,0.13,
+3026,1,bp3d,systemic,FJ2099,666,0.61,1.67,
+3027,1,bridge,systemic,,,0.7,0.13,
+3028,0,bp3d,systemic,FJ2343,1518,0.14,1.47,
+3029,0,bridge,systemic,,,0.46,0.13,
+3030,1,bp3d,pulmonary,FJ3057,2210,0.17,1.64,
+3031,1,bridge,pulmonary,,,0.22,0.14,
+3032,1,bp3d,pulmonary,FJ2951,2029,0.35,2.11,
+3033,1,bridge,pulmonary,,,0.2,0.14,
+3034,1,bp3d,systemic,FJ3513,2668,0.44,2.33,
+3035,1,bridge,systemic,,,0.24,0.14,
+3036,1,bp3d,systemic,FJ3606,2955,0.43,0.88,
+3037,1,bridge,systemic,,,0.24,0.14,
+3038,1,bp3d,systemic,FJ3587,2890,0.59,2.14,
+3039,1,bridge,systemic,,,0.22,0.14,
+3040,0,bp3d,pulmonary,FJ2997,2113,0.39,2.03,
+3041,0,bridge,pulmonary,,,0.31,0.14,
+3042,0,bp3d,pulmonary,FJ2921,1976,0.55,1.14,
+3043,0,bridge,pulmonary,,,0.34,0.15,
+3044,0,bp3d,pulmonary,FJ2975,2082,0.26,1.48,
+3045,0,bridge,pulmonary,,,0.14,0.15,
+3046,1,bp3d,systemic,FJ2171,892,0.79,1.65,
+3047,1,bridge,systemic,,,0.24,0.16,
+3048,1,bp3d,portal,FJ3641,3118,0.33,3.67,
+3049,1,bridge,portal,,,0.36,0.16,
+3050,1,bp3d,pulmonary,FJ3023,2163,0.23,3.44,
+3051,1,bridge,pulmonary,,,0.17,0.16,
+3052,1,bp3d,systemic,FJ4698,3231,0.09,0.97,
+3053,1,bridge,systemic,,,0.03,0.16,
+3054,1,bp3d,portal,FJ3443,2492,0.36,1.91,
+3055,1,bridge,portal,,,0.16,0.18,
+3056,1,bp3d,systemic,FJ3652,3161,0.17,1.18,
+3057,1,bridge,systemic,,,0.11,0.18,
+3058,1,bp3d,systemic,FJ2706,1770,0.07,0.96,
+3059,1,bridge,systemic,,,0.07,0.18,
+3060,1,bp3d,systemic,FJ3451,2514,0.17,3.67,
+3061,1,bridge,systemic,,,0.11,0.19,
+3062,1,bp3d,systemic,FJ2218,1149,0.74,1.1,
+3063,1,bridge,systemic,,,0.34,0.19,
+3064,1,bp3d,systemic,FJ5010,3272,0.11,3.01,
+3065,1,bridge,systemic,,,0.06,0.2,
+3066,0,bp3d,systemic,FJ2219,1152,0.63,2.8,
+3067,0,bridge,systemic,,,0.65,0.2,
+3068,0,bp3d,pulmonary,FJ2888,1924,0.38,1.52,
+3069,0,bridge,pulmonary,,,0.13,0.2,
+3070,0,bp3d,systemic,FJ2170,888,0.82,0.93,
+3071,0,bridge,systemic,,,0.32,0.2,
+3072,1,bp3d,pulmonary,FJ3043,2191,0.28,1.11,
+3073,1,bridge,pulmonary,,,0.18,0.21,
+3074,0,bp3d,systemic,FJ2271,1316,0.63,1.46,
+3075,0,bridge,systemic,,,0.65,0.21,
+3076,1,bp3d,pulmonary,FJ3046,2195,0.16,0.79,
+3077,1,bridge,pulmonary,,,0.16,0.21,
+3078,0,bp3d,pulmonary,FJ3002,2120,0.2,1.0,
+3079,0,bridge,pulmonary,,,0.18,0.21,
+3080,1,bp3d,systemic,FJ2665,1720,0.22,1.75,
+3081,1,bridge,systemic,,,0.16,0.22,
+3082,0,bp3d,systemic,FJ3620,3015,0.23,1.13,
+3083,0,bridge,systemic,,,0.19,0.22,
+3084,1,bp3d,pulmonary,FJ2930,1998,0.31,2.99,
+3085,1,bridge,pulmonary,,,0.24,0.22,
+3086,1,bp3d,systemic,FJ5222,3314,0.59,3.14,
+3087,1,bridge,systemic,,,0.27,0.23,
+3088,0,bp3d,pulmonary,FJ2898,1940,0.39,0.79,
+3089,0,bridge,pulmonary,,,0.21,0.23,
+3090,0,bp3d,pulmonary,FJ3005,2124,0.37,1.67,
+3091,0,bridge,pulmonary,,,0.18,0.23,
+3092,0,bp3d,systemic,FJ3514,2671,0.26,2.8,
+3093,0,bridge,systemic,,,0.17,0.23,
+3094,0,bp3d,systemic,FJ2714,1777,0.14,0.91,
+3095,0,bridge,systemic,,,0.08,0.23,
+3096,0,bp3d,systemic,FJ2170,888,0.82,2.55,
+3097,0,bridge,systemic,,,0.28,0.23,
+3098,1,bp3d,pulmonary,FJ3028,2169,0.31,2.88,
+3099,1,bridge,pulmonary,,,0.18,0.23,
+3100,0,bp3d,pulmonary,FJ2967,2058,0.4,1.26,
+3101,0,bridge,pulmonary,,,0.25,0.24,
+3102,1,bp3d,systemic,FJ5090,3276,0.27,1.59,
+3103,1,bridge,systemic,,,0.18,0.24,
+3104,1,bp3d,pulmonary,FJ3041,2189,0.42,2.74,
+3105,1,bridge,pulmonary,,,0.28,0.25,
+3106,0,bp3d,pulmonary,FJ2997,2114,0.39,1.03,
+3107,0,bridge,pulmonary,,,0.18,0.25,
+3108,1,bp3d,systemic,FJ2117,703,0.78,3.36,
+3109,1,bridge,systemic,,,0.69,0.25,
+3110,0,bp3d,systemic,FJ2237,1218,0.54,2.56,
+3111,0,bridge,systemic,,,0.15,0.26,
+3112,0,bp3d,pulmonary,FJ2915,1969,0.39,2.38,
+3113,0,bridge,pulmonary,,,0.15,0.26,
+3114,1,bp3d,systemic,FJ2171,892,0.79,3.37,
+3115,1,bridge,systemic,,,0.7,0.26,
+3116,1,bp3d,pulmonary,FJ3049,2198,0.29,2.17,
+3117,1,bridge,pulmonary,,,0.26,0.26,
+3118,0,bp3d,pulmonary,FJ3006,2125,0.31,1.98,
+3119,0,bridge,pulmonary,,,0.2,0.26,
+3120,0,bp3d,systemic,FJ3514,2672,0.26,1.31,
+3121,0,bridge,systemic,,,0.29,0.26,
+3122,1,bp3d,systemic,FJ3585,2886,0.59,0.62,
+3123,1,bridge,systemic,,,1.21,0.26,
+3124,1,bp3d,systemic,FJ3083,2261,0.49,2.02,
+3125,1,bridge,systemic,,,0.25,0.26,
+3126,1,bp3d,systemic,FJ2272,1323,0.85,2.98,
+3127,1,bridge,systemic,,,0.34,0.27,
+3128,0,bp3d,systemic,FJ2670,1723,0.11,1.14,
+3129,0,bridge,systemic,,,0.07,0.27,
+3130,0,bp3d,systemic,FJ3466,2546,0.88,2.79,
+3131,0,bridge,systemic,,,0.82,0.28,
+3132,0,bp3d,systemic,FJ2242,1232,0.45,2.62,
+3133,0,bridge,systemic,,,0.16,0.28,
+3134,0,bp3d,pulmonary,FJ3013,2134,0.27,0.96,
+3135,0,bridge,pulmonary,,,0.2,0.29,
+3136,0,bp3d,systemic,FJ2294,1403,0.46,2.61,
+3137,0,bridge,systemic,,,0.18,0.29,
+3138,0,bp3d,systemic,FJ3620,3016,0.23,3.76,
+3139,0,bridge,systemic,,,0.14,0.29,
+3140,0,bp3d,systemic,FJ3567,2828,0.82,0.97,
+3141,0,bridge,systemic,,,0.32,0.31,
+3142,0,bp3d,systemic,FJ2693,1754,0.13,0.73,
+3143,0,bridge,systemic,,,0.06,0.31,
+3144,1,bp3d,pulmonary,FJ2949,2026,0.19,1.67,
+3145,1,bridge,pulmonary,,,0.19,0.31,
+3146,1,bp3d,systemic,FJ5232,3320,0.66,2.97,
+3147,1,bridge,systemic,,,0.09,0.31,
+3148,1,bp3d,systemic,FJ3648,3151,0.2,1.81,
+3149,1,bridge,systemic,,,0.12,0.32,
+3150,0,bp3d,systemic,FJ2268,1302,0.65,0.82,
+3151,0,bridge,systemic,,,0.36,0.33,
+3152,0,bp3d,pulmonary,FJ2900,1944,0.21,1.3,
+3153,0,bridge,pulmonary,,,0.17,0.33,
+3154,0,bp3d,systemic,FJ2342,1517,0.15,3.17,
+3155,0,bridge,systemic,,,0.46,0.33,
+3156,1,bp3d,systemic,FJ2102,680,1.08,1.1,
+3157,1,bridge,systemic,,,1.18,0.34,
+3158,1,bp3d,pulmonary,FJ2953,2031,0.2,1.98,
+3159,1,bridge,pulmonary,,,0.18,0.37,
+3160,1,bp3d,pulmonary,FJ2926,1991,0.25,2.68,
+3161,1,bridge,pulmonary,,,0.1,0.38,
+3162,1,bp3d,systemic,FJ3649,3152,0.12,1.49,
+3163,1,bridge,systemic,,,0.31,0.38,
+3164,0,bp3d,systemic,FJ3515,2677,0.29,0.88,
+3165,0,bridge,systemic,,,0.19,0.38,
+3166,1,bp3d,portal,FJ1853,218,0.63,1.4,
+3167,1,bridge,portal,,,0.24,0.39,
+3168,1,bp3d,systemic,FJ2701,1763,0.15,1.66,
+3169,1,bridge,systemic,,,0.07,0.39,
+3170,0,bp3d,pulmonary,FJ2911,1962,0.33,2.44,
+3171,0,bridge,pulmonary,,,0.45,0.39,
+3172,1,bp3d,portal,FJ3647,3145,0.55,1.83,
+3173,1,bridge,portal,,,1.04,0.39,
+3174,1,bp3d,pulmonary,FJ2961,2043,0.25,1.06,
+3175,1,bridge,pulmonary,,,0.15,0.4,
+3176,0,bp3d,pulmonary,FJ2911,1963,0.33,2.58,
+3177,0,bridge,pulmonary,,,0.08,0.4,
+3178,1,bp3d,systemic,FJ2103,686,1.18,4.48,
+3179,1,bridge,systemic,,,0.24,0.4,
+3180,0,bp3d,systemic,FJ2696,1758,0.09,2.35,
+3181,0,bridge,systemic,,,0.15,0.41,
+3182,1,bp3d,systemic,FJ2145,842,1.17,4.49,
+3183,1,bridge,systemic,,,0.24,0.41,
+3184,1,bp3d,systemic,FJ3099,2282,0.1,1.73,
+3185,1,bridge,systemic,,,0.08,0.41,
+3186,1,bp3d,pulmonary,FJ3032,2175,0.42,1.62,
+3187,1,bridge,pulmonary,,,0.22,0.42,
+3188,1,bp3d,systemic,FJ3486,2611,0.59,2.47,
+3189,1,bridge,systemic,,,0.22,0.43,
+3190,0,bp3d,systemic,FJ3115,2318,0.19,2.03,
+3191,0,bridge,systemic,,,0.15,0.43,
+3192,1,bp3d,systemic,FJ3083,2262,0.49,1.93,
+3193,1,bridge,systemic,,,0.42,0.44,
+3194,0,bp3d,systemic,FJ1696,123,0.13,1.81,
+3195,0,bridge,systemic,,,0.07,0.48,
+3196,1,bp3d,systemic,FJ3650,3155,0.11,0.38,
+3197,1,bridge,systemic,,,0.15,0.49,
+3198,0,bp3d,systemic,FJ2671,1724,0.12,0.65,
+3199,0,bridge,systemic,,,0.06,0.49,
+3200,1,bp3d,systemic,FJ2820,1843,5.15,1.41,
+3201,1,bridge,systemic,,,0.23,0.49,
+3202,1,bp3d,systemic,FJ2238,1222,0.15,0.64,
+3203,1,bridge,systemic,,,0.13,0.5,
+3204,1,bp3d,pulmonary,FJ3042,2190,0.22,1.96,
+3205,1,bridge,pulmonary,,,0.19,0.5,
+3206,1,bp3d,pulmonary,FJ3059,2213,0.31,2.38,
+3207,1,bridge,pulmonary,,,0.36,0.5,
+3208,1,bp3d,systemic,FJ3566,2821,1.04,1.3,
+3209,1,bridge,systemic,,,0.54,0.51,
+3210,1,bp3d,pulmonary,FJ3040,2187,0.69,0.93,
+3211,1,bridge,pulmonary,,,0.39,0.53,
+3212,0,bp3d,systemic,FJ1969,345,0.36,1.23,
+3213,0,bridge,systemic,,,0.12,0.53,
+3214,0,bp3d,systemic,FJ2642,1685,0.17,1.24,
+3215,0,bridge,systemic,,,0.11,0.54,
+3216,0,bp3d,systemic,FJ2054,517,0.32,1.02,
+3217,0,bridge,systemic,,,0.12,0.54,
+3218,0,bp3d,pulmonary,FJ2921,1977,0.55,2.99,
+3219,0,bridge,pulmonary,,,0.22,0.55,
+3220,1,bp3d,systemic,FJ3659,3194,1.35,0.94,
+3221,1,bridge,systemic,,,0.7,0.56,
+3222,0,bp3d,systemic,FJ2672,1725,0.14,1.95,
+3223,0,bridge,systemic,,,0.1,0.56,
+3224,0,bp3d,pulmonary,FJ2992,2106,0.21,0.86,
+3225,0,bridge,pulmonary,,,0.19,0.57,
+3226,0,bp3d,systemic,FJ3516,2681,0.17,1.59,
+3227,0,bridge,systemic,,,0.06,0.59,
+3228,1,bp3d,systemic,FJ3447,2501,0.27,1.26,
+3229,1,bridge,systemic,,,0.11,0.61,
+3230,0,bp3d,systemic,FJ3567,2828,0.82,2.95,
+3231,0,bridge,systemic,,,1.13,0.63,
+3232,0,bp3d,systemic,FJ3514,2670,0.26,0.75,
+3233,0,bridge,systemic,,,0.09,0.64,
+3234,1,bp3d,systemic,FJ3484,2602,0.95,1.19,
+3235,1,bridge,systemic,,,0.33,0.66,
+3236,1,bp3d,systemic,FJ2290,1392,0.15,0.42,
+3237,1,bridge,systemic,,,0.13,0.66,
+3238,1,bp3d,systemic,FJ2824,1895,6.22,0.77,
+3239,1,bridge,systemic,,,0.25,0.67,
+3240,1,bp3d,systemic,FJ3659,3193,1.35,0.86,
+3241,1,bridge,systemic,,,0.52,0.67,
+3242,0,bp3d,systemic,FJ3475,2569,0.09,0.54,
+3243,0,bridge,systemic,,,0.18,0.68,
+3244,1,bp3d,systemic,FJ3568,2830,1.01,0.6,
+3245,1,bridge,systemic,,,0.59,0.69,
+3246,0,bp3d,systemic,FJ3472,2564,0.2,1.5,
+3247,0,bridge,systemic,,,0.24,0.7,
+3248,0,bp3d,pulmonary,FJ2903,1950,0.34,0.51,
+3249,0,bridge,pulmonary,,,0.18,0.74,
+3250,1,bp3d,systemic,FJ2135,791,0.59,3.46,
+3251,1,bridge,systemic,,,0.94,0.77,
+3252,1,bp3d,pulmonary,FJ3049,2198,0.29,2.8,
+3253,1,bridge,pulmonary,,,0.14,0.77,
+3254,1,bp3d,systemic,FJ2099,668,0.61,3.48,
+3255,1,bridge,systemic,,,0.84,0.78,
+3256,0,bp3d,systemic,FJ3411,2385,2.14,0.77,
+3257,0,bridge,systemic,,,1.69,0.78,
+3258,0,bp3d,systemic,FJ1665,43,0.16,0.87,
+3259,0,bridge,systemic,,,0.15,0.78,
+3260,0,bp3d,systemic,FJ3411,2395,2.14,0.77,
+3261,0,bridge,systemic,,,0.48,0.79,
+3262,0,bp3d,systemic,FJ1931,276,1.63,2.93,
+3263,0,bridge,systemic,,,0.2,0.82,
+3264,0,bridge,systemic,,,0.25,0.83,
+3265,1,bp3d,systemic,FJ3648,3151,0.2,0.68,
+3266,1,bridge,systemic,,,0.11,0.83,
+3267,1,bridge,systemic,,,0.6,0.84,
+3268,0,bp3d,systemic,FJ3466,2548,0.88,0.2,
+3269,0,bridge,systemic,,,1.13,0.84,
+3270,0,bridge,systemic,,,0.08,0.86,
+3271,1,bridge,systemic,,,0.6,0.86,
+3272,1,bp3d,pulmonary,FJ3056,2209,0.26,0.43,
+3273,1,bridge,pulmonary,,,0.17,0.87,
+3274,1,bp3d,systemic,FJ1988,432,0.36,1.72,
+3275,1,bridge,systemic,,,0.11,0.89,
+3276,1,bp3d,pulmonary,FJ3026,2166,0.22,1.46,
+3277,1,bridge,pulmonary,,,0.3,0.92,
+3278,0,bp3d,pulmonary,FJ3011,2132,0.1,0.61,
+3279,0,bridge,pulmonary,,,0.12,0.92,
+3280,1,bp3d,systemic,FJ1988,431,0.36,1.13,
+3281,1,bridge,systemic,,,4.77,0.96,
+3282,0,bridge,systemic,,,0.32,0.99,
+3283,1,bp3d,pulmonary,FJ2946,2023,0.15,1.76,
+3284,1,bridge,pulmonary,,,0.3,1.21,
+3285,1,bridge,systemic,,,0.08,1.21,
+3286,0,bp3d,pulmonary,FJ2980,2088,0.23,0.77,
+3287,0,bridge,pulmonary,,,0.42,1.23,
+3288,0,bridge,systemic,,,0.1,1.29,
+3289,1,bp3d,systemic,FJ3482,2593,1.3,1.33,
+3290,1,bridge,systemic,,,0.36,1.31,
+3291,0,bp3d,systemic,FJ2162,869,0.31,2.11,
+3292,0,bridge,systemic,,,0.57,1.36,
+3293,0,bp3d,systemic,FJ2080,611,0.3,2.12,
+3294,0,bridge,systemic,,,0.59,1.36,
+3295,1,bridge,systemic,,,0.08,1.43,
+3296,0,bp3d,pulmonary,FJ3008,2128,0.63,2.85,
+3297,0,bridge,pulmonary,,,0.09,1.45,
+3298,1,bridge,systemic,,,1.49,1.46,
+3299,1,bp3d,pulmonary,FJ2936,2008,0.36,1.39,
+3300,1,bridge,pulmonary,,,0.2,0.13,
+3301,0,bp3d,systemic,FJ2170,887,0.82,3.83,
+3302,0,bridge,systemic,,,0.4,0.27,
+3303,0,gapfill,systemic,,,0.37,6.55,gap fill: right common carotid artery -> right internal carotid artery
+3304,0,bp3d,systemic,FJ3579,2873,0.57,0.22,
+3305,0,gapfill,systemic,,,0.31,5.59,gap fill: right subclavian artery -> right vertebral artery
+3306,0,bp3d,systemic,FJ2074,592,1.13,1.89,
+3307,0,gapfill,systemic,,,0.15,9.37,gap fill: left femoral artery -> left lateral circumflex femoral artery
+3308,0,gapfill,systemic,,,0.16,9.33,gap fill: right femoral artery -> right lateral circumflex femoral artery
+3309,1,gapfill,systemic,,,0.45,12.17,gap fill: right internal jugular vein -> right sigmoid sinus
+3310,0,gapfill,systemic,,,0.28,13.77,gap fill: left internal iliac artery -> left dorsal artery of penis
+3311,0,gapfill,systemic,,,0.29,13.78,gap fill: right internal iliac artery -> right dorsal artery of penis
+3312,2,heart,heart,,,,4.93,superior vena cava -> right atrium
+3313,2,heart,heart,,,,3.7,inferior vena cava -> right atrium
+3314,2,heart,heart,,,,1.41,coronary sinus -> right atrium
+3315,2,heart,heart,,,,5.35,right heart (pump) -> pulmonary trunk
+3316,2,heart,heart,,,,2.99,pulmonary vein -> left atrium
+3317,2,heart,heart,,,,2.9,pulmonary vein -> left atrium
+3318,2,heart,heart,,,,3.33,pulmonary vein -> left atrium
+3319,2,heart,heart,,,,2.35,pulmonary vein -> left atrium
+3320,2,heart,heart,,,,3.4,left heart (pump) -> ascending aorta
+3321,2,capillary,capillary,,,,1.48,capillary transition: head/neck
+3322,2,capillary,capillary,,,,2.85,capillary transition: head/neck
+3323,2,capillary,capillary,,,,2.32,capillary transition: head/neck
+3324,2,capillary,capillary,,,,1.92,capillary transition: head/neck
+3325,2,capillary,capillary,,,,2.36,capillary transition: head/neck
+3326,2,capillary,capillary,,,,2.67,capillary transition: head/neck
+3327,2,capillary,capillary,,,,3.32,capillary transition: head/neck
+3328,2,capillary,capillary,,,,2.41,capillary transition: head/neck
+3329,2,capillary,capillary,,,,3.51,capillary transition: head/neck
+3330,2,capillary,capillary,,,,3.88,capillary transition: head/neck
+3331,2,capillary,capillary,,,,2.89,capillary transition: head/neck
+3332,2,capillary,capillary,,,,3.06,capillary transition: head/neck
+3333,2,capillary,capillary,,,,1.85,capillary transition: head/neck
+3334,2,capillary,capillary,,,,3.76,capillary transition: head/neck
+3335,2,capillary,capillary,,,,2.2,capillary transition: head/neck
+3336,2,capillary,capillary,,,,4.15,capillary transition: head/neck
+3337,2,capillary,capillary,,,,0.73,capillary transition: head/neck
+3338,2,capillary,capillary,,,,0.49,capillary transition: head/neck
+3339,2,capillary,capillary,,,,2.63,capillary transition: head/neck
+3340,2,capillary,capillary,,,,2.49,capillary transition: head/neck
+3341,2,capillary,capillary,,,,1.17,capillary transition: head/neck
+3342,2,capillary,capillary,,,,1.52,capillary transition: head/neck
+3343,2,capillary,capillary,,,,0.47,capillary transition: head/neck
+3344,2,capillary,capillary,,,,0.81,capillary transition: head/neck
+3345,2,capillary,capillary,,,,2.55,capillary transition: head/neck
+3346,2,capillary,capillary,,,,0.78,capillary transition: head/neck
+3347,2,capillary,capillary,,,,1.21,capillary transition: head/neck
+3348,2,capillary,capillary,,,,1.93,capillary transition: head/neck
+3349,2,capillary,capillary,,,,0.74,capillary transition: head/neck
+3350,2,capillary,capillary,,,,1.35,capillary transition: head/neck
+3351,2,capillary,capillary,,,,1.81,capillary transition: head/neck
+3352,2,capillary,capillary,,,,1.07,capillary transition: head/neck
+3353,2,capillary,capillary,,,,1.17,capillary transition: head/neck
+3354,2,capillary,capillary,,,,2.39,capillary transition: head/neck
+3355,2,capillary,capillary,,,,0.97,capillary transition: head/neck
+3356,2,capillary,capillary,,,,2.37,capillary transition: head/neck
+3357,2,capillary,capillary,,,,1.53,capillary transition: head/neck
+3358,2,capillary,capillary,,,,1.44,capillary transition: head/neck
+3359,2,capillary,capillary,,,,1.06,capillary transition: head/neck
+3360,2,capillary,capillary,,,,0.82,capillary transition: head/neck
+3361,2,capillary,capillary,,,,1.13,capillary transition: head/neck
+3362,2,capillary,capillary,,,,0.98,capillary transition: head/neck
+3363,2,capillary,capillary,,,,1.31,capillary transition: head/neck
+3364,2,capillary,capillary,,,,1.26,capillary transition: head/neck
+3365,2,capillary,capillary,,,,0.47,capillary transition: head/neck
+3366,2,capillary,capillary,,,,1.2,capillary transition: head/neck
+3367,2,capillary,capillary,,,,1.12,capillary transition: head/neck
+3368,2,capillary,capillary,,,,0.9,capillary transition: head/neck
+3369,2,capillary,capillary,,,,1.69,capillary transition: head/neck
+3370,2,capillary,capillary,,,,1.9,capillary transition: head/neck
+3371,2,capillary,capillary,,,,1.86,capillary transition: head/neck
+3372,2,capillary,capillary,,,,3.22,capillary transition: head/neck
+3373,2,capillary,capillary,,,,2.78,capillary transition: head/neck
+3374,2,capillary,capillary,,,,2.06,capillary transition: head/neck
+3375,2,capillary,capillary,,,,1.92,capillary transition: liver
+3376,2,capillary,capillary,,,,1.67,capillary transition: liver
+3377,2,capillary,capillary,,,,1.84,capillary transition: liver
+3378,2,capillary,capillary,,,,2.79,capillary transition: liver
+3379,2,capillary,capillary,,,,0.91,capillary transition: liver
+3380,2,capillary,capillary,,,,1.61,capillary transition: liver
+3381,2,capillary,capillary,,,,1.34,capillary transition: liver
+3382,2,capillary,capillary,,,,3.73,capillary transition: liver
+3383,2,capillary,capillary,,,,0.85,capillary transition: liver
+3384,2,capillary,capillary,,,,1.76,capillary transition: thorax wall
+3385,2,capillary,capillary,,,,1.97,capillary transition: abdominal wall
+3386,2,capillary,capillary,,,,3.54,capillary transition: thorax wall
+3387,2,capillary,capillary,,,,2.68,capillary transition: thorax wall
+3388,2,capillary,capillary,,,,3.32,capillary transition: stomach
+3389,2,capillary,capillary,,,,1.44,capillary transition: thorax wall
+3390,2,capillary,capillary,,,,1.75,capillary transition: thorax wall
+3391,2,capillary,capillary,,,,2.23,capillary transition: thorax wall
+3392,2,capillary,capillary,,,,2.18,capillary transition: thorax wall
+3393,2,capillary,capillary,,,,3.97,capillary transition: abdominal wall
+3394,2,capillary,capillary,,,,3.59,capillary transition: stomach
+3395,2,capillary,capillary,,,,3.81,capillary transition: thorax wall
+3396,2,capillary,capillary,,,,2.1,capillary transition: thorax wall
+3397,2,capillary,capillary,,,,1.41,capillary transition: thorax wall
+3398,2,capillary,capillary,,,,0.15,capillary transition: abdominal wall
+3399,2,capillary,capillary,,,,4.45,capillary transition: abdominal wall
+3400,2,capillary,capillary,,,,1.69,capillary transition: thorax wall
+3401,2,capillary,capillary,,,,2.1,capillary transition: thorax wall
+3402,2,capillary,capillary,,,,0.15,capillary transition: abdominal wall
+3403,2,capillary,capillary,,,,1.12,capillary transition: abdominal wall
+3404,2,capillary,capillary,,,,2.16,capillary transition: thorax wall
+3405,2,capillary,capillary,,,,0.56,capillary transition: abdominal wall
+3406,2,capillary,capillary,,,,0.6,capillary transition: abdominal wall
+3407,2,capillary,capillary,,,,0.48,capillary transition: intestine
+3408,2,capillary,capillary,,,,0.91,capillary transition: intestine
+3409,2,capillary,capillary,,,,1.29,capillary transition: kidney R
+3410,2,capillary,capillary,,,,2.13,capillary transition: kidney R
+3411,2,capillary,capillary,,,,2.56,capillary transition: kidney R
+3412,2,capillary,capillary,,,,1.99,capillary transition: kidney L
+3413,2,capillary,capillary,,,,0.98,capillary transition: kidney L
+3414,2,capillary,capillary,,,,2.17,capillary transition: pelvis
+3415,2,capillary,capillary,,,,1.11,capillary transition: foot R
+3416,2,capillary,capillary,,,,1.84,capillary transition: foot L
+3417,2,capillary,capillary,,,,1.83,capillary transition: foot R
+3418,2,capillary,capillary,,,,1.44,capillary transition: foot L
+3419,2,capillary,capillary,,,,1.23,capillary transition: thigh/knee L
+3420,2,capillary,capillary,,,,0.68,capillary transition: foot L
+3421,2,capillary,capillary,,,,3.77,capillary transition: thigh/knee L
+3422,2,capillary,capillary,,,,4.9,capillary transition: foot L
+3423,2,capillary,capillary,,,,1.45,capillary transition: thigh/knee L
+3424,2,capillary,capillary,,,,1.92,capillary transition: thigh/knee L
+3425,2,capillary,capillary,,,,0.42,capillary transition: foot L
+3426,2,capillary,capillary,,,,1.77,capillary transition: thigh/knee L
+3427,2,capillary,capillary,,,,2.01,capillary transition: thigh/knee L
+3428,2,capillary,capillary,,,,2.33,capillary transition: thigh/knee L
+3429,2,capillary,capillary,,,,0.46,capillary transition: foot L
+3430,2,capillary,capillary,,,,2.68,capillary transition: foot L
+3431,2,capillary,capillary,,,,0.53,capillary transition: foot L
+3432,2,capillary,capillary,,,,1.29,capillary transition: foot L
+3433,2,capillary,capillary,,,,1.23,capillary transition: thigh/knee L
+3434,2,capillary,capillary,,,,1.59,capillary transition: thigh/knee L
+3435,2,capillary,capillary,,,,0.68,capillary transition: foot L
+3436,2,capillary,capillary,,,,1.65,capillary transition: thigh/knee L
+3437,2,capillary,capillary,,,,2.23,capillary transition: thigh/knee L
+3438,2,capillary,capillary,,,,3.54,capillary transition: foot L
+3439,2,capillary,capillary,,,,1.78,capillary transition: stomach
+3440,2,capillary,capillary,,,,0.74,capillary transition: thigh/knee L
+3441,2,capillary,capillary,,,,0.68,capillary transition: thigh/knee L
+3442,2,capillary,capillary,,,,1.34,capillary transition: thigh/knee R
+3443,2,capillary,capillary,,,,1.34,capillary transition: thigh/knee R
+3444,2,capillary,capillary,,,,0.68,capillary transition: foot R
+3445,2,capillary,capillary,,,,2.1,capillary transition: thigh/knee R
+3446,2,capillary,capillary,,,,3.72,capillary transition: thigh/knee R
+3447,2,capillary,capillary,,,,4.77,capillary transition: foot R
+3448,2,capillary,capillary,,,,0.68,capillary transition: foot R
+3449,2,capillary,capillary,,,,1.33,capillary transition: thigh/knee R
+3450,2,capillary,capillary,,,,1.88,capillary transition: thigh/knee R
+3451,2,capillary,capillary,,,,2.05,capillary transition: thigh/knee R
+3452,2,capillary,capillary,,,,2.22,capillary transition: thigh/knee R
+3453,2,capillary,capillary,,,,0.42,capillary transition: foot R
+3454,2,capillary,capillary,,,,1.63,capillary transition: foot R
+3455,2,capillary,capillary,,,,1.7,capillary transition: thigh/knee R
+3456,2,capillary,capillary,,,,1.96,capillary transition: thigh/knee R
+3457,2,capillary,capillary,,,,2.34,capillary transition: thigh/knee R
+3458,2,capillary,capillary,,,,0.46,capillary transition: foot R
+3459,2,capillary,capillary,,,,3.54,capillary transition: foot R
+3460,2,capillary,capillary,,,,1.85,capillary transition: stomach
+3461,2,capillary,capillary,,,,2.67,capillary transition: foot R
+3462,2,capillary,capillary,,,,0.73,capillary transition: thigh/knee R
+3463,2,capillary,capillary,,,,0.66,capillary transition: thigh/knee R
+3464,2,capillary,capillary,,,,1.0,capillary transition: foot L
+3465,2,capillary,capillary,,,,1.37,capillary transition: foot L
+3466,2,capillary,capillary,,,,1.26,capillary transition: foot L
+3467,2,capillary,capillary,,,,3.62,capillary transition: foot L
+3468,2,capillary,capillary,,,,3.35,capillary transition: pelvis
+3469,2,capillary,capillary,,,,1.23,capillary transition: pelvis
+3470,2,capillary,capillary,,,,3.48,capillary transition: thigh/knee L
+3471,2,capillary,capillary,,,,2.1,capillary transition: foot L
+3472,2,capillary,capillary,,,,0.53,capillary transition: foot L
+3473,2,capillary,capillary,,,,0.95,capillary transition: foot R
+3474,2,capillary,capillary,,,,1.18,capillary transition: foot R
+3475,2,capillary,capillary,,,,1.3,capillary transition: foot R
+3476,2,capillary,capillary,,,,1.42,capillary transition: foot R
+3477,2,capillary,capillary,,,,0.75,capillary transition: foot R
+3478,2,capillary,capillary,,,,1.72,capillary transition: foot R
+3479,2,capillary,capillary,,,,3.61,capillary transition: foot R
+3480,2,capillary,capillary,,,,3.43,capillary transition: pelvis
+3481,2,capillary,capillary,,,,1.29,capillary transition: pelvis
+3482,2,capillary,capillary,,,,0.54,capillary transition: foot R
+3483,2,capillary,capillary,,,,1.97,capillary transition: foot R
+3484,2,capillary,capillary,,,,0.54,capillary transition: foot R
+3485,2,capillary,capillary,,,,1.5,capillary transition: head/neck
+3486,2,capillary,capillary,,,,1.56,capillary transition: head/neck
+3487,2,capillary,capillary,,,,2.45,capillary transition: thorax wall
+3488,2,capillary,capillary,,,,0.56,capillary transition: upper arm L
+3489,2,capillary,capillary,,,,0.56,capillary transition: upper arm L
+3490,2,capillary,capillary,,,,3.02,capillary transition: forearm L
+3491,2,capillary,capillary,,,,1.61,capillary transition: upper arm L
+3492,2,capillary,capillary,,,,0.43,capillary transition: forearm L
+3493,2,capillary,capillary,,,,1.46,capillary transition: hand L
+3494,2,capillary,capillary,,,,1.62,capillary transition: thorax wall
+3495,2,capillary,capillary,,,,7.15,capillary transition: head/neck
+3496,2,capillary,capillary,,,,0.66,capillary transition: forearm L
+3497,2,capillary,capillary,,,,0.61,capillary transition: forearm L
+3498,2,capillary,capillary,,,,1.16,capillary transition: thorax wall
+3499,2,capillary,capillary,,,,8.62,capillary transition: thorax wall
+3500,2,capillary,capillary,,,,1.41,capillary transition: abdominal wall
+3501,2,capillary,capillary,,,,1.92,capillary transition: upper arm L
+3502,2,capillary,capillary,,,,1.5,capillary transition: forearm L
+3503,2,capillary,capillary,,,,0.75,capillary transition: hand L
+3504,2,capillary,capillary,,,,1.02,capillary transition: hand L
+3505,2,capillary,capillary,,,,1.57,capillary transition: hand L
+3506,2,capillary,capillary,,,,1.92,capillary transition: upper arm L
+3507,2,capillary,capillary,,,,0.88,capillary transition: thorax wall
+3508,2,capillary,capillary,,,,0.9,capillary transition: forearm L
+3509,2,capillary,capillary,,,,1.07,capillary transition: thorax wall
+3510,2,capillary,capillary,,,,4.44,capillary transition: thorax wall
+3511,2,capillary,capillary,,,,2.53,capillary transition: thorax wall
+3512,2,capillary,capillary,,,,4.95,capillary transition: head/neck
+3513,2,capillary,capillary,,,,2.43,capillary transition: thorax wall
+3514,2,capillary,capillary,,,,0.62,capillary transition: upper arm R
+3515,2,capillary,capillary,,,,0.62,capillary transition: upper arm R
+3516,2,capillary,capillary,,,,3.01,capillary transition: forearm R
+3517,2,capillary,capillary,,,,0.49,capillary transition: forearm R
+3518,2,capillary,capillary,,,,1.45,capillary transition: hand R
+3519,2,capillary,capillary,,,,1.43,capillary transition: thorax wall
+3520,2,capillary,capillary,,,,0.62,capillary transition: thorax wall
+3521,2,capillary,capillary,,,,6.15,capillary transition: head/neck
+3522,2,capillary,capillary,,,,0.52,capillary transition: forearm R
+3523,2,capillary,capillary,,,,0.57,capillary transition: forearm R
+3524,2,capillary,capillary,,,,0.52,capillary transition: forearm R
+3525,2,capillary,capillary,,,,1.16,capillary transition: upper arm R
+3526,2,capillary,capillary,,,,7.66,capillary transition: thorax wall
+3527,2,capillary,capillary,,,,1.44,capillary transition: abdominal wall
+3528,2,capillary,capillary,,,,0.63,capillary transition: forearm R
+3529,2,capillary,capillary,,,,0.53,capillary transition: hand R
+3530,2,capillary,capillary,,,,1.55,capillary transition: hand R
+3531,2,capillary,capillary,,,,1.83,capillary transition: upper arm R
+3532,2,capillary,capillary,,,,0.58,capillary transition: upper arm R
+3533,2,capillary,capillary,,,,0.91,capillary transition: forearm R
+3534,2,capillary,capillary,,,,0.56,capillary transition: hand R
+3535,2,capillary,capillary,,,,4.74,capillary transition: upper arm R
+3536,2,capillary,capillary,,,,2.53,capillary transition: thorax wall
+3537,2,capillary,capillary,,,,4.95,capillary transition: head/neck
+3538,2,capillary,capillary,,,,1.64,capillary transition: forearm R
+3539,2,capillary,capillary,,,,0.49,capillary transition: hand L
+3540,2,capillary,capillary,,,,0.49,capillary transition: hand L
+3541,2,capillary,capillary,,,,0.96,capillary transition: hand L
+3542,2,capillary,capillary,,,,0.06,capillary transition: hand L
+3543,2,capillary,capillary,,,,0.42,capillary transition: hand L
+3544,2,capillary,capillary,,,,0.16,capillary transition: hand L
+3545,2,capillary,capillary,,,,0.54,capillary transition: hand L
+3546,2,capillary,capillary,,,,2.51,capillary transition: thorax wall
+3547,2,capillary,capillary,,,,0.54,capillary transition: hand L
+3548,2,capillary,capillary,,,,0.55,capillary transition: hand L
+3549,2,capillary,capillary,,,,0.46,capillary transition: hand L
+3550,2,capillary,capillary,,,,0.65,capillary transition: hand L
+3551,2,capillary,capillary,,,,1.07,capillary transition: hand L
+3552,2,capillary,capillary,,,,0.06,capillary transition: hand L
+3553,2,capillary,capillary,,,,0.16,capillary transition: hand L
+3554,2,capillary,capillary,,,,2.26,capillary transition: hand L
+3555,2,capillary,capillary,,,,0.57,capillary transition: hand R
+3556,2,capillary,capillary,,,,0.32,capillary transition: hand R
+3557,2,capillary,capillary,,,,0.32,capillary transition: hand R
+3558,2,capillary,capillary,,,,0.84,capillary transition: hand R
+3559,2,capillary,capillary,,,,0.07,capillary transition: hand R
+3560,2,capillary,capillary,,,,0.4,capillary transition: hand R
+3561,2,capillary,capillary,,,,0.16,capillary transition: hand R
+3562,2,capillary,capillary,,,,0.54,capillary transition: hand R
+3563,2,capillary,capillary,,,,0.43,capillary transition: hand R
+3564,2,capillary,capillary,,,,0.49,capillary transition: hand R
+3565,2,capillary,capillary,,,,1.4,capillary transition: thorax wall
+3566,2,capillary,capillary,,,,0.54,capillary transition: hand R
+3567,2,capillary,capillary,,,,0.55,capillary transition: hand R
+3568,2,capillary,capillary,,,,0.48,capillary transition: hand R
+3569,2,capillary,capillary,,,,0.49,capillary transition: hand R
+3570,2,capillary,capillary,,,,0.43,capillary transition: hand R
+3571,2,capillary,capillary,,,,1.07,capillary transition: hand R
+3572,2,capillary,capillary,,,,0.07,capillary transition: hand R
+3573,2,capillary,capillary,,,,0.16,capillary transition: hand R
+3574,2,capillary,capillary,,,,2.86,capillary transition: upper arm R
+3575,2,capillary,capillary,,,,2.85,capillary transition: upper arm L
+3576,2,capillary,capillary,,,,0.44,capillary transition: liver
+3577,2,capillary,capillary,,,,1.11,capillary transition: liver
+3578,2,capillary,capillary,,,,3.53,capillary transition: liver
+3579,2,capillary,capillary,,,,3.75,capillary transition: liver
+3580,2,capillary,capillary,,,,1.34,capillary transition: liver
+3581,2,capillary,capillary,,,,1.59,capillary transition: liver
+3582,2,capillary,capillary,,,,2.98,capillary transition: liver
+3583,2,capillary,capillary,,,,1.38,capillary transition: liver
+3584,2,capillary,capillary,,,,1.78,capillary transition: liver
+3585,2,capillary,capillary,,,,1.85,capillary transition: liver
+3586,2,capillary,capillary,,,,1.78,capillary transition: spleen
+3587,2,capillary,capillary,,,,1.18,capillary transition: spleen
+3588,2,capillary,capillary,,,,0.33,capillary transition: heart wall
+3589,2,capillary,capillary,,,,1.11,capillary transition: heart wall
+3590,2,capillary,capillary,,,,0.65,capillary transition: heart wall
+3591,2,capillary,capillary,,,,0.98,capillary transition: heart wall
+3592,2,capillary,capillary,,,,1.56,capillary transition: heart wall
+3593,2,capillary,capillary,,,,1.15,capillary transition: heart wall
+3594,2,capillary,capillary,,,,1.02,capillary transition: heart wall
+3595,2,capillary,capillary,,,,0.37,capillary transition: heart wall
+3596,2,capillary,capillary,,,,1.09,capillary transition: heart wall
+3597,2,capillary,capillary,,,,0.21,capillary transition: heart wall
+3598,2,capillary,capillary,,,,0.32,capillary transition: heart wall
+3599,2,capillary,capillary,,,,0.33,capillary transition: heart wall
+3600,2,capillary,capillary,,,,0.43,capillary transition: heart wall
+3601,2,capillary,capillary,,,,0.58,capillary transition: heart wall
+3602,2,capillary,capillary,,,,0.57,capillary transition: heart wall
+3603,2,capillary,capillary,,,,1.07,capillary transition: heart wall
+3604,2,capillary,capillary,,,,0.27,capillary transition: heart wall
+3605,2,capillary,capillary,,,,0.31,capillary transition: heart wall
+3606,2,capillary,capillary,,,,0.89,capillary transition: heart wall
+3607,2,capillary,capillary,,,,2.85,capillary transition: heart wall
+3608,2,capillary,capillary,,,,0.5,capillary transition: heart wall
+3609,2,capillary,capillary,,,,0.37,capillary transition: heart wall
+3610,2,capillary,capillary,,,,0.64,capillary transition: heart wall
+3611,2,capillary,capillary,,,,0.11,capillary transition: heart wall
+3612,2,capillary,capillary,,,,0.5,capillary transition: heart wall
+3613,2,capillary,capillary,,,,0.64,capillary transition: heart wall
+3614,2,capillary,capillary,,,,0.74,capillary transition: heart wall
+3615,2,capillary,capillary,,,,0.21,capillary transition: heart wall
+3616,2,capillary,capillary,,,,0.37,capillary transition: heart wall
+3617,2,capillary,capillary,,,,0.83,capillary transition: heart wall
+3618,2,capillary,capillary,,,,0.38,capillary transition: heart wall
+3619,2,capillary,capillary,,,,0.31,capillary transition: heart wall
+3620,2,capillary,capillary,,,,0.43,capillary transition: heart wall
+3621,2,capillary,capillary,,,,0.36,capillary transition: heart wall
+3622,2,capillary,capillary,,,,0.51,capillary transition: heart wall
+3623,2,capillary,capillary,,,,0.36,capillary transition: heart wall
+3624,2,capillary,capillary,,,,0.38,capillary transition: heart wall
+3625,2,capillary,capillary,,,,1.04,capillary transition: heart wall
+3626,2,capillary,capillary,,,,0.52,capillary transition: heart wall
+3627,2,capillary,capillary,,,,2.04,capillary transition: heart wall
+3628,2,capillary,capillary,,,,0.27,capillary transition: heart wall
+3629,2,capillary,capillary,,,,1.65,capillary transition: heart wall
+3630,2,capillary,capillary,,,,1.62,capillary transition: heart wall
+3631,2,capillary,capillary,,,,1.01,capillary transition: heart wall
+3632,2,capillary,capillary,,,,1.82,capillary transition: heart wall
+3633,2,capillary,capillary,,,,2.53,capillary transition: heart wall
+3634,2,capillary,capillary,,,,2.04,capillary transition: liver
+3635,2,capillary,capillary,,,,1.18,capillary transition: liver
+3636,2,capillary,capillary,,,,1.27,capillary transition: liver
+3637,2,capillary,capillary,,,,2.23,capillary transition: liver
+3638,2,capillary,capillary,,,,2.46,capillary transition: liver
+3639,2,capillary,capillary,,,,2.06,capillary transition: liver
+3640,2,capillary,capillary,,,,1.61,capillary transition: liver
+3641,2,capillary,capillary,,,,2.26,capillary transition: liver
+3642,2,capillary,capillary,,,,1.84,capillary transition: liver
+3643,2,capillary,capillary,,,,0.54,capillary transition: liver
+3644,2,capillary,capillary,,,,1.27,capillary transition: liver
+3645,2,capillary,capillary,,,,0.77,capillary transition: liver
+3646,2,capillary,capillary,,,,1.74,capillary transition: liver
+3647,2,capillary,capillary,,,,2.18,capillary transition: lung
+3648,2,capillary,capillary,,,,1.06,capillary transition: lung
+3649,2,capillary,capillary,,,,1.01,capillary transition: lung
+3650,2,capillary,capillary,,,,1.45,capillary transition: lung
+3651,2,capillary,capillary,,,,2.03,capillary transition: lung
+3652,2,capillary,capillary,,,,3.42,capillary transition: lung
+3653,2,capillary,capillary,,,,2.76,capillary transition: lung
+3654,2,capillary,capillary,,,,1.78,capillary transition: lung
+3655,2,capillary,capillary,,,,1.61,capillary transition: lung
+3656,2,capillary,capillary,,,,1.46,capillary transition: lung
+3657,2,capillary,capillary,,,,1.76,capillary transition: lung
+3658,2,capillary,capillary,,,,2.28,capillary transition: lung
+3659,2,capillary,capillary,,,,2.15,capillary transition: lung
+3660,2,capillary,capillary,,,,3.32,capillary transition: lung
+3661,2,capillary,capillary,,,,3.94,capillary transition: lung
+3662,2,capillary,capillary,,,,2.64,capillary transition: lung
+3663,2,capillary,capillary,,,,0.51,capillary transition: lung
+3664,2,capillary,capillary,,,,2.26,capillary transition: lung
+3665,2,capillary,capillary,,,,2.8,capillary transition: lung
+3666,2,capillary,capillary,,,,3.48,capillary transition: lung
+3667,2,capillary,capillary,,,,2.39,capillary transition: lung
+3668,2,capillary,capillary,,,,1.68,capillary transition: lung
+3669,2,capillary,capillary,,,,2.36,capillary transition: lung
+3670,2,capillary,capillary,,,,0.22,capillary transition: lung
+3671,2,capillary,capillary,,,,1.44,capillary transition: lung
+3672,2,capillary,capillary,,,,2.52,capillary transition: lung
+3673,2,capillary,capillary,,,,1.07,capillary transition: lung
+3674,2,capillary,capillary,,,,1.62,capillary transition: lung
+3675,2,capillary,capillary,,,,2.91,capillary transition: lung
+3676,2,capillary,capillary,,,,0.48,capillary transition: lung
+3677,2,capillary,capillary,,,,1.19,capillary transition: lung
+3678,2,capillary,capillary,,,,3.42,capillary transition: lung
+3679,2,capillary,capillary,,,,1.7,capillary transition: lung
+3680,2,capillary,capillary,,,,2.28,capillary transition: lung
+3681,2,capillary,capillary,,,,0.22,capillary transition: lung
+3682,2,capillary,capillary,,,,1.78,capillary transition: lung
+3683,2,capillary,capillary,,,,0.51,capillary transition: lung
+3684,2,capillary,capillary,,,,1.61,capillary transition: lung
+3685,2,capillary,capillary,,,,2.04,capillary transition: lung
+3686,2,capillary,capillary,,,,1.4,capillary transition: lung
+3687,2,capillary,capillary,,,,2.19,capillary transition: lung
+3688,2,capillary,capillary,,,,1.12,capillary transition: lung
+3689,2,capillary,capillary,,,,2.15,capillary transition: lung
+3690,2,capillary,capillary,,,,2.8,capillary transition: lung
+3691,2,capillary,capillary,,,,1.63,capillary transition: lung
+3692,2,capillary,capillary,,,,1.3,capillary transition: lung
+3693,2,capillary,capillary,,,,2.51,capillary transition: lung
+3694,2,capillary,capillary,,,,2.29,capillary transition: lung
+3695,2,capillary,capillary,,,,1.4,capillary transition: lung
+3696,2,capillary,capillary,,,,0.5,capillary transition: lung
+3697,2,capillary,capillary,,,,1.21,capillary transition: lung
+3698,2,capillary,capillary,,,,1.44,capillary transition: lung
+3699,2,capillary,capillary,,,,0.48,capillary transition: lung
+3700,2,capillary,capillary,,,,0.89,capillary transition: lung
+3701,2,capillary,capillary,,,,1.52,capillary transition: lung
+3702,2,capillary,capillary,,,,1.19,capillary transition: lung
+3703,2,capillary,capillary,,,,1.06,capillary transition: lung
+3704,2,capillary,capillary,,,,1.01,capillary transition: lung
+3705,2,capillary,capillary,,,,1.01,capillary transition: lung
+3706,2,capillary,capillary,,,,0.46,capillary transition: lung
+3707,2,capillary,capillary,,,,2.39,capillary transition: lung
+3708,2,capillary,capillary,,,,1.68,capillary transition: lung
+3709,2,capillary,capillary,,,,2.09,capillary transition: lung
+3710,2,capillary,capillary,,,,1.43,capillary transition: lung
+3711,2,capillary,capillary,,,,4.96,capillary transition: lung
+3712,2,capillary,capillary,,,,5.03,capillary transition: lung
+3713,2,capillary,capillary,,,,2.01,capillary transition: lung
+3714,2,capillary,capillary,,,,1.3,capillary transition: lung
+3715,2,capillary,capillary,,,,1.87,capillary transition: lung
+3716,2,capillary,capillary,,,,2.7,capillary transition: lung
+3717,2,capillary,capillary,,,,2.53,capillary transition: lung
+3718,2,capillary,capillary,,,,1.14,capillary transition: lung
+3719,2,capillary,capillary,,,,1.19,capillary transition: lung
+3720,2,capillary,capillary,,,,1.44,capillary transition: lung
+3721,2,capillary,capillary,,,,2.71,capillary transition: lung
+3722,2,capillary,capillary,,,,1.29,capillary transition: lung
+3723,2,capillary,capillary,,,,0.63,capillary transition: lung
+3724,2,capillary,capillary,,,,1.15,capillary transition: lung
+3725,2,capillary,capillary,,,,1.68,capillary transition: lung
+3726,2,capillary,capillary,,,,1.24,capillary transition: lung
+3727,2,capillary,capillary,,,,0.93,capillary transition: lung
+3728,2,capillary,capillary,,,,1.56,capillary transition: lung
+3729,2,capillary,capillary,,,,2.01,capillary transition: lung
+3730,2,capillary,capillary,,,,2.2,capillary transition: lung
+3731,2,capillary,capillary,,,,1.16,capillary transition: lung
+3732,2,capillary,capillary,,,,1.73,capillary transition: lung
+3733,2,capillary,capillary,,,,0.38,capillary transition: lung
+3734,2,capillary,capillary,,,,2.34,capillary transition: lung
+3735,2,capillary,capillary,,,,1.29,capillary transition: lung
+3736,2,capillary,capillary,,,,2.04,capillary transition: lung
+3737,2,capillary,capillary,,,,3.33,capillary transition: lung
+3738,2,capillary,capillary,,,,1.15,capillary transition: lung
+3739,2,capillary,capillary,,,,1.25,capillary transition: lung
+3740,2,capillary,capillary,,,,0.13,capillary transition: lung
+3741,2,capillary,capillary,,,,0.79,capillary transition: lung
+3742,2,capillary,capillary,,,,1.22,capillary transition: lung
+3743,2,capillary,capillary,,,,1.69,capillary transition: lung
+3744,2,capillary,capillary,,,,2.4,capillary transition: lung
+3745,2,capillary,capillary,,,,2.06,capillary transition: lung
+3746,2,capillary,capillary,,,,1.1,capillary transition: lung
+3747,2,capillary,capillary,,,,1.43,capillary transition: lung
+3748,2,capillary,capillary,,,,1.19,capillary transition: lung
+3749,2,capillary,capillary,,,,1.49,capillary transition: lung
+3750,2,capillary,capillary,,,,0.82,capillary transition: lung
+3751,2,capillary,capillary,,,,1.44,capillary transition: lung
+3752,2,capillary,capillary,,,,1.21,capillary transition: lung
+3753,2,capillary,capillary,,,,2.03,capillary transition: lung
+3754,2,capillary,capillary,,,,1.29,capillary transition: lung
+3755,2,capillary,capillary,,,,1.25,capillary transition: lung
+3756,2,capillary,capillary,,,,0.63,capillary transition: lung
+3757,2,capillary,capillary,,,,1.24,capillary transition: lung
+3758,2,capillary,capillary,,,,0.93,capillary transition: lung
+3759,2,capillary,capillary,,,,1.88,capillary transition: lung
+3760,2,capillary,capillary,,,,1.94,capillary transition: lung
+3761,2,capillary,capillary,,,,1.15,capillary transition: lung
+3762,2,capillary,capillary,,,,1.16,capillary transition: lung
+3763,2,capillary,capillary,,,,1.68,capillary transition: lung
+3764,2,capillary,capillary,,,,1.91,capillary transition: lung
+3765,2,capillary,capillary,,,,1.43,capillary transition: lung
+3766,2,capillary,capillary,,,,1.99,capillary transition: lung
+3767,2,capillary,capillary,,,,1.03,capillary transition: lung
+3768,2,capillary,capillary,,,,0.61,capillary transition: lung
+3769,2,capillary,capillary,,,,0.13,capillary transition: lung
+3770,2,capillary,capillary,,,,1.39,capillary transition: lung
+3771,2,capillary,capillary,,,,1.56,capillary transition: lung
+3772,2,capillary,capillary,,,,1.15,capillary transition: lung
+3773,2,capillary,capillary,,,,0.38,capillary transition: lung
+3774,2,capillary,capillary,,,,0.89,capillary transition: lung
+3775,2,capillary,capillary,,,,1.52,capillary transition: lung
+3776,2,capillary,capillary,,,,1.56,capillary transition: lung
+3777,2,capillary,capillary,,,,0.71,capillary transition: lung
+3778,2,capillary,capillary,,,,0.76,capillary transition: lung
+3779,2,capillary,capillary,,,,2.39,capillary transition: lung
+3780,2,capillary,capillary,,,,2.98,capillary transition: lung
+3781,2,capillary,capillary,,,,1.66,capillary transition: lung
+3782,2,capillary,capillary,,,,0.42,capillary transition: lung
+3783,2,capillary,capillary,,,,0.94,capillary transition: lung
+3784,2,capillary,capillary,,,,1.32,capillary transition: lung
+3785,2,capillary,capillary,,,,2.73,capillary transition: lung
+3786,2,capillary,capillary,,,,1.1,capillary transition: lung
+3787,2,capillary,capillary,,,,0.9,capillary transition: lung
+3788,2,capillary,capillary,,,,2.24,capillary transition: lung
+3789,2,capillary,capillary,,,,2.47,capillary transition: liver
+3790,2,capillary,capillary,,,,2.54,capillary transition: liver
+3791,2,capillary,capillary,,,,1.13,capillary transition: liver
+3792,2,capillary,capillary,,,,0.85,capillary transition: liver
+3793,2,capillary,capillary,,,,1.04,capillary transition: liver
+3794,2,capillary,capillary,,,,1.45,capillary transition: liver
+3795,2,capillary,capillary,,,,1.45,capillary transition: liver
+3796,2,capillary,capillary,,,,1.15,capillary transition: liver
+3797,2,capillary,capillary,,,,1.85,capillary transition: liver
+3798,2,capillary,capillary,,,,0.55,capillary transition: liver
+3799,2,capillary,capillary,,,,1.78,capillary transition: liver
+3800,2,capillary,capillary,,,,0.92,capillary transition: liver
+3801,2,capillary,capillary,,,,0.42,capillary transition: liver
+3802,2,capillary,capillary,,,,0.9,capillary transition: liver
+3803,2,capillary,capillary,,,,0.85,capillary transition: liver
+3804,2,capillary,capillary,,,,0.5,capillary transition: liver
+3805,2,capillary,capillary,,,,1.19,capillary transition: liver
+3806,2,capillary,capillary,,,,1.36,capillary transition: liver
+3807,2,capillary,capillary,,,,1.85,capillary transition: liver
+3808,2,capillary,capillary,,,,0.79,capillary transition: liver
+3809,2,capillary,capillary,,,,1.47,capillary transition: liver
+3810,2,capillary,capillary,,,,0.71,capillary transition: liver
+3811,2,capillary,capillary,,,,1.7,capillary transition: liver
+3812,2,capillary,capillary,,,,0.77,capillary transition: liver
+3813,2,capillary,capillary,,,,4.25,capillary transition: liver
+3814,2,capillary,capillary,,,,2.43,capillary transition: liver
+3815,2,capillary,capillary,,,,1.66,capillary transition: liver
+3816,2,capillary,capillary,,,,0.55,capillary transition: liver
+3817,2,capillary,capillary,,,,2.37,capillary transition: stomach
+3818,2,capillary,capillary,,,,1.86,capillary transition: liver
+3819,2,capillary,capillary,,,,3.55,capillary transition: liver
+3820,2,capillary,capillary,,,,1.61,capillary transition: liver
+3821,2,capillary,capillary,,,,1.29,capillary transition: liver
+3822,2,capillary,capillary,,,,2.07,capillary transition: liver
+3823,2,capillary,capillary,,,,0.48,capillary transition: spleen
+3824,2,capillary,capillary,,,,1.99,capillary transition: intestine
+3825,2,capillary,capillary,,,,2.02,capillary transition: thorax wall
+3826,2,capillary,capillary,,,,1.55,capillary transition: thorax wall
+3827,2,capillary,capillary,,,,3.02,capillary transition: thorax wall
+3828,2,capillary,capillary,,,,3.1,capillary transition: thorax wall
+3829,2,capillary,capillary,,,,0.56,capillary transition: intestine
+3830,2,capillary,capillary,,,,1.37,capillary transition: intestine
+3831,2,capillary,capillary,,,,0.74,capillary transition: intestine
+3832,2,capillary,capillary,,,,1.38,capillary transition: thorax wall
+3833,2,capillary,capillary,,,,2.05,capillary transition: thorax wall
+3834,2,capillary,capillary,,,,0.49,capillary transition: pancreas
+3835,2,capillary,capillary,,,,1.76,capillary transition: pelvis
+3836,2,capillary,capillary,,,,0.5,capillary transition: intestine
+3837,2,capillary,capillary,,,,0.5,capillary transition: spleen
+3838,2,capillary,capillary,,,,1.9,capillary transition: pancreas
+3839,2,capillary,capillary,,,,0.96,capillary transition: intestine
+3840,2,capillary,capillary,,,,0.96,capillary transition: intestine
+3841,2,capillary,capillary,,,,1.96,capillary transition: intestine
+3842,2,capillary,capillary,,,,0.81,capillary transition: pancreas
+3843,2,capillary,capillary,,,,1.33,capillary transition: thorax wall
+3844,2,capillary,capillary,,,,1.57,capillary transition: abdominal wall
+3845,2,capillary,capillary,,,,1.92,capillary transition: thorax wall
+3846,2,capillary,capillary,,,,1.09,capillary transition: abdominal wall
+3847,2,capillary,capillary,,,,0.46,capillary transition: abdominal wall
+3848,2,capillary,capillary,,,,0.37,capillary transition: kidney L
+3849,2,capillary,capillary,,,,0.07,capillary transition: kidney L
+3850,2,capillary,capillary,,,,0.12,capillary transition: kidney L
+3851,2,capillary,capillary,,,,1.75,capillary transition: pelvis
+3852,2,capillary,capillary,,,,1.34,capillary transition: kidney L
+3853,2,capillary,capillary,,,,1.36,capillary transition: kidney L
+3854,2,capillary,capillary,,,,2.65,capillary transition: pelvis
+3855,2,capillary,capillary,,,,6.2,capillary transition: pelvis
+3856,2,capillary,capillary,,,,1.74,capillary transition: kidney L
+3857,2,capillary,capillary,,,,0.89,capillary transition: kidney L
+3858,2,capillary,capillary,,,,1.09,capillary transition: kidney L
+3859,2,capillary,capillary,,,,0.07,capillary transition: kidney L
+3860,2,capillary,capillary,,,,1.74,capillary transition: kidney L
+3861,2,capillary,capillary,,,,1.63,capillary transition: kidney L
+3862,2,capillary,capillary,,,,1.23,capillary transition: head/neck
+3863,2,capillary,capillary,,,,1.39,capillary transition: head/neck
+3864,2,capillary,capillary,,,,1.01,capillary transition: abdominal wall
+3865,2,capillary,capillary,,,,1.2,capillary transition: intestine
+3866,2,capillary,capillary,,,,2.52,capillary transition: pelvis
+3867,2,capillary,capillary,,,,0.41,capillary transition: pelvis
+3868,2,capillary,capillary,,,,0.38,capillary transition: pelvis
+3869,2,capillary,capillary,,,,0.93,capillary transition: stomach
+3870,2,capillary,capillary,,,,0.77,capillary transition: stomach
+3871,2,capillary,capillary,,,,0.63,capillary transition: stomach
+3872,2,capillary,capillary,,,,1.19,capillary transition: stomach
+3873,2,capillary,capillary,,,,5.45,capillary transition: abdominal wall
+3874,2,capillary,capillary,,,,1.64,capillary transition: stomach
+3875,2,capillary,capillary,,,,0.4,capillary transition: stomach
+3876,2,capillary,capillary,,,,6.33,capillary transition: pelvis
+3877,2,capillary,capillary,,,,0.84,capillary transition: thorax wall
+3878,2,capillary,capillary,,,,2.88,capillary transition: thorax wall
+3879,2,capillary,capillary,,,,0.46,capillary transition: abdominal wall
+3880,2,capillary,capillary,,,,2.14,capillary transition: thorax wall
+3881,2,capillary,capillary,,,,3.27,capillary transition: abdominal wall
+3882,2,capillary,capillary,,,,2.46,capillary transition: abdominal wall
+3883,2,capillary,capillary,,,,1.69,capillary transition: abdominal wall
+3884,2,capillary,capillary,,,,1.24,capillary transition: pelvis
+3885,2,capillary,capillary,,,,4.08,capillary transition: pelvis
+3886,2,capillary,capillary,,,,3.23,capillary transition: pelvis
+3887,2,capillary,capillary,,,,7.02,capillary transition: stomach
+3888,2,capillary,capillary,,,,2.66,capillary transition: pelvis
+3889,2,capillary,capillary,,,,0.11,capillary transition: pelvis
+3890,2,capillary,capillary,,,,0.11,capillary transition: pelvis
+3891,2,capillary,capillary,,,,5.39,capillary transition: pelvis
+3892,2,capillary,capillary,,,,1.78,capillary transition: abdominal wall
+3893,2,capillary,capillary,,,,0.27,capillary transition: intestine
+3894,2,capillary,capillary,,,,0.3,capillary transition: intestine
+3895,2,capillary,capillary,,,,0.3,capillary transition: intestine
+3896,2,capillary,capillary,,,,0.27,capillary transition: intestine
+3897,2,capillary,capillary,,,,0.94,capillary transition: spleen
+3898,2,capillary,capillary,,,,0.3,capillary transition: pancreas
+3899,2,capillary,capillary,,,,0.68,capillary transition: pancreas
+3900,2,capillary,capillary,,,,1.17,capillary transition: intestine
+3901,2,capillary,capillary,,,,0.63,capillary transition: kidney R
+3902,2,capillary,capillary,,,,0.72,capillary transition: kidney R
+3903,2,capillary,capillary,,,,0.08,capillary transition: kidney R
+3904,2,capillary,capillary,,,,1.02,capillary transition: kidney R
+3905,2,capillary,capillary,,,,0.03,capillary transition: kidney R
+3906,2,capillary,capillary,,,,3.88,capillary transition: pelvis
+3907,2,capillary,capillary,,,,6.54,capillary transition: pelvis
+3908,2,capillary,capillary,,,,0.57,capillary transition: kidney R
+3909,2,capillary,capillary,,,,0.03,capillary transition: kidney R
+3910,2,capillary,capillary,,,,1.09,capillary transition: kidney R
+3911,2,capillary,capillary,,,,0.08,capillary transition: kidney R
+3912,2,capillary,capillary,,,,1.24,capillary transition: kidney R
+3913,2,capillary,capillary,,,,1.11,capillary transition: kidney R
+3914,2,capillary,capillary,,,,1.13,capillary transition: kidney R
+3915,2,capillary,capillary,,,,1.7,capillary transition: kidney R
+3916,2,capillary,capillary,,,,0.34,capillary transition: intestine
+3917,2,capillary,capillary,,,,0.58,capillary transition: intestine
+3918,2,capillary,capillary,,,,0.86,capillary transition: intestine
+3919,2,capillary,capillary,,,,0.58,capillary transition: intestine
+3920,2,capillary,capillary,,,,0.34,capillary transition: intestine
+3921,2,capillary,capillary,,,,1.01,capillary transition: pelvis
+3922,2,capillary,capillary,,,,0.44,capillary transition: pelvis
+3923,2,capillary,capillary,,,,1.18,capillary transition: pelvis
+3924,2,capillary,capillary,,,,0.34,capillary transition: stomach
+3925,2,capillary,capillary,,,,0.67,capillary transition: stomach
+3926,2,capillary,capillary,,,,1.29,capillary transition: stomach
+3927,2,capillary,capillary,,,,5.51,capillary transition: abdominal wall
+3928,2,capillary,capillary,,,,2.51,capillary transition: stomach
+3929,2,capillary,capillary,,,,0.4,capillary transition: stomach
+3930,2,capillary,capillary,,,,5.61,capillary transition: pelvis
+3931,2,capillary,capillary,,,,3.09,capillary transition: pelvis
+3932,2,capillary,capillary,,,,2.86,capillary transition: pelvis
+3933,2,capillary,capillary,,,,6.57,capillary transition: stomach
+3934,2,capillary,capillary,,,,2.19,capillary transition: pelvis
+3935,2,capillary,capillary,,,,0.11,capillary transition: pelvis
+3936,2,capillary,capillary,,,,0.11,capillary transition: pelvis
+3937,2,capillary,capillary,,,,1.65,capillary transition: thorax wall
+3938,2,capillary,capillary,,,,1.3,capillary transition: thorax wall
+3939,2,capillary,capillary,,,,1.12,capillary transition: thorax wall
+3940,2,capillary,capillary,,,,2.13,capillary transition: thorax wall
+3941,2,capillary,capillary,,,,1.47,capillary transition: thorax wall
+3942,2,capillary,capillary,,,,1.07,capillary transition: abdominal wall
+3943,2,capillary,capillary,,,,2.38,capillary transition: abdominal wall
+3944,2,capillary,capillary,,,,2.63,capillary transition: abdominal wall
+3945,2,capillary,capillary,,,,2.1,capillary transition: abdominal wall
+3946,2,capillary,capillary,,,,1.38,capillary transition: abdominal wall
+3947,2,capillary,capillary,,,,0.92,capillary transition: abdominal wall
+3948,2,capillary,capillary,,,,1.74,capillary transition: abdominal wall
+3949,2,capillary,capillary,,,,3.99,capillary transition: abdominal wall
+3950,2,capillary,capillary,,,,2.24,capillary transition: abdominal wall
+3951,2,capillary,capillary,,,,1.12,capillary transition: abdominal wall
+3952,2,capillary,capillary,,,,0.86,capillary transition: abdominal wall
+3953,2,capillary,capillary,,,,0.26,capillary transition: intestine
+3954,2,capillary,capillary,,,,0.26,capillary transition: spleen
+3955,2,capillary,capillary,,,,0.34,capillary transition: spleen
+3956,2,capillary,capillary,,,,1.13,capillary transition: spleen
+3957,2,capillary,capillary,,,,0.34,capillary transition: spleen
+3958,2,capillary,capillary,,,,1.57,capillary transition: thorax wall
+3959,2,capillary,capillary,,,,0.25,capillary transition: intestine
+3960,2,capillary,capillary,,,,1.91,capillary transition: thorax wall
+3961,2,capillary,capillary,,,,1.88,capillary transition: thorax wall
+3962,2,capillary,capillary,,,,0.99,capillary transition: thorax wall
+3963,2,capillary,capillary,,,,1.65,capillary transition: thorax wall
+3964,2,capillary,capillary,,,,1.61,capillary transition: abdominal wall
+3965,2,capillary,capillary,,,,1.07,capillary transition: abdominal wall
+3966,2,capillary,capillary,,,,0.39,capillary transition: abdominal wall
+3967,2,capillary,capillary,,,,0.91,capillary transition: pancreas
+3968,2,capillary,capillary,,,,0.34,capillary transition: intestine
+3969,2,capillary,capillary,,,,0.34,capillary transition: spleen
+3970,2,capillary,capillary,,,,1.76,capillary transition: abdominal wall
+3971,2,capillary,capillary,,,,0.81,capillary transition: head/neck
+3972,2,capillary,capillary,,,,2.28,capillary transition: head/neck
+3973,2,capillary,capillary,,,,1.74,capillary transition: head/neck
+3974,2,capillary,capillary,,,,0.47,capillary transition: head/neck
+3975,2,capillary,capillary,,,,0.79,capillary transition: head/neck
+3976,2,capillary,capillary,,,,0.32,capillary transition: head/neck
+3977,2,capillary,capillary,,,,1.66,capillary transition: head/neck
+3978,2,capillary,capillary,,,,0.89,capillary transition: head/neck
+3979,2,capillary,capillary,,,,0.31,capillary transition: head/neck
+3980,2,capillary,capillary,,,,1.77,capillary transition: head/neck
+3981,2,capillary,capillary,,,,3.41,capillary transition: head/neck
+3982,2,capillary,capillary,,,,2.79,capillary transition: head/neck
+3983,2,capillary,capillary,,,,1.19,capillary transition: head/neck
+3984,2,capillary,capillary,,,,1.12,capillary transition: head/neck
+3985,2,capillary,capillary,,,,1.42,capillary transition: head/neck
+3986,2,capillary,capillary,,,,0.79,capillary transition: head/neck
+3987,2,capillary,capillary,,,,0.46,capillary transition: head/neck
+3988,2,capillary,capillary,,,,2.15,capillary transition: head/neck
+3989,2,capillary,capillary,,,,0.47,capillary transition: head/neck
+3990,2,capillary,capillary,,,,0.78,capillary transition: head/neck
+3991,2,capillary,capillary,,,,1.1,capillary transition: thorax wall
+3992,2,capillary,capillary,,,,2.13,capillary transition: lung
+3993,2,capillary,capillary,,,,1.82,capillary transition: lung
+3994,2,capillary,capillary,,,,0.94,capillary transition: thorax wall
+3995,2,capillary,capillary,,,,1.35,capillary transition: lung
+3996,2,capillary,capillary,,,,1.4,capillary transition: lung
+3997,2,capillary,capillary,,,,3.46,capillary transition: lung
+3998,2,capillary,capillary,,,,0.94,capillary transition: lung
+3999,2,capillary,capillary,,,,1.43,capillary transition: head/neck
+4000,2,capillary,capillary,,,,1.02,capillary transition: lung
+4001,2,capillary,capillary,,,,2.14,capillary transition: lung
+4002,2,capillary,capillary,,,,0.5,capillary transition: lung
+4003,2,capillary,capillary,,,,1.72,capillary transition: lung
+4004,2,capillary,capillary,,,,1.9,capillary transition: heart wall
+4005,2,capillary,capillary,,,,0.39,capillary transition: abdominal wall
+4006,2,capillary,capillary,,,,3.88,capillary transition: lung
+4007,2,capillary,capillary,,,,1.66,capillary transition: lung
+4008,2,capillary,capillary,,,,0.52,capillary transition: heart wall
+4009,2,capillary,capillary,,,,1.06,capillary transition: lung
+4010,2,capillary,capillary,,,,2.01,capillary transition: lung
+4011,2,capillary,capillary,,,,2.37,capillary transition: thorax wall
+4012,2,capillary,capillary,,,,1.29,capillary transition: thorax wall
+4013,2,capillary,capillary,,,,1.53,capillary transition: lung
+4014,2,capillary,capillary,,,,2.36,capillary transition: lung
+4015,2,capillary,capillary,,,,0.73,capillary transition: thigh/knee R
+4016,2,capillary,capillary,,,,0.69,capillary transition: thigh/knee L

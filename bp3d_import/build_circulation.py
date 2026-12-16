@@ -105,6 +105,19 @@ def read_segments(vessels_csv, meta_csv=None):
     return segs
 
 
+def read_extra(vessels_csv, meta_csv, report_csv, sid_offset):
+    """Segments of an additional converter run (e.g. brain veins from another
+    data version) and the names of their files from the converter report."""
+    segs = read_segments(vessels_csv, meta_csv)
+    for s in segs:
+        s.sid += sid_offset
+    names = {}
+    with open(report_csv, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            names[r["bp3d_file"]] = [n.strip() for n in r["name"].lower().split("|") if n.strip()]
+    return segs, names
+
+
 def read_element_names(element_parts_txt):
     """BP3D isa_element_parts.txt: concept id <TAB> concept name <TAB> element file id.
     Returns {file id: [concept names]}."""
@@ -363,6 +376,12 @@ GAP_FILLS = [
      "child_end": "highest", "parent_at": "closest_point"},
     {"child": "right lateral circumflex femoral artery", "parent": "right femoral artery",
      "child_end": "highest", "parent_at": "closest_point"},
+    # Dural sinuses come from the Anatomography 4.3i download (same coordinate
+    # system); the internal jugular vein of the 4.0 set ends in the neck. The
+    # sigmoid sinus continues as the internal jugular vein at the jugular foramen
+    # (textbook anatomy); the fill stands for the jugular bulb and the upper IJV.
+    {"child": "right sigmoid sinus", "parent": "right internal jugular vein",
+     "child_end": "lowest", "parent_at": "highest_end"},
     # Internal pudendal artery is missing in BP3D. The dorsal artery of the penis is
     # a terminal branch of the internal pudendal artery, which arises from the
     # anterior division of the internal iliac artery (textbook anatomy). The fill
@@ -852,6 +871,8 @@ def main():
     ap.add_argument("--vessels", required=True)
     ap.add_argument("--meta", required=True)
     ap.add_argument("--element-parts", required=True)
+    ap.add_argument("--extra", nargs=3, metavar=("VESSELS", "META", "REPORT"), default=None,
+                    help="add the output of a second converter run (e.g. brain veins 4.3i)")
     ap.add_argument("--report", default=None, help="write key figures as JSON")
     ap.add_argument("--gap-cm", type=float, default=1.5, help="max. gap bridged in step 2")
     ap.add_argument("--capillaries", choices=["local", "hubs"], default="local",
@@ -861,6 +882,12 @@ def main():
 
     segs = read_segments(args.vessels, args.meta)
     names = read_element_names(args.element_parts)
+    if args.extra:
+        ev, em, er = args.extra
+        xs, xn = read_extra(ev, em, er, sid_offset=max(s.sid for s in segs))
+        segs += xs
+        for k, v in xn.items():
+            names.setdefault(k, v)
     # Input figures with the converter's node definition (no kind separation).
     g0 = nx.MultiGraph()
     for i, s in enumerate(segs):

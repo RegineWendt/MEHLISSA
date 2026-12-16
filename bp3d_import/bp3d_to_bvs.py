@@ -34,7 +34,7 @@ ARTERY_KEYWORDS = ("artery", "aorta", "arteria", "pulmonary trunk", "brachioceph
                    "coeliac trunk", "celiac trunk", "thyrocervical trunk", "costocervical trunk")
 VEIN_KEYWORDS = ("vein", "vena", "venous", "sagittal sinus", "transverse sinus", "sigmoid sinus",
                  "cavernous sinus", "petrosal sinus", "straight sinus", "coronary sinus",
-                 "confluence of sinuses", "occipital sinus")
+                 "confluence of sinuses", "occipital sinus", "marginal sinus", "dural venous sinus")
 # ---------------------------------------------------------------------------
 
 
@@ -66,6 +66,25 @@ def parse_element_parts(path):
             names[fid] = names.get(fid, "") + " | " + cname
             compounds.setdefault(cname, []).append(fid)
     return names, compounds
+
+
+def file_id(path):
+    """BP3D file id from an OBJ path: 'FJ1234.obj' (archive) or
+    'FJ4654_BP49597_FMA50769_Straight sinus.obj' (Anatomography download)."""
+    base = os.path.splitext(os.path.basename(path))[0]
+    m = re.match(r"(FJ\d+M?)(?:_|$)", base)
+    return m.group(1) if m else base
+
+
+def obj_header_name(path):
+    """Concept name from the '# English name : ...' line of a BP3D OBJ header."""
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            if not line.startswith("#"):
+                break
+            if line.lower().startswith("# english name"):
+                return line.split(":", 1)[1].strip().lower()
+    return ""
 
 
 def classify(name):
@@ -234,6 +253,8 @@ def main():
     ap.add_argument("--organs", default="default",
                     help='Komma-Liste exakter Organnamen, "default" oder "none"')
     ap.add_argument("--organ-points", type=int, default=300, help="Punkte pro Organ")
+    ap.add_argument("--names-from-obj-header", action="store_true",
+                    help="Dateien ohne Eintrag in den Namenslisten: Namen aus dem OBJ-Kopf lesen")
     ap.add_argument("--find", default=None,
                     help='Namen durchsuchen, z.B. --find "sinus,cerebral vein" (braucht --element-parts)')
     args = ap.parse_args()
@@ -244,8 +265,15 @@ def main():
         en, compounds = parse_element_parts(args.element_parts)
         for k, v in en.items():
             names[k] = names.get(k, "") + v
-    files = {os.path.splitext(os.path.basename(p))[0]: p
+    files = {file_id(p): p
              for p in glob.glob(os.path.join(args.obj_dir, "**", "*.obj"), recursive=True)}
+    # Files from other data versions (e.g. Anatomography 4.3i downloads) are not
+    # in the 4.0 name lists: take the name from the OBJ header instead.
+    for fid, p in files.items() if args.names_from_obj_header else ():
+        if not names.get(fid, "").strip(" |"):
+            hn = obj_header_name(p)
+            if hn:
+                names[fid] = hn
 
     if compounds:
         with open(args.out.replace(".csv", "_compound_names.txt"), "w") as f:
