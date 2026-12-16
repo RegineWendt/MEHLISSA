@@ -29,7 +29,16 @@ separate function so that intermediate results can be inspected:
                    trunk, left heart: pulmonary veins -> ascending aorta);
                    remaining islands are removed; every segment is oriented
                    in flow direction by shortest-path distance from the heart.
-  Step 4 (capillary hubs, strong connectivity check): (not yet implemented)
+  Step 4 (capillary hubs): every arterial end (node without outflow) and every
+                   venous start (node without inflow) is assigned to one of 25
+                   regions (organs where the vessels allow it, otherwise body
+                   regions), by vessel name first and position second. Each
+                   region becomes one hub as in the old model: a Kind 2
+                   segment from the collector of its arterial ends to the
+                   collector of its venous starts, plus Kind 2 connector
+                   segments. Finally the directed graph is checked for strong
+                   connectivity (every segment lies on a closed loop through
+                   the heart).
 
 Input:  vessels.csv       ID,Kind,x_start,y_start,z_start,x_end,y_end,z_end (cm)
         vessels_meta.csv  ID,bp3d_file,diameter_cm
@@ -513,18 +522,37 @@ def orient(model, element_names):
     segs = model.segments
     g = _heart_graph(segs)
     r = model.roots
-    portal_pre = {f for f, ns in element_names.items() if any("pre-hepatic" in n for n in ns)}
-    # porta hepatis: portal node closest to the intrahepatic portal branches' centroid
-    hep = [s for s in segs if s.circuit == "portal" and s.bp3d_file and s.bp3d_file not in portal_pre]
-    pre = [s for s in segs if s.circuit == "portal" and s.bp3d_file in portal_pre]
+    # Portal system: intrahepatic branches (flow away from the porta hepatis) vs.
+    # everything upstream (tributaries and portal trunk, flow towards the porta).
+    def intrahepatic(f):
+        ns = element_names.get(f, [])
+        return any(("hepatic portal vein" in n and "pre-hepatic" not in n and n != "hepatic portal vein")
+                   or "branch of right portal vein" in n or "branch of left portal vein" in n
+                   for n in ns)
+    portal = [i for i, s in enumerate(segs) if s.circuit == "portal"]
+    intra = {i: intrahepatic(segs[i].bp3d_file) for i in portal if segs[i].bp3d_file}
+    # unnamed portal segments (bridges) inherit the class of a named neighbour
+    at = defaultdict(list)
+    for i in portal:
+        for k in seg_keys(segs[i]):
+            at[k].append(i)
+    changed = True
+    while changed:
+        changed = False
+        for i in portal:
+            if i in intra:
+                continue
+            nb = [intra[j] for k in seg_keys(segs[i]) for j in at[k] if j in intra]
+            if nb:
+                intra[i] = max(set(nb), key=nb.count)
+                changed = True
+    pre_nodes = {k for i in portal if not intra.get(i, False) for k in seg_keys(segs[i])}
+    hep_nodes = {k for i in portal if intra.get(i, False) for k in seg_keys(segs[i])}
     porta = None
-    if hep and pre:
-        pre_nodes = {node_key(s, p) for s in pre for p in (s.start, s.end)}
-        hep_nodes = {node_key(s, p) for s in hep for p in (s.start, s.end)}
-        both = pre_nodes & hep_nodes
-        cand = both if both else pre_nodes
-        c = np.mean([p for s in hep for p in (s.start, s.end)], axis=0)
-        porta = min(cand, key=lambda n: np.linalg.norm(np.array(n[2:]) - c))
+    if pre_nodes and hep_nodes:
+        c = np.mean([np.array(k[2:5]) for k in hep_nodes], axis=0)
+        cand = (pre_nodes & hep_nodes) or pre_nodes
+        porta = min(cand, key=lambda n: np.linalg.norm(np.array(n[2:5]) - c))
     r["porta_hepatis"] = porta
     sources = {("systemic", ARTERY): ([r["aorta"]], +1), ("pulmonary", ARTERY): ([r["pulmonary_trunk"]], +1),
                ("systemic", VEIN): (r["caval"], -1), ("pulmonary", VEIN): (r["pulmonary_veins"], -1),
@@ -536,7 +564,7 @@ def orient(model, element_names):
         if rt:
             dist.update(nx.multi_source_dijkstra_path_length(sub, rt, weight="w"))
     flipped = unreached = ties = 0
-    for s in segs:
+    for idx, s in enumerate(segs):
         if s.origin == "heart":
             continue
         a, b = node_key(s, s.start), node_key(s, s.end)
@@ -550,7 +578,7 @@ def orient(model, element_names):
         if s.kind == ARTERY:
             forward = da <= db
         elif s.circuit == "portal":
-            forward = (da >= db) if (s.bp3d_file in portal_pre) else (da <= db)
+            forward = (da <= db) if intra.get(idx, False) else (da >= db)
         else:
             forward = da >= db
         if not forward:
@@ -575,6 +603,120 @@ def remove_unreached(model, element_names):
                       "removed_length_cm": round(sum(s.length for s in drop), 1),
                       "files": dict(files)})
     return model
+
+
+# ------------------------------------------------------ step 4: capillary hubs
+
+# Name keywords (BP3D concept names of the vessel at the end point), checked in
+# this order. The first match decides the region.
+REGION_BY_NAME = [
+    ("heart wall", ("coronary", "cardiac vein", "coronary sinus")),
+    ("kidney", ("renal", "suprarenal")),
+    ("pancreas", ("pancrea",)),
+    ("stomach", ("gastric", "gastro")),
+    ("spleen", ("splenic",)),
+    ("intestine", ("mesenteric", "colic", "ileal", "jejun", "appendicular", "rectal", "ileocolic")),
+    ("liver", ("hepatic", "cystic", "hepatovenous")),
+]
+# Lateral regions get a side suffix (BVS x axis: + = left body side).
+LATERAL = {"kidney", "upper arm", "forearm", "hand", "thigh/knee", "lower leg", "foot"}
+
+
+def region_of(node, names):
+    """Region of an end node. node = (kind, circuit, x, y, z); names = concept
+    names of the vessel(s) at that node. ASSUMPTION: the y thresholds (cm,
+    origin in the heart) separate the limb parts of the BP3D body (height
+    about 1.70 m); they are chosen from the model, not from literature."""
+    kind, circ, x, y, z = node
+    side = " L" if x > 0 else " R"
+    if circ == "pulmonary":
+        return "lung"
+    for reg, keys in REGION_BY_NAME:
+        if any(k in n for n in names for k in keys):
+            if circ == "portal" and reg in ("heart wall", "kidney"):
+                continue
+            return reg + (side if reg in LATERAL else "")
+    if circ == "portal":
+        # intrahepatic portal branches end in the liver, unnamed tributaries drain the gut
+        return "liver" if kind == VEIN and any("hepatic portal" in n or "portal vein" == n for n in names) \
+            and not any("pre-hepatic" in n for n in names) else "intestine"
+    if abs(x) > 15 and y > -62:
+        part = "upper arm" if y > -22 else ("forearm" if y > -45 else "hand")
+        return part + side
+    if y < -60:
+        part = "thigh/knee" if y > -95 else ("lower leg" if y > -118 else "foot")
+        return part + side
+    if y > 12:
+        return "head/neck"
+    if y > -12:
+        return "thorax wall"
+    if y > -32:
+        return "abdominal wall"
+    return "pelvis"
+
+
+def step4_hubs(model, element_names):
+    segs = model.segments
+    G = nx.MultiDiGraph()
+    files_at = defaultdict(set)
+    for i, s in enumerate(segs):
+        a, b = seg_keys(s)
+        G.add_edge(a, b, key=i)
+        if s.bp3d_file:
+            files_at[a].add(s.bp3d_file); files_at[b].add(s.bp3d_file)
+    names_at = lambda n: [x for f in files_at[n] for x in element_names.get(f, [])]
+    sinks = [n for n in G if G.out_degree(n) == 0 and n[0] != ORGAN]
+    sources = [n for n in G if G.in_degree(n) == 0 and n[0] != ORGAN]
+    regions = defaultdict(lambda: {"in": [], "out": []})
+    for n in sinks:
+        regions[region_of(n, names_at(n))]["in"].append(n)
+    for n in sources:
+        regions[region_of(n, names_at(n))]["out"].append(n)
+    hubs, problems = [], []
+    xyz = lambda k: np.array(k[2:], float)
+    for reg, io in sorted(regions.items()):
+        if not io["in"] or not io["out"]:
+            problems.append({"region": reg, "in": len(io["in"]), "out": len(io["out"])})
+            continue
+        ca = np.mean([xyz(n) for n in io["in"]], axis=0)
+        cv = np.mean([xyz(n) for n in io["out"]], axis=0)
+        ka = (ORGAN, "hub", *np.round(ca, COORD_DECIMALS).tolist(), reg, "a")
+        kv = (ORGAN, "hub", *np.round(cv, COORD_DECIMALS).tolist(), reg, "v")
+        def add(k1, k2, label, origin):
+            sg = Segment(0, ORGAN, np.array(k1[2:5], float), np.array(k2[2:5], float), "",
+                         float("nan"), origin, "hub", keys=(k1, k2))
+            sg.label = label; sg.region = reg
+            segs.append(sg)
+            return sg
+        hub = add(ka, kv, f"capillary bed: {reg}", "hub")
+        for n in io["in"]:
+            add(n, ka, f"to hub: {reg}", "hub-connector")
+        for n in io["out"]:
+            add(kv, n, f"from hub: {reg}", "hub-connector")
+        hubs.append({"region": reg, "in": len(io["in"]), "out": len(io["out"]),
+                     "hub_length_cm": round(hub.length, 1)})
+    model.hubs = hubs
+    model.log.append({"step": 4, "hubs": len(hubs), "regions_without_in_or_out": problems,
+                      "connector_length_cm": round(sum(s.length for s in segs if s.origin == "hub-connector"), 1),
+                      "hub_length_cm": round(sum(s.length for s in segs if s.origin == "hub"), 1)})
+    return model
+
+
+def check_closed(model):
+    """Strong connectivity of the directed graph: in a closed circulation every
+    node can reach every other node along the flow direction."""
+    G = nx.DiGraph()
+    for s in model.segments:
+        a, b = seg_keys(s)
+        G.add_edge(a, b)
+    scc = sorted(nx.strongly_connected_components(G), key=len, reverse=True)
+    res = {"nodes": G.number_of_nodes(), "edges": G.number_of_edges(),
+           "strongly_connected_components": len(scc),
+           "largest_scc_nodes": len(scc[0]) if scc else 0,
+           "nodes_outside_largest_scc": G.number_of_nodes() - (len(scc[0]) if scc else 0)}
+    model.log.append({"step": "4-check", **res})
+    model.scc_outside = [n for c in scc[1:] for n in c]
+    return res
 
 
 # ------------------------------------------------------------------ output
@@ -629,10 +771,13 @@ def main():
     m2 = step2_close_gaps(m, args.gap_cm)
     m3 = step3_heart_and_direction(m2, names, args.gap_cm)
     m3 = remove_unreached(orient(m3, names), names)
+    s3 = metrics(m3.segments)
+    m4 = step4_hubs(m3, names)
+    check_closed(m4)
     out = {"input": before, "step1": after, "step2": metrics(m2.segments),
-           "step3": metrics(m3.segments), "log": m3.log}
+           "step3": s3, "step4": metrics(m4.segments), "hubs": m4.hubs, "log": m4.log}
     if args.out:
-        write_bvs_csv(m3.segments, args.out)
+        write_bvs_csv(m4.segments, args.out)
     print(json.dumps(out, indent=2, default=str))
     if args.report:
         with open(args.report, "w") as f:

@@ -126,3 +126,22 @@ def test_heart_orientation_and_island_removal():
     labels = {h.label for h in m.heart}
     assert "left heart (pump) -> ascending aorta" in labels
     assert "right heart (pump) -> pulmonary trunk" in labels
+
+
+def test_hubs_close_the_circulation():
+    names, segs = _tiny_circulation()
+    m = bc.step2_close_gaps(bc.step1_clean(segs, names), tol_cm=1.5)
+    m = bc.step3_heart_and_direction(m, names, tol_cm=1.5)
+    m = bc.remove_unreached(bc.orient(m, names), names)
+    m = bc.step4_hubs(m, names)
+    assert {h["region"] for h in m.hubs} == {"lung", "abdominal wall"}
+    res = bc.check_closed(m)
+    assert res["strongly_connected_components"] == 1
+
+
+def test_write_bvs_csv_format(tmp_path):
+    segs = [seg(1, bc.ARTERY, [0, 0, 0], [1.234, -2.5, 3])]
+    p = tmp_path / "v.csv"
+    meta = bc.write_bvs_csv(segs, str(p))
+    assert p.read_text() == "1,0,0,0,0,1.23,-2.5,3,0,\n"
+    assert open(meta).readline().startswith("ID,Kind,origin")
