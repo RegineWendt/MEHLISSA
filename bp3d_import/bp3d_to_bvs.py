@@ -130,9 +130,22 @@ def to_bvs(p_mm, origin_mm):
 
 
 def snap_endpoints(segments, tol):
-    """Endpunkte auf gemeinsame Knoten setzen. NICHT verkettend: ein Punkt wird nur
-    einem Knoten zugeordnet, der selbst hoechstens tol entfernt ist. So kollabieren
-    dichte Bereiche (Kopf, Thorax) nicht zu einem einzigen Punkt."""
+    """Merge end points into shared nodes, separately for each vessel group
+    (kind x circuit: systemic/pulmonary artery/vein). Arteries and veins are never
+    merged with each other, even if they lie closer than tol (e.g. accompanying
+    veins), and neither are pulmonary and systemic vessels (e.g. pulmonary trunk
+    and aortic arch). Within a group the merging is NOT transitive: a point is only
+    assigned to a node that is itself at most tol away, so dense regions (head,
+    thorax) do not collapse into a single point."""
+    groups = {}
+    for s in segments:
+        groups.setdefault((s["kind"], s.get("circuit", "")), []).append(s)
+    for grp in groups.values():
+        _snap_group(grp, tol)
+    return segments
+
+
+def _snap_group(segments, tol):
     pts = np.array([p for s in segments for p in (s["start"], s["end"])])
     centers, grid = [], {}
     assign = np.empty(len(pts), dtype=int)
@@ -280,7 +293,9 @@ def main():
         for a, b in zip(line[:-1], line[1:]):
             if np.linalg.norm(b - a) >= args.min_len_cm:
                 segments.append({"fid": fid, "kind": KIND[kind], "start": a, "end": b,
-                                 "diam_cm": 2 * radius_mm / 10.0})
+                                 "diam_cm": 2 * radius_mm / 10.0,
+                                 "circuit": "pulmonary" if "pulmonary" in names.get(fid, "")
+                                 else "systemic"})
         report.append(row + ["ok" if len(segments) > n_before else "uebersprungen: Segmente zu kurz"])
 
     n_raw = len(segments)
