@@ -1,0 +1,334 @@
+{
+  "input": {
+    "segments": 3198,
+    "nodes_without_kind_separation": 3100,
+    "components_without_kind_separation": 186,
+    "shared_artery_vein_nodes": 0
+  },
+  "step1": {
+    "segments": 2857,
+    "nodes": 2907,
+    "components": 184,
+    "largest_component_nodes": 439,
+    "components_per_group": {
+      "portal vein": 6,
+      "pulmonary artery": 31,
+      "pulmonary vein": 35,
+      "systemic artery": 53,
+      "systemic vein": 59
+    },
+    "open_ends": 806,
+    "length_m": {
+      "portal vein": 4.65,
+      "pulmonary artery": 4.52,
+      "pulmonary vein": 3.84,
+      "systemic artery": 37.03,
+      "systemic vein": 34.0
+    },
+    "length_total_m": 84.03
+  },
+  "step2": {
+    "segments": 3172,
+    "nodes": 3051,
+    "components": 13,
+    "largest_component_nodes": 1118,
+    "components_per_group": {
+      "portal vein": 1,
+      "pulmonary artery": 2,
+      "pulmonary vein": 5,
+      "systemic artery": 4,
+      "systemic vein": 1
+    },
+    "open_ends": 633,
+    "length_m": {
+      "portal vein": 4.66,
+      "pulmonary artery": 4.62,
+      "pulmonary vein": 3.93,
+      "systemic artery": 37.26,
+      "systemic vein": 34.25
+    },
+    "length_total_m": 84.72
+  },
+  "step3": {
+    "segments": 3191,
+    "nodes": 3054,
+    "components": 3,
+    "largest_component_nodes": 1529,
+    "components_per_group": {
+      "heart organ": 2,
+      "portal vein": 1,
+      "pulmonary artery": 1,
+      "pulmonary vein": 4,
+      "systemic artery": 1,
+      "systemic vein": 1
+    },
+    "open_ends": 619,
+    "length_m": {
+      "heart organ": 0.3,
+      "portal vein": 4.66,
+      "pulmonary artery": 4.54,
+      "pulmonary vein": 3.93,
+      "systemic artery": 37.85,
+      "systemic vein": 34.25
+    },
+    "length_total_m": 85.54
+  },
+  "step4": {
+    "segments": 3867,
+    "nodes": 3054,
+    "components": 1,
+    "largest_component_nodes": 3054,
+    "components_per_group": {
+      "heart organ": 2,
+      "portal vein": 1,
+      "pulmonary artery": 1,
+      "pulmonary vein": 4,
+      "systemic artery": 1,
+      "systemic vein": 1
+    },
+    "open_ends": 0,
+    "length_m": {
+      "capillary organ": 19.68,
+      "heart organ": 0.3,
+      "portal vein": 4.66,
+      "pulmonary artery": 4.54,
+      "pulmonary vein": 3.93,
+      "systemic artery": 37.85,
+      "systemic vein": 34.25
+    },
+    "length_total_m": 105.22
+  },
+  "transitions_by_region": {
+    "abdominal wall": {
+      "n": 37,
+      "length_cm": 66.2
+    },
+    "foot L": {
+      "n": 17,
+      "length_cm": 28.4
+    },
+    "foot R": {
+      "n": 20,
+      "length_cm": 31.8
+    },
+    "forearm L": {
+      "n": 6,
+      "length_cm": 7.1
+    },
+    "forearm R": {
+      "n": 8,
+      "length_cm": 8.3
+    },
+    "hand L": {
+      "n": 19,
+      "length_cm": 13.7
+    },
+    "hand R": {
+      "n": 22,
+      "length_cm": 12.0
+    },
+    "head/neck": {
+      "n": 63,
+      "length_cm": 1033.7
+    },
+    "heart wall": {
+      "n": 48,
+      "length_cm": 38.7
+    },
+    "intestine": {
+      "n": 24,
+      "length_cm": 17.5
+    },
+    "kidney L": {
+      "n": 13,
+      "length_cm": 13.4
+    },
+    "kidney R": {
+      "n": 16,
+      "length_cm": 15.4
+    },
+    "liver": {
+      "n": 65,
+      "length_cm": 106.7
+    },
+    "lung": {
+      "n": 158,
+      "length_cm": 261.6
+    },
+    "pancreas": {
+      "n": 6,
+      "length_cm": 5.1
+    },
+    "pelvis": {
+      "n": 31,
+      "length_cm": 77.3
+    },
+    "spleen": {
+      "n": 10,
+      "length_cm": 7.3
+    },
+    "stomach": {
+      "n": 18,
+      "length_cm": 37.3
+    },
+    "thigh/knee L": {
+      "n": 15,
+      "length_cm": 26.8
+    },
+    "thigh/knee R": {
+      "n": 14,
+      "length_cm": 24.1
+    },
+    "thorax wall": {
+      "n": 53,
+      "length_cm": 113.8
+    },
+    "upper arm L": {
+      "n": 6,
+      "length_cm": 9.4
+    },
+    "upper arm R": {
+      "n": 7,
+      "length_cm": 12.4
+    }
+  },
+  "log": [
+    {
+      "step": 1,
+      "set_files": [
+        "FJ1719",
+        "FJ1985",
+        "FJ1994",
+        "FJ2091",
+        "FJ2100",
+        "FJ2119",
+        "FJ2120",
+        "FJ2138",
+        "FJ2174",
+        "FJ2175",
+        "FJ2185",
+        "FJ2192",
+        "FJ2195",
+        "FJ2198",
+        "FJ2228",
+        "FJ2280",
+        "FJ3431"
+      ],
+      "removed": {
+        "duplicate": 129,
+        "set_mesh": 212
+      }
+    },
+    {
+      "step": 2,
+      "tol_cm": 1.5,
+      "links": 171,
+      "bridge_segments": 153,
+      "moved_ends": 18,
+      "split_segments": 162,
+      "to_segment_interior": 162,
+      "bridge_length_cm": 70.2
+    },
+    {
+      "step": 3,
+      "island_links": 2,
+      "gap_fills": [
+        {
+          "fill": {
+            "child": "right internal carotid artery",
+            "parent": "right common carotid artery",
+            "child_end": "lowest",
+            "parent_at": "highest_end"
+          },
+          "status": "added",
+          "length_cm": 6.55
+        },
+        {
+          "fill": {
+            "child": "right vertebral artery",
+            "parent": "right subclavian artery",
+            "child_end": "lowest",
+            "parent_at": "closest_point"
+          },
+          "status": "added",
+          "length_cm": 5.59
+        },
+        {
+          "fill": {
+            "child": "left lateral circumflex femoral artery",
+            "parent": "left femoral artery",
+            "child_end": "highest",
+            "parent_at": "closest_point"
+          },
+          "status": "added",
+          "length_cm": 9.37
+        },
+        {
+          "fill": {
+            "child": "right lateral circumflex femoral artery",
+            "parent": "right femoral artery",
+            "child_end": "highest",
+            "parent_at": "closest_point"
+          },
+          "status": "added",
+          "length_cm": 9.33
+        },
+        {
+          "fill": {
+            "child": "left dorsal artery of penis",
+            "parent": "left internal iliac artery",
+            "child_end": "highest",
+            "parent_at": "lowest_end"
+          },
+          "status": "added",
+          "length_cm": 13.77
+        },
+        {
+          "fill": {
+            "child": "right dorsal artery of penis",
+            "parent": "right internal iliac artery",
+            "child_end": "highest",
+            "parent_at": "lowest_end"
+          },
+          "status": "added",
+          "length_cm": 13.78
+        }
+      ],
+      "heart_segments": 9,
+      "heart_length_cm": 30.4
+    },
+    {
+      "step": "3-orient",
+      "flipped_vs_converter": 878,
+      "bp3d_segments": 3023,
+      "unreached": 2,
+      "ties": 0
+    },
+    {
+      "step": "3-islands",
+      "removed_segments": 2,
+      "removed_length_cm": 7.4,
+      "files": {
+        "FJ2041": 1,
+        "FJ2044": 1
+      }
+    },
+    {
+      "step": 4,
+      "capillary_transitions": 676,
+      "length_cm_total": 1967.8,
+      "length_cm_median": 1.42,
+      "length_cm_p90": 5.0,
+      "length_cm_max": 25.4,
+      "skipped_ends": []
+    },
+    {
+      "step": "4-check",
+      "nodes": 3054,
+      "edges": 3793,
+      "strongly_connected_components": 1,
+      "largest_scc_nodes": 3054,
+      "nodes_outside_largest_scc": 0
+    }
+  ]
+}
