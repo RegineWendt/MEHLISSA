@@ -10,7 +10,8 @@ This script turns it into a directed graph step by step. Each step is a
 separate function so that intermediate results can be inspected:
 
   Step 1 (clean):  one node set per vessel kind and circuit (arteries and veins
-                   never share a node, nor do pulmonary and systemic vessels),
+                   never share a node, nor do vessels of the pulmonary, portal
+                   and systemic circuits),
                    exact duplicate segments removed, meshes that only represent
                    a *set* of vessels removed.
   Step 2 (gaps):   open vessel ends are connected to the nearest point of a
@@ -53,7 +54,7 @@ class Segment:
     bp3d_file: str = ""
     diameter_cm: float = float("nan")
     origin: str = "bp3d"     # bp3d | bridge | heart | hub (later steps)
-    circuit: str = "systemic"  # systemic | pulmonary
+    circuit: str = "systemic"  # systemic | pulmonary | portal
 
     @property
     def length(self) -> float:
@@ -167,10 +168,20 @@ def is_pulmonary(names):
     return any("pulmonary" in n for n in names)
 
 
+def circuit_of(kind, names):
+    """'pulmonary', 'portal' (hepatic portal vein and tributaries, veins only) or
+    'systemic'. Must match circuit_of() in bp3d_to_bvs.py."""
+    if is_pulmonary(names):
+        return "pulmonary"
+    if kind == VEIN and any("portal" in n for n in names):
+        return "portal"
+    return "systemic"
+
+
 def step1_clean(segments, element_names):
     """Separate node sets per kind and circuit, drop exact duplicates and set meshes."""
     for s in segments:
-        s.circuit = "pulmonary" if is_pulmonary(element_names.get(s.bp3d_file, [])) else "systemic"
+        s.circuit = circuit_of(s.kind, element_names.get(s.bp3d_file, []))
     model = Model(segments=[])
     removed = defaultdict(list)
 

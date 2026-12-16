@@ -90,3 +90,11 @@ def test_tiny_gap_moves_end_instead_of_zero_length_bridge():
     m2 = bc.step2_close_gaps(bc.step1_clean([a, b], {}), tol_cm=1.5)
     assert m2.log[-1]["moved_ends"] == 1 and m2.log[-1]["bridge_segments"] == 0
     assert bc.metrics(m2.segments)["components"] == 1
+
+
+def test_portal_vein_is_own_circuit():
+    names = {"FJsmv": ["superior mesenteric vein", "portal vein"], "FJivc": ["inferior vena cava"]}
+    segs = [seg(1, bc.VEIN, [0, 0, 0], [0, 3, 0], "FJsmv"), seg(2, bc.VEIN, [0, 3, 0], [0, 6, 0], "FJivc")]
+    m = bc.step1_clean(segs, names)
+    assert [s.circuit for s in m.segments] == ["portal", "systemic"]
+    assert bc.metrics(m.segments)["components"] == 2

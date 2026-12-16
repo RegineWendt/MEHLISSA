@@ -129,14 +129,27 @@ def to_bvs(p_mm, origin_mm):
     return out
 
 
+def circuit_of(kind, name):
+    """Circuit a vessel belongs to: 'pulmonary' (pulmonary trunk, arteries, veins),
+    'portal' (hepatic portal vein and its tributaries, e.g. superior mesenteric
+    and splenic vein; veins only) or 'systemic'. End points are merged only
+    within the same kind and circuit."""
+    if "pulmonary" in name:
+        return "pulmonary"
+    if kind == "vein" and "portal" in name:
+        return "portal"
+    return "systemic"
+
+
 def snap_endpoints(segments, tol):
     """Merge end points into shared nodes, separately for each vessel group
-    (kind x circuit: systemic/pulmonary artery/vein). Arteries and veins are never
-    merged with each other, even if they lie closer than tol (e.g. accompanying
-    veins), and neither are pulmonary and systemic vessels (e.g. pulmonary trunk
-    and aortic arch). Within a group the merging is NOT transitive: a point is only
-    assigned to a node that is itself at most tol away, so dense regions (head,
-    thorax) do not collapse into a single point."""
+    (kind x circuit, see circuit_of). Arteries and veins are never merged with
+    each other, even if they lie closer than tol (e.g. accompanying veins), and
+    neither are vessels of different circuits (e.g. pulmonary trunk and aortic
+    arch, superior mesenteric vein and inferior vena cava). Within a group the
+    merging is NOT transitive: a point is only assigned to a node that is itself
+    at most tol away, so dense regions (head, thorax) do not collapse into a
+    single point."""
     groups = {}
     for s in segments:
         groups.setdefault((s["kind"], s.get("circuit", "")), []).append(s)
@@ -294,8 +307,7 @@ def main():
             if np.linalg.norm(b - a) >= args.min_len_cm:
                 segments.append({"fid": fid, "kind": KIND[kind], "start": a, "end": b,
                                  "diam_cm": 2 * radius_mm / 10.0,
-                                 "circuit": "pulmonary" if "pulmonary" in names.get(fid, "")
-                                 else "systemic"})
+                                 "circuit": circuit_of(kind, names.get(fid, ""))})
         report.append(row + ["ok" if len(segments) > n_before else "uebersprungen: Segmente zu kurz"])
 
     n_raw = len(segments)
