@@ -554,6 +554,7 @@ def orient(model, element_names):
         cand = (pre_nodes & hep_nodes) or pre_nodes
         porta = min(cand, key=lambda n: np.linalg.norm(np.array(n[2:5]) - c))
     r["porta_hepatis"] = porta
+    model.intrahepatic_nodes = hep_nodes
     sources = {("systemic", ARTERY): ([r["aorta"]], +1), ("pulmonary", ARTERY): ([r["pulmonary_trunk"]], +1),
                ("systemic", VEIN): (r["caval"], -1), ("pulmonary", VEIN): (r["pulmonary_veins"], -1),
                ("portal", VEIN): ([porta], None)}
@@ -708,6 +709,99 @@ def step4_hubs(model, element_names):
     return model
 
 
+GUT_REGIONS = {"intestine", "stomach", "spleen", "pancreas"}
+
+
+def step4_local_transitions(model, element_names):
+    """Close the circulation with local capillary transitions (Kind 2).
+
+    Decided with R. Wendt (16.12.2026) instead of one hub per region: every
+    arterial end gets one short Kind-2 segment to the nearest node of the venous
+    tree it drains into, and every venous start gets one from the nearest node
+    of the arterial tree that feeds it:
+      pulmonary artery end   -> pulmonary vein
+      gut artery end         -> portal vein (gut regions, see GUT_REGIONS)
+      other systemic artery  -> systemic vein
+      intrahepatic portal end -> hepatic vein (liver sinusoids)
+    and the reverse for venous starts (hepatic vein start <- intrahepatic portal
+    node). ASSUMPTION: the nearest node stands for the local capillary bed; the
+    geometric length of these segments is not a vessel length. The region of
+    each transition is kept as a label for grouping (comparison with the old
+    model's organ segments)."""
+    from scipy.spatial import cKDTree
+    segs = model.segments
+    G = nx.MultiDiGraph()
+    files_at = defaultdict(set)
+    for i, s in enumerate(segs):
+        a, b = seg_keys(s)
+        G.add_edge(a, b, key=i)
+        if s.bp3d_file:
+            files_at[a].add(s.bp3d_file); files_at[b].add(s.bp3d_file)
+    names_at = lambda n: [x for f in files_at[n] for x in element_names.get(f, [])]
+    hep = getattr(model, "intrahepatic_nodes", set())
+    nodes = [n for n in G if n[0] != ORGAN]
+    hepatic_vein = lambda n: n[0] == VEIN and n[1] == "systemic" and \
+        any("hepatic vein" in x and "portal" not in x for x in names_at(n))
+    pools = {
+        "sys_v": [n for n in nodes if n[0] == VEIN and n[1] == "systemic"],
+        "pul_v": [n for n in nodes if n[0] == VEIN and n[1] == "pulmonary"],
+        "por_v": [n for n in nodes if n[0] == VEIN and n[1] == "portal" and n not in hep],
+        "hep_v": [n for n in nodes if hepatic_vein(n)],
+        "sys_a": [n for n in nodes if n[0] == ARTERY and n[1] == "systemic"],
+        "pul_a": [n for n in nodes if n[0] == ARTERY and n[1] == "pulmonary"],
+        "hep_p": [n for n in nodes if n in hep],
+    }
+    trees = {k: (v, cKDTree([n[2:5] for n in v])) for k, v in pools.items() if v}
+
+    def nearest(pool, n):
+        pts, t = trees[pool]
+        d, i = t.query(n[2:5])
+        return pts[i], float(d)
+
+    def add(a, b, reg):
+        sg = Segment(0, ORGAN, np.array(a[2:5], float), np.array(b[2:5], float), "",
+                     float("nan"), "capillary", "capillary", keys=(a, b))
+        sg.label = f"capillary transition: {reg}"; sg.region = reg
+        segs.append(sg)
+        return sg
+
+    made, skipped = [], []
+    for n in nodes:
+        reg = region_of(n, names_at(n))
+        if G.out_degree(n) == 0:
+            if n[0] == ARTERY:
+                pool = "pul_v" if n[1] == "pulmonary" else ("por_v" if reg in GUT_REGIONS else "sys_v")
+            elif n[0] == VEIN and n in hep:
+                pool = "hep_v" if "hep_v" in trees else "sys_v"
+            else:
+                skipped.append(("sink", n)); continue
+            t, d = nearest(pool, n)
+            made.append(add(n, t, reg))
+        if G.in_degree(n) == 0:
+            if n[0] != VEIN:
+                skipped.append(("source", n)); continue
+            if n[1] == "pulmonary":
+                pool = "pul_a"
+            elif hepatic_vein(n) and "hep_p" in trees:
+                pool = "hep_p"
+            else:
+                pool = "sys_a"
+            t, d = nearest(pool, n)
+            made.append(add(t, n, reg))
+    L = np.array([s.length for s in made]) if made else np.zeros(1)
+    by_reg = defaultdict(lambda: [0, 0.0])
+    for s in made:
+        by_reg[s.region][0] += 1; by_reg[s.region][1] += s.length
+    model.transitions = {r: {"n": v[0], "length_cm": round(v[1], 1)} for r, v in sorted(by_reg.items())}
+    model.log.append({"step": 4, "capillary_transitions": len(made),
+                      "length_cm_total": round(float(L.sum()), 1),
+                      "length_cm_median": round(float(np.median(L)), 2),
+                      "length_cm_p90": round(float(np.percentile(L, 90)), 2),
+                      "length_cm_max": round(float(L.max()), 1),
+                      "skipped_ends": [(k, n[:5]) for k, n in skipped]})
+    return model
+
+
 def check_closed(model):
     """Strong connectivity of the directed graph: in a closed circulation every
     node can reach every other node along the flow direction."""
@@ -760,6 +854,8 @@ def main():
     ap.add_argument("--element-parts", required=True)
     ap.add_argument("--report", default=None, help="write key figures as JSON")
     ap.add_argument("--gap-cm", type=float, default=1.5, help="max. gap bridged in step 2")
+    ap.add_argument("--capillaries", choices=["local", "hubs"], default="local",
+                    help="local transitions per arterial end (default) or one hub per region")
     ap.add_argument("--out", default=None, help="write the resulting model as BVS CSV (+ _meta.csv)")
     args = ap.parse_args()
 
@@ -778,10 +874,15 @@ def main():
     m3 = step3_heart_and_direction(m2, names, args.gap_cm)
     m3 = remove_unreached(orient(m3, names), names)
     s3 = metrics(m3.segments)
-    m4 = step4_hubs(m3, names)
+    if args.capillaries == "hubs":
+        m4 = step4_hubs(m3, names)
+        detail = {"hubs": m4.hubs}
+    else:
+        m4 = step4_local_transitions(m3, names)
+        detail = {"transitions_by_region": m4.transitions}
     check_closed(m4)
     out = {"input": before, "step1": after, "step2": metrics(m2.segments),
-           "step3": s3, "step4": metrics(m4.segments), "hubs": m4.hubs, "log": m4.log}
+           "step3": s3, "step4": metrics(m4.segments), **detail, "log": m4.log}
     if args.out:
         write_bvs_csv(m4.segments, args.out)
     print(json.dumps(out, indent=2, default=str))

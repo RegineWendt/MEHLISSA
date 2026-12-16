@@ -153,3 +153,13 @@ def test_lateral_thigh_vein_is_not_hand():
     node = (1, "systemic", -15.23, -46.28, -5.97)
     assert region_of(node, ["right lateral circumflex femoral vein", "tributary of femoral vein"]) == "pelvis"
     assert region_of(node, ["right fourth common palmar digital vein"]) == "hand R"
+
+
+def test_local_transitions_close_the_circulation():
+    names, segs = _tiny_circulation()
+    m = bc.step2_close_gaps(bc.step1_clean(segs, names), tol_cm=1.5)
+    m = bc.step3_heart_and_direction(m, names, tol_cm=1.5)
+    m = bc.remove_unreached(bc.orient(m, names), names)
+    m = bc.step4_local_transitions(m, names)
+    assert all(s.kind == bc.ORGAN for s in m.segments if s.origin == "capillary")
+    assert bc.check_closed(m)["strongly_connected_components"] == 1
