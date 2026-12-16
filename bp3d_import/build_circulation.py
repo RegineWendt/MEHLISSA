@@ -555,6 +555,31 @@ def remove_unreached(model, element_names):
     return model
 
 
+# ------------------------------------------------------------------ output
+
+def write_bvs_csv(segments, path, decimals=2):
+    """Write the model in the format of mehlissa2.0/data/95_vasculature.csv:
+    ID,Kind,x_start,y_start,z_start,x_end,y_end,z_end,0,   (cm, trailing comma)
+    Start -> end is the flow direction. The ninth column is 0 in the old model
+    (meaning unknown) and is written as 0 here as well.
+    A second file <path>_meta.csv lists origin and provenance of every row."""
+    fmt = lambda v: f"{round(float(v), decimals):g}"
+    with open(path, "w", newline="") as f:
+        for i, s in enumerate(segments, 1):
+            vals = [i, s.kind, *map(fmt, s.start), *map(fmt, s.end), 0]
+            f.write(",".join(str(v) for v in vals) + ",\n")
+    meta = path[:-4] + "_meta.csv" if path.endswith(".csv") else path + "_meta.csv"
+    with open(meta, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["ID", "Kind", "origin", "circuit", "bp3d_file", "input_id", "diameter_cm",
+                    "length_cm", "label"])
+        for i, s in enumerate(segments, 1):
+            w.writerow([i, s.kind, s.origin, s.circuit, s.bp3d_file, s.sid or "",
+                        "" if np.isnan(s.diameter_cm) else round(s.diameter_cm, 2),
+                        round(s.length, 2), getattr(s, "label", "")])
+    return meta
+
+
 # ------------------------------------------------------------------------ main
 
 def main():
@@ -565,6 +590,7 @@ def main():
     ap.add_argument("--element-parts", required=True)
     ap.add_argument("--report", default=None, help="write key figures as JSON")
     ap.add_argument("--gap-cm", type=float, default=1.5, help="max. gap bridged in step 2")
+    ap.add_argument("--out", default=None, help="write the resulting model as BVS CSV (+ _meta.csv)")
     args = ap.parse_args()
 
     segs = read_segments(args.vessels, args.meta)
@@ -583,10 +609,12 @@ def main():
     m3 = remove_unreached(orient(m3, names), names)
     out = {"input": before, "step1": after, "step2": metrics(m2.segments),
            "step3": metrics(m3.segments), "log": m3.log}
-    print(json.dumps(out, indent=2))
+    if args.out:
+        write_bvs_csv(m3.segments, args.out)
+    print(json.dumps(out, indent=2, default=str))
     if args.report:
         with open(args.report, "w") as f:
-            json.dump(out, f, indent=2)
+            json.dump(out, f, indent=2, default=str)
 
 
 if __name__ == "__main__":
