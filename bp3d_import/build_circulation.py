@@ -345,6 +345,25 @@ GAP_FILLS = [
     # V1/V2 segment of the right vertebral artery, origin from the subclavian artery
     {"child": "right vertebral artery", "parent": "right subclavian artery",
      "child_end": "lowest", "parent_at": "closest_point"},
+    # Deep femoral artery is missing in BP3D. The lateral circumflex femoral artery
+    # (LCFA) arises from the deep femoral artery in 76.1 % of limbs (Tomaszewski et
+    # al., Folia Morphol 76(2):157-167, 2017); the fill joins the LCFA to the
+    # nearest point of the femoral artery and thereby stands for the proximal deep
+    # femoral artery and the LCFA origin.
+    {"child": "left lateral circumflex femoral artery", "parent": "left femoral artery",
+     "child_end": "highest", "parent_at": "closest_point"},
+    {"child": "right lateral circumflex femoral artery", "parent": "right femoral artery",
+     "child_end": "highest", "parent_at": "closest_point"},
+    # Internal pudendal artery is missing in BP3D. The dorsal artery of the penis is
+    # a terminal branch of the internal pudendal artery, which arises from the
+    # anterior division of the internal iliac artery (textbook anatomy). The fill
+    # joins the distal end of the internal iliac artery to the dorsal artery and
+    # stands for the internal pudendal artery (straight course, much shorter
+    # than the real vessel that leaves and re-enters the pelvis).
+    {"child": "left dorsal artery of penis", "parent": "left internal iliac artery",
+     "child_end": "highest", "parent_at": "lowest_end"},
+    {"child": "right dorsal artery of penis", "parent": "right internal iliac artery",
+     "child_end": "highest", "parent_at": "lowest_end"},
 ]
 
 # Heart: BP3D concept names of the vessels that open into the heart.
@@ -371,10 +390,12 @@ def add_gap_fills(segments, element_names, fills=GAP_FILLS):
             added.append({"fill": gf, "status": "skipped: vessel not in data"})
             continue
         cpts = _end_nodes(segments, cf)
-        c = min(cpts, key=lambda p: p[1]) if gf["child_end"] == "lowest" else None
+        c = (min if gf["child_end"] == "lowest" else max)(cpts, key=lambda p: p[1])
         ref = next(s for s in segments if s.bp3d_file in cf)
         if gf["parent_at"] == "highest_end":
             q = max(_end_nodes(segments, pf), key=lambda p: p[1])
+        elif gf["parent_at"] == "lowest_end":
+            q = min(_end_nodes(segments, pf), key=lambda p: p[1])
         else:
             idx = [i for i, s in enumerate(segments) if s.bp3d_file in pf]
             A = np.array([segments[i].start for i in idx]); B = np.array([segments[i].end for i in idx])
@@ -389,6 +410,7 @@ def add_gap_fills(segments, element_names, fills=GAP_FILLS):
         seg = Segment(0, ref.kind, np.array(q, float), np.array(c, float), "", ref.diameter_cm,
                       "gapfill", ref.circuit)
         segments.append(seg)
+        seg.label = f"gap fill: {gf['parent']} -> {gf['child']}"
         added.append({"fill": gf, "status": "added", "length_cm": round(seg.length, 2)})
     return added
 
