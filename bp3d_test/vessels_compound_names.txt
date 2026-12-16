@@ -1,0 +1,2707 @@
+abdominal aorta	1	artery
+abdominal part of pectoralis major	1	-
+abdominal part of right pectoralis major	1	-
+abductor digiti minimi of foot	1	-
+abductor digiti minimi of hand	1	-
+abductor digiti minimi of right foot	1	-
+abductor digiti minimi of right hand	1	-
+abductor hallucis	1	-
+abductor pollicis brevis	1	-
+abductor pollicis longus	1	-
+accessory hemiazygos vein	1	vein
+accessory subsuperior branch of posterior basal segmental artery	2	artery
+accessory subsuperior branch of right posterior basal segmental artery	2	artery
+acromial branch of left thoraco-acromial artery	1	artery
+acromial branch of right thoraco-acromial artery	1	artery
+acromial branch of thoraco-acromial artery	2	artery
+acromial part of deltoid	1	-
+acromial part of right deltoid	1	-
+adductor brevis	1	-
+adductor longus	1	-
+adductor magnus	1	-
+adductor minimus	1	-
+adrenal gland	2	-
+amygdala	2	-
+anastomosis	8	-
+anatomical boundary entity	3	-
+anatomical cavity	6	-
+anatomical cluster	55	-
+anatomical compartment space	2	-
+anatomical conduit space	1	-
+anatomical entity	1993	-
+anatomical junction	10	-
+anatomical line	3	-
+anatomical lobe	2	-
+anatomical set	46	-
+anatomical space	9	-
+anatomical structure	1935	-
+anconeus	1	-
+angular gyrus	2	-
+anterior basal segmental artery	3	artery
+anterior basal segmental bronchial tree	6	-
+anterior basal segmental vein	6	vein
+anterior branch of anterior interventricular branch of left coronary artery	5	artery
+anterior branch of anterior segmental artery	4	artery
+anterior branch of lateral segmental artery	2	artery
+anterior branch of right anterior segmental artery	4	artery
+anterior cardiac vein	2	vein
+anterior cecal artery	1	artery
+anterior cerebral artery	1	artery
+anterior chamber of eyeball	2	-
+anterior chamber of left eyeball	1	-
+anterior chamber of right eyeball	1	-
+anterior choroidal artery	1	artery
+anterior circumflex humeral artery	2	artery
+anterior circumflex humeral vein	2	vein
+anterior commissure	1	-
+anterior communicating artery	1	artery
+anterior cusp of aortic valve	1	-
+anterior division of left renal artery	6	artery
+anterior division of renal artery	12	artery
+anterior division of right renal artery	6	artery
+anterior ethmoidal nerve	2	-
+anterior inferior cerebellar artery	1	artery
+anterior inferior pancreaticoduodenal artery	1	artery
+anterior inferior segmental branch of right portal vein	1	vein
+anterior inferior segmental hepatic artery	1	artery
+anterior inferior segmental tributary of middle hepatic vein	2	vein
+anterior inferior tributary of right hepatic biliary tree	1	-
+anterior interosseous artery	2	artery
+anterior interventricular vein	9	vein
+anterior leaflet of mitral valve	1	-
+anterior leaflet of tricuspid valve	1	-
+anterior papillary muscle of right ventricle	1	-
+anterior parietal artery	1	artery
+anterior part of apical segmental artery	4	artery
+anterior part of apical segmental vein	2	vein
+anterior part of lateral segmental vein	3	vein
+anterior part of left superior temporal gyrus	1	-
+anterior part of right apical segmental artery	4	artery
+anterior part of right apical segmental vein	2	vein
+anterior part of right superior temporal gyrus	1	-
+anterior part of superior temporal gyrus	2	-
+anterior segmental artery	10	artery
+anterior segmental bronchial tree	15	-
+anterior segmental vein	5	vein
+anterior spinal artery	1	artery
+anterior suboccipital muscle	4	-
+anterior superior pancreaticoduodenal artery	1	artery
+anterior superior segmental branch of right portal vein	1	vein
+anterior superior segmental hepatic artery	1	artery
+anterior superior segmental tributary of right hepatic vein	1	vein
+anterior superior tributary of right hepatic biliary tree	1	-
+anterior temporal artery	1	artery
+anterior temporal branch of lateral occipital artery	1	artery
+anterior temporal branch of right lateral occipital artery	1	artery
+anterior tibial artery	2	artery
+anterior tibial recurrent artery	2	artery
+anterior tibial vein	4	vein
+anterior ulnar recurrent artery	2	artery
+anterior ventricular branch of right coronary artery	8	artery
+anterolateral central branch of middle cerebral artery	2	artery
+anterolateral central branch of right middle cerebral artery	2	artery
+anterolateral head of lateral papillary muscle of left ventricle	1	-
+apical part of apical segmental artery	4	artery
+apical part of apical segmental vein	3	vein
+apical part of posterior segmental artery	3	artery
+apical part of right apical segmental artery	4	artery
+apical part of right apical segmental vein	3	vein
+apical part of right posterior segmental artery	3	artery
+apical segmental artery	4	artery
+apical segmental bronchial tree	14	-
+apical segmental vein	7	vein
+appendicular artery	1	artery
+appendix	1	-
+arch of aorta	1	artery
+arcuate artery	2	artery
+arteria princeps pollicis	4	artery
+arteria radialis indicis	4	artery
+arterial anastomosis	4	artery
+arterial trunk	25	artery
+artery	495	artery
+artery of central sulcus	2	artery
+artery of postcentral sulcus	1	artery
+artery of precentral sulcus	3	artery
+artery of right postcentral sulcus	1	artery
+artery of right precentral sulcus	3	artery
+articular disk of symphysis	23	-
+aryepiglotticus	2	-
+arytenoid cartilage	2	-
+ascending aorta	1	artery
+ascending branch of inferior branch of ileocolic artery	1	artery
+ascending branch of left colic artery	1	artery
+ascending colon	1	-
+ascending lumbar vein	3	vein
+ascending part of right trapezius	1	-
+ascending part of trapezius	1	-
+atlas	1	-
+atypical rib	4	-
+autonomic ganglion	2	-
+axillary artery	2	artery
+axillary vein	2	vein
+axis	1	-
+azygos vein	1	vein
+basal branch of anterior basal segmental artery	2	artery
+basal branch of right anterior basal segmental artery	2	artery
+basal ganglion of telencephalon	2	-
+basal segmental bronchial tree	30	-
+basilar artery	2	artery
+basilic vein	2	vein
+bile duct	4	-
+body of organ	1	-
+body of sternum	1	-
+bone organ	203	-
+brachial artery	2	artery
+brachial vein	2	vein
+brachialis	1	-
+brachiocephalic artery	1	artery
+brachiocephalic vein	2	vein
+brachioradialis	1	-
+brachium of inferior colliculus	2	-
+brachium of left inferior colliculus	1	-
+brachium of left superior colliculus	1	-
+brachium of neuraxis	4	-
+brachium of right inferior colliculus	1	-
+brachium of right superior colliculus	1	-
+brachium of superior colliculus	2	-
+branch of anterior cerebral artery	10	artery
+branch of anterior choroidal artery	1	artery
+branch of anterior choroidal artery to posterior limb of internal capsule	1	artery
+branch of anterior interventricular branch of left coronary artery	20	artery
+branch of arterial anastomosis	20	artery
+branch of basilar artery	16	artery
+branch of brachial artery	10	artery
+branch of callosomarginal artery	5	artery
+branch of cerebral arterial circle	1	artery
+branch of ciliary ganglion	2	-
+branch of common interosseous artery	4	artery
+branch of cranial nerve	26	-
+branch of deep brachial artery	4	artery
+branch of deep palmar arterial arch	2	artery
+branch of first common palmar digital artery	4	artery
+branch of frontal nerve	16	-
+branch of ileocolic artery	6	artery
+branch of inferior branch of ileocolic artery	6	artery
+branch of lateral circumflex femoral artery	2	artery
+branch of lateral occipital artery	2	artery
+branch of lateral plantar artery	2	artery
+branch of left coronary artery	26	artery
+branch of medial branch of superior cerebellar artery	1	artery
+branch of medial occipital artery	2	artery
+branch of medial plantar artery	2	artery
+branch of middle cerebral artery	19	artery
+branch of middle cerebral artery to angular gyrus	1	artery
+branch of nasociliary nerve	10	-
+branch of oculomotor nerve	4	-
+branch of ophthalmic nerve	20	-
+branch of pericallosal artery	1	artery
+branch of pontine artery	2	artery
+branch of postcommunicating part of anterior cerebral artery	9	artery
+branch of posterior cerebral artery	9	artery
+branch of posterior choroidal artery	1	artery
+branch of posterior communicating artery	1	artery
+branch of posterior tibial artery	4	artery
+branch of radial artery	12	artery
+branch of right anterior choroidal artery to posterior limb of right internal capsule	1	artery
+branch of right coronary artery	30	artery
+branch of right middle cerebral artery to right angular gyrus	1	artery
+branch of second common palmar digital artery	3	artery
+branch of sphenoid part of middle cerebral artery	4	artery
+branch of superficial palmar arterial arch	18	artery
+branch of superior cerebellar artery	3	artery
+branch of third common palmar digital artery	3	artery
+branch of trigeminal nerve	22	-
+branch of ulnar artery	12	artery
+branch of vertebral artery	14	artery
+bronchial artery	1	artery
+bronchial branch of arch of aorta	1	artery
+bronchus	2	-
+calcaneal tendon	1	-
+calcaneus	2	-
+callosomarginal artery	1	artery
+canine tooth	4	-
+capitate	2	-
+capsule of cerebral hemisphere	2	-
+cardiac vein	44	vein
+cardinal organ part	1343	-
+cardinal segment of brain	2	-
+cardinal tissue part	2	-
+carpal bone	16	-
+cartilage organ	37	-
+cartilage organ component	14	-
+caudal pancreatic artery	1	artery
+caudate lobe branch of left hepatic artery	1	artery
+caudate lobe branch of left portal vein	1	vein
+caudate lobe branch of right hepatic artery	2	artery
+caudate lobe branch of right portal vein	1	vein
+caudate lobe of liver	1	-
+caudate lobe tributary of left hepatic biliary tree	1	-
+caudate nucleus	2	-
+cavernous organ	1	-
+cavitated organ	247	-
+cavity of atrium	2	-
+cavity of cardiac chamber	4	-
+cavity of left atrium	1	-
+cavity of left ventricle	1	-
+cavity of organ part	4	-
+cavity of right atrium	1	-
+cavity of right ventricle	1	-
+cavity of ventricle	2	-
+celiac artery	2	artery
+celiac trunk	1	artery
+cell part cluster	41	-
+cell part cluster of neuraxis	41	-
+central canal of spinal cord	1	-
+cephalic vein	2	vein
+cerebellum	2	-
+cerebral aqueduct	1	-
+cerebral white matter	2	-
+cervical rotator	1	-
+cervical vertebra	7	-
+chamber of eyeball	2	-
+check ligament of lateral rectus	2	-
+check ligament of left lateral rectus	1	-
+check ligament of left medial rectus	1	-
+check ligament of medial rectus	2	-
+check ligament of right lateral rectus	1	-
+check ligament of right medial rectus	1	-
+choroid	4	-
+choroid plexus of cerebral hemisphere	2	-
+ciliary ganglion	2	-
+cingulate gyrus	2	-
+circumflex branch of left coronary artery	6	artery
+circumflex scapular artery	2	artery
+circumflex scapular vein	2	vein
+circumventricular organ of neuraxis	1	-
+clavicle	2	-
+clavicular part of deltoid	1	-
+clavicular part of pectoralis major	1	-
+clavicular part of right deltoid	1	-
+clavicular part of right pectoralis major	1	-
+coccygeus	2	-
+commissure of diencephalon	1	-
+commissure of fornix of forebrain	1	-
+commissure of neuraxis	2	-
+common carotid artery	2	artery
+common hepatic artery	1	artery
+common hepatic duct	1	-
+common iliac artery	2	artery
+common iliac vein	2	vein
+common interosseous artery	2	artery
+common palmar digital vein	2	vein
+common tendinous ring	2	-
+communicating branch of left nasociliary nerve with left ciliary ganglion	1	-
+communicating branch of nasociliary nerve with ciliary ganglion	2	-
+communicating branch of right nasociliary nerve with right ciliary ganglion	1	-
+constrictor muscle of pharynx	6	-
+conus branch of anterior interventricular branch of left coronary artery	2	artery
+conus elasticus	2	-
+coracobrachialis	1	-
+cornea	2	-
+corniculate cartilage	2	-
+corona ciliaris	2	-
+coronary artery	56	artery
+coronary sinus	1	vein
+corpus callosum	1	-
+corpus cavernosum of penis	1	-
+corpus spongiosum of penis	1	-
+corticomedullary organ	5	-
+costal cartilage	14	-
+costocervical trunk	2	artery
+cranial nerve	2	-
+cranial parasympathetic ganglion	2	-
+cricoid cartilage	2	-
+cricothyroid ligament	1	-
+cuboid bone	2	-
+cuneiform bone	6	-
+cuneiform cartilage	2	-
+cusp of aortic valve	3	-
+cusp of cardiac valve	6	-
+cusp of pulmonary valve	3	-
+cystic duct	1	-
+decussation	1	-
+deep brachial artery	2	artery
+deep cervical artery	2	artery
+deep dorsal vein of penis	1	vein
+deep extrinsic muscle of shoulder	4	-
+deep femoral vein	2	vein
+deep muscle of anterior compartment of forearm	3	-
+deep muscle of posterior compartment of forearm	5	-
+deep muscle of posterior compartment of leg	4	-
+deep palmar arterial arch	2	artery
+deep palmar venous arch	2	vein
+deep plantar artery	2	artery
+deep postvertebral muscle	14	-
+deferent duct	2	-
+deltoid branch of left thoraco-acromial artery	1	artery
+deltoid branch of right thoraco-acromial artery	1	artery
+deltoid branch of thoraco-acromial artery	2	artery
+descending aorta	1	artery
+descending branch of lateral circumflex femoral artery	2	artery
+descending branch of left colic artery	1	artery
+descending branch of left lateral circumflex femoral artery	1	artery
+descending branch of right lateral circumflex femoral artery	1	artery
+descending colon	1	-
+descending genicular artery	2	artery
+descending part of right trapezius	1	-
+descending part of trapezius	1	-
+descending thoracic aorta	1	artery
+diagonal branch of anterior descending branch of left coronary artery	10	artery
+diaphragm	1	-
+digastric	5	-
+digital artery of foot	2	artery
+distal carpal bone	8	-
+distal part of ileum	11	-
+distal part of jejunum	10	-
+distal perforating artery	2	artery
+distal phalanx of big toe	2	-
+distal phalanx of fourth toe	2	-
+distal phalanx of index finger	2	-
+distal phalanx of left big toe	1	-
+distal phalanx of left fourth toe	1	-
+distal phalanx of left index finger	1	-
+distal phalanx of left little finger	1	-
+distal phalanx of left little toe	1	-
+distal phalanx of left middle finger	1	-
+distal phalanx of left ring finger	1	-
+distal phalanx of left second toe	1	-
+distal phalanx of left third toe	1	-
+distal phalanx of left thumb	1	-
+distal phalanx of little finger	2	-
+distal phalanx of little toe	2	-
+distal phalanx of middle finger	2	-
+distal phalanx of right big toe	1	-
+distal phalanx of right fourth toe	1	-
+distal phalanx of right index finger	1	-
+distal phalanx of right little finger	1	-
+distal phalanx of right little toe	1	-
+distal phalanx of right middle finger	1	-
+distal phalanx of right ring finger	1	-
+distal phalanx of right second toe	1	-
+distal phalanx of right third toe	1	-
+distal phalanx of right thumb	1	-
+distal phalanx of ring finger	2	-
+distal phalanx of second toe	2	-
+distal phalanx of third toe	2	-
+distal phalanx of thumb	2	-
+dorsal artery of penis	4	artery
+dorsal carpal branch of left radial artery	1	artery
+dorsal carpal branch of radial artery	2	artery
+dorsal carpal branch of right radial artery	1	artery
+dorsal carpal branch of ulnar artery	2	artery
+dorsal digital artery of foot	2	artery
+dorsal metacarpal vein	2	vein
+dorsal pancreatic artery	1	artery
+dorsal scapular artery	2	artery
+dorsal venous arch of foot	4	vein
+dorsal venous arch of left foot	2	vein
+dorsal venous arch of right foot	2	vein
+dorsal venous network of hand	2	vein
+dorsal venous network of left hand	1	vein
+dorsal venous network of right hand	1	vein
+dorsalis pedis artery	2	artery
+duct	9	-
+duodenum	1	-
+eighth rib	2	-
+eighth thoracic vertebra	1	-
+eleventh rib	2	-
+eleventh thoracic vertebra	1	-
+epididymis	2	-
+epiglottis	1	-
+esophageal artery	1	artery
+esophagus	1	-
+ethmoid	1	-
+extensor carpi radialis brevis	1	-
+extensor carpi radialis longus	1	-
+extensor carpi ulnaris	2	-
+extensor digiti minimi	1	-
+extensor digitorum	1	-
+extensor digitorum longus	1	-
+extensor hallucis brevis	1	-
+extensor hallucis longus	1	-
+extensor indicis	1	-
+extensor pollicis brevis	1	-
+extensor pollicis longus	1	-
+external anal sphincter	3	-
+external ear	1	-
+external iliac artery	2	artery
+external iliac vein	5	vein
+external intercostal muscle	1	-
+external oblique	1	-
+extra-ocular muscle	14	-
+extrahepatic bile duct	4	-
+extrinsic ligament of larynx	1	-
+extrinsic muscle of shoulder	4	-
+extrinsic muscle of tongue	4	-
+eyebrow	1	-
+false rib	10	-
+femoral artery	2	artery
+femoral vein	2	vein
+femur	2	-
+fibrous layer of eyeball	4	-
+fibula	2	-
+fibular vein	5	vein
+fibularis brevis	1	-
+fibularis longus	1	-
+fibularis tertius	1	-
+fifth cervical vertebra	1	-
+fifth costal cartilage	2	-
+fifth lumbar vertebra	1	-
+fifth metacarpal bone	2	-
+fifth metatarsal bone	2	-
+fifth rib	2	-
+fifth thoracic vertebra	1	-
+first anterior ventricular branch of right coronary artery	3	artery
+first common palmar digital artery	2	artery
+first costal cartilage	2	-
+first lumbar vertebra	1	-
+first lumbrical of foot	1	-
+first lumbrical of right foot	1	-
+first metacarpal bone	2	-
+first metatarsal bone	2	-
+first plantar interosseous of foot	1	-
+first plantar interosseous of right foot	1	-
+first posterior intercostal artery	2	artery
+first posterior ventricular branch of right coronary artery	9	artery
+first rib	2	-
+first right anterior branch of anterior interventricular branch of left coronary artery	2	artery
+first septal branch of right posterior interventricular artery	1	artery
+first thoracic vertebra	1	-
+flat bone	10	-
+flexor accessorius	1	-
+flexor carpi radialis	1	-
+flexor digiti minimi brevis of foot	1	-
+flexor digiti minimi brevis of hand	1	-
+flexor digiti minimi brevis of right foot	1	-
+flexor digiti minimi brevis of right hand	1	-
+flexor digitorum brevis	1	-
+flexor digitorum longus	1	-
+flexor digitorum profundus	1	-
+flexor digitorum superficialis	2	-
+flexor hallucis longus	1	-
+flexor pollicis brevis	1	-
+flexor pollicis longus	1	-
+flexor retinaculum of right wrist	1	-
+flexor retinaculum of wrist	1	-
+floating rib	4	-
+fornix of forebrain	2	-
+fornix of neuraxis	2	-
+fourth cervical vertebra	1	-
+fourth common palmar digital artery	2	artery
+fourth costal cartilage	2	-
+fourth lumbar vertebra	1	-
+fourth lumbrical of foot	1	-
+fourth lumbrical of right foot	1	-
+fourth metacarpal bone	2	-
+fourth metatarsal bone	2	-
+fourth rib	2	-
+fourth thoracic vertebra	1	-
+fourth ventricle	1	-
+frontal bone	1	-
+frontal nerve	2	-
+fusiform gyrus	2	-
+gallbladder	1	-
+ganglion	2	-
+gemellus	2	-
+gemellus inferior	1	-
+gemellus superior	1	-
+genicular vein	8	vein
+genioglossus	2	-
+geniohyoid	2	-
+gingiva	2	-
+gingiva of lower jaw	1	-
+gingiva of upper jaw	1	-
+glans penis	1	-
+globus pallidus	2	-
+gluteal muscle	10	-
+gluteus maximus	1	-
+gluteus medius	1	-
+gluteus minimus	1	-
+gracilis	1	-
+gray matter of diencephalon	2	-
+gray matter of hypothalamus	2	-
+gray matter of neuraxis	13	-
+great cardiac vein	1	vein
+great pancreatic artery	1	artery
+great saphenous vein	2	vein
+gyrus of neuraxis	26	-
+habenula	1	-
+hair	2	-
+hair of head	1	-
+hair of trunk	1	-
+hamate	2	-
+head of adductor hallucis	2	-
+head of biceps femoris	2	-
+head of flexor hallucis brevis	2	-
+head of gastrocnemius	2	-
+head of muscle organ	21	-
+head of organ	21	-
+hemiazygos vein	1	vein
+hepatic artery	16	artery
+hepatic artery proper	1	artery
+hepatic portal vein	1	vein
+hepatic vein	3	vein
+hepatovenous segment ii	1	vein
+hepatovenous segment iii	1	vein
+hepatovenous segment iv	1	vein
+hepatovenous segment ix	1	vein
+hepatovenous segment v	1	vein
+hepatovenous segment vi	1	vein
+hepatovenous segment vii	1	vein
+hepatovenous segment viii	2	vein
+hepatovenous subsector	9	vein
+heterogeneous cluster	2	-
+hip bone	2	-
+hippocampus	2	-
+hollow tree organ	7	-
+humeral head of flexor carpi ulnaris	1	-
+humeral head of pronator teres	1	-
+humeral head of right flexor carpi ulnaris	1	-
+humeral head of right pronator teres	1	-
+humerus	2	-
+hyo-epiglottic ligament	1	-
+hyoglossus	2	-
+hyoid bone	2	-
+hypothalamic branch of posterior communicating artery	1	artery
+hypothalamic branch of right posterior communicating artery	1	artery
+hypothalamus	2	-
+hypothenar muscle	3	-
+ileal artery	1	artery
+ileal branch of inferior branch of ileocolic artery	1	artery
+ileal vein	1	vein
+ileocecal junction	1	-
+ileocolic artery	1	artery
+ileocolic vein	2	vein
+iliacus	1	-
+iliococcygeus	2	-
+iliocostalis	3	-
+iliocostalis cervicis	1	-
+iliocostalis lumborum	1	-
+iliocostalis thoracis	1	-
+iliolumbar vein	2	vein
+iliotibial tract	1	-
+immaterial anatomical entity	12	-
+incisor tooth	8	-
+inferior branch of left oculomotor nerve	1	-
+inferior branch of medial segmental artery	2	artery
+inferior branch of oculomotor nerve	2	-
+inferior branch of right oculomotor nerve	1	-
+inferior colliculus	2	-
+inferior epigastric artery	2	artery
+inferior epigastric vein	2	vein
+inferior frontal gyrus	2	-
+inferior genicular artery	4	artery
+inferior gluteal vein	2	vein
+inferior lateral genicular artery	2	artery
+inferior lingular artery	2	artery
+inferior lingular bronchial tree	2	-
+inferior lingular vein	2	vein
+inferior medial genicular artery	2	artery
+inferior mesenteric artery	1	artery
+inferior mesenteric vein	1	vein
+inferior nasal concha	2	-
+inferior oblique	2	-
+inferior oblique part of left longus colli	1	-
+inferior oblique part of longus colli	1	-
+inferior pancreatic artery	1	artery
+inferior pancreaticoduodenal artery	1	artery
+inferior part of anterior segmental vein	1	vein
+inferior part of medial segmental vein	2	vein
+inferior part of right anterior segmental vein	1	vein
+inferior pharyngeal constrictor	2	-
+inferior phrenic artery	15	artery
+inferior phrenic vein	6	vein
+inferior pulmonary vein	4	vein
+inferior rectus	2	-
+inferior segmental branch of left renal artery	1	artery
+inferior segmental branch of right renal artery	1	artery
+inferior segmental renal artery	2	artery
+inferior suprarenal artery	2	artery
+inferior temporal gyrus	2	-
+inferior terminal branch of middle cerebral artery	4	artery
+inferior thyroid artery	2	artery
+inferior ulnar collateral artery	2	artery
+inferior vena cava	2	vein
+infrahyoid muscle	8	-
+infraspinatus	1	-
+infratrochlear nerve	2	-
+innermost intercostal muscle	1	-
+insula	2	-
+insular part of middle cerebral artery	2	artery
+insular part of right middle cerebral artery	2	artery
+intercostal muscle	3	-
+intermediate cuneiform bone	2	-
+intermediate postvertebral muscle	3	-
+intermediate tendon	1	-
+intermediomedial branch of callosomarginal artery	1	artery
+intermediomedial branch of right callosomarginal artery	1	artery
+internal capsule	2	-
+internal carotid artery	1	artery
+internal gray matter component	11	-
+internal iliac artery	2	artery
+internal iliac vein	9	vein
+internal intercostal muscle	1	-
+internal jugular vein	2	vein
+internal pudendal vein	2	vein
+internal thoracic artery	2	artery
+internal thoracic vein	1	vein
+interosseous membrane	2	-
+interosseous membrane of forearm	1	-
+interosseous membrane of leg	1	-
+interosseous membrane of right forearm	1	-
+interosseous membrane of right leg	1	-
+interosseous of foot	3	-
+interpeduncular fossa	2	-
+interspinalis muscle	1	-
+interspinalis thoracis	1	-
+intertransversarius muscle	2	-
+interventricular foramen	1	-
+intervertebral disk	23	-
+intervertebral disk of axis	1	-
+intervertebral disk of cervical vertebra	6	-
+intervertebral disk of eighth thoracic vertebra	1	-
+intervertebral disk of eleventh thoracic vertebra	1	-
+intervertebral disk of fifth cervical vertebra	1	-
+intervertebral disk of fifth lumbar vertebra	1	-
+intervertebral disk of fifth thoracic vertebra	1	-
+intervertebral disk of first lumbar vertebra	1	-
+intervertebral disk of first thoracic vertebra	1	-
+intervertebral disk of fourth cervical vertebra	1	-
+intervertebral disk of fourth lumbar vertebra	1	-
+intervertebral disk of fourth thoracic vertebra	1	-
+intervertebral disk of lumbar vertebra	5	-
+intervertebral disk of ninth thoracic vertebra	1	-
+intervertebral disk of second lumbar vertebra	1	-
+intervertebral disk of second thoracic vertebra	1	-
+intervertebral disk of seventh cervical vertebra	1	-
+intervertebral disk of seventh thoracic vertebra	1	-
+intervertebral disk of sixth cervical vertebra	1	-
+intervertebral disk of sixth thoracic vertebra	1	-
+intervertebral disk of tenth thoracic vertebra	1	-
+intervertebral disk of third cervical vertebra	1	-
+intervertebral disk of third lumbar vertebra	1	-
+intervertebral disk of third thoracic vertebra	1	-
+intervertebral disk of thoracic vertebra	11	-
+intracranial branch of vertebral artery	14	artery
+intrinsic ligament of larynx	1	-
+intrinsic muscle of dorsum of foot	1	-
+intrinsic muscle of foot	14	-
+intrinsic muscle of hand	6	-
+intrinsic muscle of larynx	13	-
+intrinsic muscle of plantar part of foot	13	-
+intrinsic muscle of shoulder	5	-
+iris	2	-
+irregular bone	43	-
+irregular connective tissue	2	-
+kidney	2	-
+lacrimal bone	2	-
+lacrimal canaliculus	2	-
+lacrimal gland	2	-
+lacrimal lake	2	-
+lacrimal nerve	2	-
+lacrimal sac	2	-
+lamina of cerebral hemisphere	2	-
+lamina of neuraxis	2	-
+lamina terminalis	2	-
+laryngeal cartilage	9	-
+lateral basal segmental artery	4	artery
+lateral basal segmental bronchial tree	8	-
+lateral basal segmental vein	8	vein
+lateral branch of anterior basal segmental artery	1	artery
+lateral branch of pontine artery	1	artery
+lateral branch of right anterior basal segmental artery	1	artery
+lateral branch of right lateral basal segmental artery	4	artery
+lateral branch of right pontine artery	1	artery
+lateral branch of right superior cerebellar artery	1	artery
+lateral branch of right superior segmental artery	3	artery
+lateral branch of superior segmental artery	3	artery
+lateral circumflex femoral artery	2	artery
+lateral circumflex femoral vein	2	vein
+lateral crico-arytenoid	2	-
+lateral cuneiform bone	2	-
+lateral frontobasal artery	2	artery
+lateral geniculate body	2	-
+lateral head of flexor hallucis brevis	1	-
+lateral head of gastrocnemius	1	-
+lateral head of right flexor hallucis brevis	1	-
+lateral head of right gastrocnemius	1	-
+lateral head of right triceps brachii	1	-
+lateral head of triceps brachii	1	-
+lateral inferior segmental branch of left portal vein	1	vein
+lateral inferior segmental hepatic artery	1	artery
+lateral inferior segmental tributary of left hepatic vein	3	vein
+lateral inferior tributary of left hepatic biliary tree	1	-
+lateral lumbar intertransversarius	1	-
+lateral nasal cartilage	2	-
+lateral occipital artery	1	artery
+lateral papillary muscle of left ventricle	1	-
+lateral plantar artery	2	artery
+lateral proper palmar digital artery of left little finger	1	artery
+lateral proper palmar digital artery of left middle finger	1	artery
+lateral proper palmar digital artery of left ring finger	1	artery
+lateral proper palmar digital artery of little finger	2	artery
+lateral proper palmar digital artery of middle finger	2	artery
+lateral proper palmar digital artery of right little finger	1	artery
+lateral proper palmar digital artery of right middle finger	1	artery
+lateral proper palmar digital artery of right ring finger	1	artery
+lateral proper palmar digital artery of ring finger	2	artery
+lateral rectus	2	-
+lateral sacral vein	2	vein
+lateral segmental bronchial tree	4	-
+lateral superior cerebellar artery	1	artery
+lateral superior segmental branch of left portal vein	1	vein
+lateral superior segmental hepatic artery	2	artery
+lateral superior segmental tributary of left hepatic vein	1	vein
+lateral superior tributary of left hepatic biliary tree	2	-
+lateral tarsal artery	2	artery
+lateral thoracic artery	2	artery
+lateral thoracic vein	2	vein
+lateral thyrohyoid ligament	2	-
+lateral ventricle	2	-
+laterobasal branch of posterior basal segmental artery	2	artery
+laterobasal branch of right posterior basal segmental artery	2	artery
+layer of wall of eyeball	4	-
+leaf of cardiac valve	5	-
+leaflet of mitral valve	2	-
+leaflet of tricuspid valve	3	-
+left adrenal gland	1	-
+left amygdala	1	-
+left angular gyrus	1	-
+left anterior basal segmental artery	3	artery
+left anterior basal segmental bronchial tree	3	-
+left anterior basal segmental vein	4	vein
+left anterior circumflex humeral artery	1	artery
+left anterior circumflex humeral vein	1	vein
+left anterior cusp of pulmonary valve	1	-
+left anterior ethmoidal nerve	1	-
+left anterior interosseous artery	1	artery
+left anterior segmental artery	8	artery
+left anterior segmental bronchial tree	8	-
+left anterior segmental vein	3	vein
+left anterior tibial artery	1	artery
+left anterior tibial recurrent artery	1	artery
+left anterior tibial vein	2	vein
+left anterior ulnar recurrent artery	1	artery
+left apical segmental artery	4	artery
+left apical segmental bronchial tree	6	-
+left apical segmental vein	7	vein
+left arcuate artery	1	artery
+left arteria princeps pollicis	2	artery
+left arteria radialis indicis	2	artery
+left aryepiglotticus	1	-
+left arytenoid cartilage	1	-
+left ascending lumbar vein	1	vein
+left axillary artery	1	artery
+left axillary vein	1	vein
+left basilic vein	1	vein
+left brachial artery	1	artery
+left brachiocephalic vein	1	vein
+left calcaneus	1	-
+left capitate	1	-
+left caudate nucleus	1	-
+left cephalic vein	1	vein
+left choroid	2	-
+left ciliary ganglion	1	-
+left cingulate gyrus	1	-
+left circumflex scapular artery	1	artery
+left circumflex scapular vein	1	vein
+left clavicle	1	-
+left coccygeus	1	-
+left colic artery	1	artery
+left colic vein	3	vein
+left common carotid artery	1	artery
+left common iliac artery	1	artery
+left common iliac vein	1	vein
+left common interosseous artery	1	artery
+left common tendinous ring	1	-
+left conus elasticus	1	-
+left cornea	1	-
+left corniculate cartilage	1	-
+left corona ciliaris	1	-
+left costocervical trunk	1	artery
+left cuboid bone	1	-
+left cuneiform cartilage	1	-
+left deep brachial artery	1	artery
+left deep cervical artery	1	artery
+left deep femoral vein	1	vein
+left deep palmar arch	1	-
+left deep palmar venous arch	1	vein
+left deep plantar artery	1	artery
+left deferent duct	1	-
+left descending genicular artery	1	artery
+left digastric	3	-
+left dorsal artery of penis	2	artery
+left dorsal carpal branch of ulnar artery	1	artery
+left dorsal scapular artery	1	artery
+left dorsalis pedis artery	1	artery
+left duct of caudate lobe of liver	1	-
+left eighth rib	1	-
+left eleventh rib	1	-
+left epididymis	1	-
+left external iliac artery	1	artery
+left external iliac vein	4	vein
+left femoral artery	1	artery
+left femoral vein	1	vein
+left femur	1	-
+left fibula	1	-
+left fibular vein	2	vein
+left fifth costal cartilage	1	-
+left fifth metacarpal bone	1	-
+left fifth metatarsal bone	1	-
+left fifth rib	1	-
+left first common palmar digital artery	1	artery
+left first costal cartilage	1	-
+left first metacarpal bone	1	-
+left first metatarsal bone	1	-
+left first posterior intercostal artery	1	artery
+left first rib	1	-
+left flexor pollicis brevis	1	-
+left fornix of forebrain	1	-
+left fourth common palmar digital artery	1	artery
+left fourth costal cartilage	1	-
+left fourth metacarpal bone	1	-
+left fourth metatarsal bone	1	-
+left fourth rib	1	-
+left frontal nerve	1	-
+left fusiform gyrus	1	-
+left gastric artery	1	artery
+left gastric vein	1	vein
+left gastro-epiploic artery	1	artery
+left gastroepiploic vein	1	vein
+left genicular vein	4	vein
+left genioglossus	1	-
+left geniohyoid	1	-
+left globus pallidus	1	-
+left great saphenous vein	1	vein
+left hamate	1	-
+left hepatic duct	1	-
+left hepatic vein	1	vein
+left hip bone	1	-
+left hippocampus	1	-
+left humerus	1	-
+left hyoglossus	1	-
+left iliococcygeus	1	-
+left iliolumbar vein	1	vein
+left inferior colliculus	1	-
+left inferior epigastric artery	1	artery
+left inferior epigastric vein	1	vein
+left inferior frontal gyrus	1	-
+left inferior gluteal vein	1	vein
+left inferior lateral genicular artery	1	artery
+left inferior medial genicular artery	1	artery
+left inferior nasal concha	1	-
+left inferior oblique	1	-
+left inferior pharyngeal constrictor	1	-
+left inferior phrenic artery	7	artery
+left inferior pulmonary vein	3	vein
+left inferior rectus	1	-
+left inferior suprarenal artery	1	artery
+left inferior temporal gyrus	1	-
+left inferior thyroid artery	1	artery
+left inferior ulnar collateral artery	1	artery
+left infratrochlear nerve	1	-
+left insula	1	-
+left intermediate cuneiform bone	1	-
+left internal capsule	1	-
+left internal iliac artery	1	artery
+left internal iliac vein	3	vein
+left internal jugular vein	1	vein
+left internal pudendal vein	1	vein
+left internal thoracic artery	1	artery
+left iris	1	-
+left kidney	1	-
+left lacrimal bone	1	-
+left lacrimal canaliculus	1	-
+left lacrimal gland	1	-
+left lacrimal lake	1	-
+left lacrimal nerve	1	-
+left lacrimal sac	1	-
+left lateral basal segmental artery	4	artery
+left lateral basal segmental bronchial tree	4	-
+left lateral basal segmental vein	4	vein
+left lateral circumflex femoral artery	1	artery
+left lateral circumflex femoral vein	1	vein
+left lateral crico-arytenoid	1	-
+left lateral cuneiform bone	1	-
+left lateral geniculate body	1	-
+left lateral nasal cartilage	1	-
+left lateral plantar artery	1	artery
+left lateral rectus	1	-
+left lateral sacral vein	1	vein
+left lateral superior genicular artery	1	artery
+left lateral tarsal artery	1	artery
+left lateral thoracic artery	1	artery
+left lateral thoracic vein	1	vein
+left lateral thyrohyoid ligament	1	-
+left lateral ventricle	1	-
+left lens	1	-
+left levator palpebrae superioris	1	-
+left levator veli palatini	1	-
+left lobe branch of left hepatic artery	1	artery
+left lobe of thymus	1	-
+left long ciliary nerve	1	-
+left longus capitis	1	-
+left lower central secondary incisor tooth	1	-
+left lower first secondary molar tooth	1	-
+left lower first secondary premolar tooth	1	-
+left lower lateral secondary incisor tooth	1	-
+left lower second secondary molar tooth	1	-
+left lower second secondary premolar tooth	1	-
+left lower secondary canine tooth	1	-
+left lunate	1	-
+left main bronchus	1	-
+left major alar cartilage	1	-
+left marginal vein	3	vein
+left maxilla	1	-
+left medial basal segmental artery	2	artery
+left medial basal segmental bronchial tree	2	-
+left medial brachial vein	1	vein
+left medial circumflex femoral vein	1	vein
+left medial cuneiform bone	1	-
+left medial plantar artery	1	artery
+left medial rectus	1	-
+left medial superior genicular artery	1	artery
+left median antebrachial vein	1	vein
+left median cubital vein	1	vein
+left middle frontal gyrus	1	-
+left middle genicular artery	1	artery
+left middle pharyngeal constrictor	1	-
+left middle suprarenal artery	1	artery
+left middle temporal gyrus	1	-
+left musculophrenic artery	1	artery
+left musculophrenic vein	1	vein
+left mylohyoid	1	-
+left nasal bone	1	-
+left nasociliary nerve	1	-
+left nasolacrimal duct	1	-
+left ninth rib	1	-
+left oblique arytenoid	1	-
+left obliquus capitis inferior	1	-
+left obliquus capitis superior	1	-
+left obturator vein	1	vein
+left occipital lobe	1	-
+left omohyoid	1	-
+left ophthalmic nerve	1	-
+left optic nerve	2	-
+left optic tract	1	-
+left palatine bone	1	-
+left palatopharyngeus	1	-
+left palmar metacarpal artery	1	artery
+left palmar metacarpal vein	3	vein
+left parahippocampal gyrus	1	-
+left parietal bone	1	-
+left patella	1	-
+left pisiform	1	-
+left plantar arch	1	-
+left platysma	1	-
+left popliteal artery	1	artery
+left popliteal vein	1	vein
+left portal vein	2	vein
+left postcentral gyrus	1	-
+left posterior basal segmental artery	6	artery
+left posterior basal segmental bronchial tree	6	-
+left posterior basal segmental vein	4	vein
+left posterior circumflex humeral artery	2	artery
+left posterior crico-arytenoid	1	-
+left posterior cusp of aortic valve	1	-
+left posterior ethmoidal nerve	1	-
+left posterior segmental artery	3	artery
+left posterior segmental bronchial tree	3	-
+left posterior segmental vein	10	vein
+left posterior tibial artery	1	artery
+left posterior tibial vein	1	vein
+left posterior ulnar recurrent artery	1	artery
+left precentral gyrus	1	-
+left pterygomandibular raphe	1	-
+left pubococcygeus	1	-
+left puborectalis	1	-
+left pulmonary artery	1	artery
+left putamen	1	-
+left radial artery	1	artery
+left radial recurrent artery	1	artery
+left radial vein	1	vein
+left radius	1	-
+left rectus capitis anterior	1	-
+left rectus capitis lateralis	1	-
+left rectus capitis posterior major	1	-
+left rectus capitis posterior minor	1	-
+left recurrent interosseous artery	1	artery
+left renal artery	1	artery
+left renal vein	2	vein
+left salpingopharyngeus	1	-
+left scalenus anterior	1	-
+left scalenus medius	1	-
+left scalenus posterior	1	-
+left scaphoid	1	-
+left scapula	1	-
+left sclera	1	-
+left second common palmar digital artery	1	artery
+left second costal cartilage	1	-
+left second metacarpal bone	1	-
+left second metatarsal bone	1	-
+left second posterior intercostal artery	1	artery
+left second rib	1	-
+left seminal vesicle	1	-
+left seventh costal cartilage	1	-
+left seventh rib	1	-
+left sixth costal cartilage	1	-
+left sixth rib	1	-
+left small saphenous vein	1	vein
+left sternocleidomastoid	1	-
+left sternohyoid	1	-
+left sternothyroid	1	-
+left stria medullaris of thalamus	1	-
+left stria terminalis	1	-
+left stylohyoid	1	-
+left stylohyoid ligament	1	-
+left stylopharyngeus	1	-
+left subclavian artery	1	artery
+left subclavian vein	1	vein
+left subcostal artery	1	artery
+left subcostal vein	1	vein
+left sublingual gland	1	-
+left submandibular gland	1	-
+left subscapular artery	1	artery
+left subscapular vein	1	vein
+left superficial cervical artery	1	artery
+left superficial dorsal vein of penis	1	vein
+left superficial epigastric artery	1	artery
+left superficial epigastric vein	1	vein
+left superficial medial plantar artery	1	artery
+left superficial palmar arterial arch	1	artery
+left superficial palmar venous arch	1	vein
+left superior colliculus	1	-
+left superior epigastric artery	1	artery
+left superior epigastric vein	1	vein
+left superior frontal gyrus	1	-
+left superior gluteal vein	1	vein
+left superior intercostal artery	1	artery
+left superior intercostal vein	1	vein
+left superior oblique	1	-
+left superior parietal lobule	1	-
+left superior pharyngeal constrictor	1	-
+left superior pulmonary vein	2	vein
+left superior rectus	1	-
+left superior segmental artery	7	artery
+left superior segmental bronchial tree	7	-
+left superior ulnar collateral artery	1	artery
+left supra-orbital nerve	1	-
+left supramarginal gyrus	1	-
+left suprarenal vein	1	vein
+left suprascapular artery	1	artery
+left suprascapular vein	1	vein
+left supratrochlear nerve	1	-
+left talus	1	-
+left temporal bone	1	-
+left tensor veli palatini	1	-
+left tenth rib	1	-
+left testicular artery	1	artery
+left testicular vein	1	vein
+left testis	1	-
+left thalamus	1	-
+left third common palmar digital artery	1	artery
+left third costal cartilage	1	-
+left third metacarpal bone	1	-
+left third metatarsal bone	1	-
+left third rib	1	-
+left thoracodorsal artery	1	artery
+left thoracodorsal vein	1	vein
+left thyro-arytenoid	2	-
+left thyrocervical trunk	1	artery
+left thyrohyoid	1	-
+left thyrohyoid membrane	1	-
+left tibia	1	-
+left transverse cervical artery	1	artery
+left trapezium	1	-
+left trapezoid	1	-
+left triquetral	1	-
+left trochlear nerve	1	-
+left twelfth rib	1	-
+left ulna	1	-
+left ulnar artery	1	artery
+left ulnar vein	1	vein
+left upper central secondary incisor tooth	1	-
+left upper first secondary molar tooth	1	-
+left upper first secondary premolar tooth	1	-
+left upper lateral secondary incisor tooth	1	-
+left upper second secondary molar tooth	1	-
+left upper second secondary premolar tooth	1	-
+left upper secondary canine tooth	1	-
+left ureter	1	-
+left vitreous body	1	-
+left vocal ligament	1	-
+left vocalis	1	-
+left zygomatic bone	1	-
+lens	2	-
+levator palpebrae superioris	2	-
+levator scapulae	1	-
+levator veli palatini	2	-
+ligament of larynx	2	-
+ligament of limb	1	-
+ligament of lower limb	1	-
+ligament organ	11	-
+ligament organ component	7	-
+linea alba	1	-
+lip	1	-
+lobar artery	1	artery
+lobe of cerebral hemisphere	4	-
+lobe of thymus	2	-
+lobular organ	11	-
+lobular organ component	3	-
+lobular segment	1	-
+lobule of cerebral hemisphere	2	-
+long bone	114	-
+long ciliary nerve	2	-
+long head of biceps brachii	1	-
+long head of biceps femoris	1	-
+long head of right biceps brachii	1	-
+long head of right biceps femoris	1	-
+long head of right triceps brachii	1	-
+long head of triceps brachii	1	-
+long plantar ligament	1	-
+longissimus	3	-
+longissimus capitis	1	-
+longissimus cervicis	1	-
+longissimus thoracis	1	-
+longus capitis	2	-
+loose connective tissue	2	-
+lower central secondary incisor tooth	2	-
+lower first secondary molar tooth	2	-
+lower first secondary premolar tooth	2	-
+lower lateral secondary incisor tooth	2	-
+lower second secondary molar tooth	2	-
+lower second secondary premolar tooth	2	-
+lower secondary canine tooth	2	-
+lower secondary incisor tooth	4	-
+lower secondary molar tooth	4	-
+lower secondary premolar tooth	4	-
+lumbar artery	2	artery
+lumbar intertransversarius	2	-
+lumbar rotator	1	-
+lumbar vein	2	vein
+lumbar vertebra	5	-
+lumbrical of foot	4	-
+lunate	2	-
+main bronchus	1	-
+major alar cartilage	2	-
+major salivary gland	4	-
+mammillary body	2	-
+mandible	1	-
+manubrium	1	-
+marginal artery of colon	1	artery
+marginal branch of right coronary artery	5	artery
+marginal colic artery	1	artery
+material anatomical entity	1981	-
+maxilla	2	-
+medial basal segmental artery	2	artery
+medial basal segmental bronchial tree	4	-
+medial basal segmental vein	2	vein
+medial brachial vein	2	vein
+medial branch of pontine artery	1	artery
+medial branch of right pontine artery	1	artery
+medial branch of right superior cerebellar artery	1	artery
+medial branch of right superior segmental artery	3	artery
+medial branch of superior cerebellar artery	1	artery
+medial branch of superior segmental artery	3	artery
+medial circumflex femoral vein	2	vein
+medial collateral artery	2	artery
+medial cuneiform bone	2	-
+medial frontobasal artery	1	artery
+medial geniculate body	1	-
+medial head of flexor hallucis brevis	1	-
+medial head of gastrocnemius	1	-
+medial head of right flexor hallucis brevis	1	-
+medial head of right gastrocnemius	1	-
+medial head of right triceps brachii	1	-
+medial head of triceps brachii	1	-
+medial inferior segmental branch of left portal vein	1	vein
+medial inferior segmental hepatic artery	1	artery
+medial inferior segmental tributary of middle hepatic vein	2	vein
+medial inferior tributary of left hepatic biliary tree	1	-
+medial lumbar intertransversarius	1	-
+medial occipital artery	1	artery
+medial plantar artery	2	artery
+medial proper palmar digital artery of index finger	2	artery
+medial proper palmar digital artery of left index finger	1	artery
+medial proper palmar digital artery of middle finger	1	artery
+medial proper palmar digital artery of right index finger	1	artery
+medial proper palmar digital artery of right middle finger	1	artery
+medial proper palmar digital artery of right ring finger	1	artery
+medial proper palmar digital artery of ring finger	1	artery
+medial rectus	2	-
+medial segmental bronchial tree	4	-
+medial superior segmental branch of left portal vein	1	vein
+medial superior segmental hepatic artery	1	artery
+medial superior segmental tributary of left hepatic vein	1	vein
+medial superior tributary of left hepatic biliary tree	2	-
+median antebrachial vein	2	vein
+median cricothyroid ligament	1	-
+median cubital vein	2	vein
+median sacral vein	1	vein
+median thyrohyoid ligament	1	-
+mediobasal branch of posterior basal segmental artery	2	artery
+mediobasal branch of right posterior basal segmental artery	2	artery
+medulla oblongata	2	-
+membrane organ	8	-
+membrane organ component	2	-
+membranous layer	1	-
+mesentery of large intestine	2	-
+mesentery of small intestine	1	-
+mesoappendix	1	-
+metacarpal bone	10	-
+metatarsal bone	10	-
+midbrain	2	-
+middle cardiac vein	14	vein
+middle colic artery	1	artery
+middle colic vein	1	vein
+middle collateral branch of left deep brachial artery	1	artery
+middle collateral branch of right deep brachial artery	1	artery
+middle frontal gyrus	2	-
+middle genicular artery	2	artery
+middle hepatic vein	1	vein
+middle part of ileum	10	-
+middle part of jejunum	5	-
+middle phalanx of fourth toe	2	-
+middle phalanx of index finger	2	-
+middle phalanx of left fourth toe	1	-
+middle phalanx of left index finger	1	-
+middle phalanx of left little finger	1	-
+middle phalanx of left little toe	1	-
+middle phalanx of left middle finger	1	-
+middle phalanx of left ring finger	1	-
+middle phalanx of left second toe	1	-
+middle phalanx of left third toe	1	-
+middle phalanx of little finger	2	-
+middle phalanx of little toe	2	-
+middle phalanx of middle finger	2	-
+middle phalanx of right fourth toe	1	-
+middle phalanx of right index finger	1	-
+middle phalanx of right little finger	1	-
+middle phalanx of right little toe	1	-
+middle phalanx of right middle finger	1	-
+middle phalanx of right ring finger	1	-
+middle phalanx of right second toe	1	-
+middle phalanx of right third toe	1	-
+middle phalanx of ring finger	2	-
+middle phalanx of second toe	2	-
+middle phalanx of third toe	2	-
+middle pharyngeal constrictor	2	-
+middle suprarenal artery	2	artery
+middle temporal branch of lateral occipital artery	1	artery
+middle temporal branch of middle cerebral artery	1	artery
+middle temporal branch of right lateral occipital artery	1	artery
+middle temporal branch of right middle cerebral artery	1	artery
+middle temporal gyrus	2	-
+molar tooth	8	-
+mucoid tissue	2	-
+muscle of abdomen	1	-
+muscle of anterior abdominal wall	1	-
+muscle of anterior compartment of arm	2	-
+muscle of anterior compartment of forearm	7	-
+muscle of anterior compartment of leg	4	-
+muscle of anterior compartment of thigh	1	-
+muscle of arm	3	-
+muscle of face	14	-
+muscle of foot	14	-
+muscle of forearm	19	-
+muscle of free lower limb	35	-
+muscle of free upper limb	28	-
+muscle of hand	6	-
+muscle of head	23	-
+muscle of larynx	13	-
+muscle of lateral compartment of leg	2	-
+muscle of leg	12	-
+muscle of lower limb	46	-
+muscle of medial compartment of thigh	6	-
+muscle of neck	54	-
+muscle of palate	5	-
+muscle of pectoral girdle	11	-
+muscle of pelvic girdle	11	-
+muscle of pelvis	2	-
+muscle of pharynx	12	-
+muscle of posterior compartment of arm	1	-
+muscle of posterior compartment of forearm	12	-
+muscle of posterior compartment of leg	6	-
+muscle of posterior compartment of thigh	2	-
+muscle of shoulder	9	-
+muscle of thigh	9	-
+muscle of thorax	5	-
+muscle of tongue	4	-
+muscle of trunk	11	-
+muscle of upper limb	39	-
+muscle of vertebral column	36	-
+muscle organ	209	-
+musculature	9	-
+musculature of chest	2	-
+musculature of subdivision of free upper limb	3	-
+musculature of subdivision of trunk	4	-
+musculature of subdivision of upper limb	3	-
+musculophrenic artery	2	artery
+musculophrenic vein	2	vein
+mylohyoid	2	-
+nasal bone	2	-
+nasal cartilage	5	-
+nasociliary nerve	2	-
+nasolacrimal duct	2	-
+navicular bone of foot	2	-
+navicular bone of left foot	1	-
+navicular bone of right foot	1	-
+nerve	26	-
+nerve trunk	8	-
+neural tree organ	2	-
+ninth rib	2	-
+ninth thoracic vertebra	1	-
+nonparenchymatous organ	268	-
+nonskeletal ligament	5	-
+nuclear complex of neuraxis	2	-
+nucleus of brain	9	-
+nucleus of neuraxis	9	-
+nucleus of thalamus	3	-
+oblique arytenoid	2	-
+oblique head of adductor hallucis	1	-
+oblique head of adductor pollicis	1	-
+oblique head of right adductor hallucis	1	-
+oblique head of right adductor pollicis	1	-
+oblique part of cricothyroid	2	-
+oblique part of left cricothyroid	1	-
+oblique part of right cricothyroid	1	-
+obliquus capitis inferior	2	-
+obliquus capitis superior	2	-
+obturator externus	1	-
+obturator internus	1	-
+obturator muscle	2	-
+obturator vein	2	vein
+occipital bone	1	-
+occipital lobe	2	-
+omohyoid	2	-
+ophthalmic artery	1	artery
+ophthalmic nerve	2	-
+opponens digiti minimi of foot	1	-
+opponens digiti minimi of hand	1	-
+opponens digiti minimi of right foot	1	-
+opponens digiti minimi of right hand	1	-
+opponens pollicis	1	-
+optic chiasm	2	-
+optic nerve	4	-
+optic part of left retina	1	-
+optic part of retina	2	-
+optic part of right retina	1	-
+optic tract	2	-
+orbital gyrus	2	-
+organ	531	-
+organ cavity subdivision	2	-
+organ chamber	2	-
+organ component	64	-
+organ component cluster	2	-
+organ component gland	2	-
+organ component layer	8	-
+organ component of neuraxis	4	-
+organ part cluster	2	-
+organ region	1246	-
+organ segment	1132	-
+organ with cavitated organ parts	204	-
+organ with organ cavity	43	-
+organ zone	114	-
+palatine bone	2	-
+palatopharyngeus	2	-
+palmar metacarpal artery	2	artery
+palmar metacarpal vein	6	vein
+palmaris longus	1	-
+pancreas	1	-
+pancreatic artery	4	artery
+pancreatic duct	1	-
+pancreatic duct tree	1	-
+pancreaticoduodenal vein	3	vein
+paracentral branch of callosomarginal artery	3	artery
+paracentral branch of right callosomarginal artery	3	artery
+parahippocampal gyrus	2	-
+parasympathetic ganglion	2	-
+parenchyma	1	-
+parenchyma of pancreas	1	-
+parenchymatous organ	16	-
+parietal bone	2	-
+patella	2	-
+pectineus	1	-
+pectoral branch of left thoraco-acromial artery	1	artery
+pectoral branch of right thoraco-acromial artery	1	artery
+pectoral branch of thoraco-acromial artery	2	artery
+pectoral muscle	2	-
+pectoralis minor	1	-
+peduncle of midbrain	2	-
+peduncle of neuraxis	2	-
+pericallosal artery	1	artery
+perineal muscle	3	-
+peritoneal mesentery	3	-
+phalanx of big toe	4	-
+phalanx of finger	28	-
+phalanx of fourth toe	6	-
+phalanx of index finger	6	-
+phalanx of little finger	6	-
+phalanx of little toe	6	-
+phalanx of middle finger	6	-
+phalanx of ring finger	6	-
+phalanx of second toe	6	-
+phalanx of third toe	6	-
+phalanx of thumb	4	-
+phalanx of toe	28	-
+pharyngeal raphe	1	-
+physical anatomical entity	1993	-
+pineal body	1	-
+piriformis	1	-
+pisiform	2	-
+pituitary gland	1	-
+plantar arch	4	-
+plantar interosseous of foot	3	-
+plantar metatarsal artery	2	artery
+plantar metatarsal vein	2	vein
+plantar tarsal ligament	1	-
+plantar venous arch of foot	2	vein
+plantar venous arch of left foot	1	vein
+plantar venous arch of right foot	1	vein
+plantaris	1	-
+platysma	2	-
+pneumatized bone	6	-
+polar temporal artery	1	artery
+pons	2	-
+popliteal artery	2	artery
+popliteal vein	2	vein
+popliteus	1	-
+portal vein	37	vein
+portion of connective tissue	2	-
+portion of tissue	2	-
+postcentral gyrus	2	-
+postcommunicating part of posterior cerebral artery	1	artery
+postcommunicating part of right posterior cerebral artery	1	artery
+posterior basal segmental artery	6	artery
+posterior basal segmental bronchial tree	12	-
+posterior basal segmental vein	13	vein
+posterior branch of lateral segmental artery	2	artery
+posterior branch of right anterior segmental artery	3	artery
+posterior cecal artery	1	artery
+posterior circumflex humeral artery	4	artery
+posterior commissure	1	-
+posterior communicating artery	1	artery
+posterior crico-arytenoid	2	-
+posterior cusp of pulmonary valve	1	-
+posterior division of left renal artery	3	artery
+posterior division of renal artery	6	artery
+posterior division of right renal artery	3	artery
+posterior ethmoidal nerve	2	-
+posterior inferior cerebellar artery	13	artery
+posterior inferior pancreaticoduodenal artery	1	artery
+posterior inferior segmental branch of right portal vein	1	vein
+posterior inferior segmental hepatic artery	1	artery
+posterior inferior segmental tributary of right hepatic vein	2	vein
+posterior inferior tributary of right hepatic biliary tree	1	-
+posterior intercostal arteries	2	-
+posterior intercostal artery	4	artery
+posterior interventricular branch of right coronary artery	9	artery
+posterior leaflet of mitral valve	1	-
+posterior leaflet of tricuspid valve	1	-
+posterior medial choroidal artery	1	artery
+posterior papillary muscle of right ventricle	1	-
+posterior parietal artery	1	artery
+posterior part of anterior segmental artery	3	artery
+posterior part of lateral segmental vein	3	vein
+posterior part of left superior temporal gyrus	1	-
+posterior part of posterior segmental artery	3	artery
+posterior part of right posterior segmental artery	3	artery
+posterior part of right superior temporal gyrus	1	-
+posterior part of superior temporal gyrus	2	-
+posterior segmental artery	3	artery
+posterior segmental branch of left renal artery	2	artery
+posterior segmental branch of right renal artery	1	artery
+posterior segmental bronchial tree	9	-
+posterior segmental renal artery	3	artery
+posterior segmental vein	17	vein
+posterior suboccipital muscle	8	-
+posterior superior pancreaticoduodenal artery	1	artery
+posterior superior segmental branch of right portal vein	2	vein
+posterior superior segmental hepatic artery	2	artery
+posterior superior segmental tributary of right hepatic vein	1	vein
+posterior superior tributary of right hepatic biliary tree	2	-
+posterior temporal branch of middle cerebral artery	1	artery
+posterior temporal branch of right middle cerebral artery	1	artery
+posterior tibial artery	2	artery
+posterior tibial vein	2	vein
+posterior ulnar recurrent artery	2	artery
+posterior vein of left ventricle	10	vein
+posterior ventricular branch of right coronary artery	9	artery
+posteromedial branch of callosomarginal artery	1	artery
+posteromedial branch of right callosomarginal artery	1	artery
+posteromedial central branch of posterior cerebral artery	1	artery
+posteromedial central branch of right posterior cerebral artery	1	artery
+postvertebral muscle	27	-
+pre-hepatic portal vein	1	vein
+precentral gyrus	2	-
+precommunicating part of posterior cerebral artery	1	artery
+precommunicating part of right posterior cerebral artery	1	artery
+precuneal branch of pericallosal artery	1	artery
+precuneal branch of right pericallosal artery	1	artery
+prefrontal artery	1	artery
+premolar tooth	8	-
+prevertebral muscle	7	-
+process of organ	1	-
+pronator quadratus	1	-
+proper palmar digital vein of index finger	4	vein
+proper palmar digital vein of left index finger	2	vein
+proper palmar digital vein of left little finger	3	vein
+proper palmar digital vein of left middle finger	2	vein
+proper palmar digital vein of left ring finger	2	vein
+proper palmar digital vein of little finger	6	vein
+proper palmar digital vein of middle finger	4	vein
+proper palmar digital vein of right index finger	2	vein
+proper palmar digital vein of right little finger	3	vein
+proper palmar digital vein of right middle finger	2	vein
+proper palmar digital vein of right ring finger	2	vein
+proper palmar digital vein of ring finger	4	vein
+prostate	1	-
+proximal carpal bone	8	-
+proximal part of ileum	10	-
+proximal part of jejunum	8	-
+proximal phalanx of big toe	2	-
+proximal phalanx of fourth toe	2	-
+proximal phalanx of index finger	2	-
+proximal phalanx of left big toe	1	-
+proximal phalanx of left fourth toe	1	-
+proximal phalanx of left index finger	1	-
+proximal phalanx of left little finger	1	-
+proximal phalanx of left little toe	1	-
+proximal phalanx of left middle finger	1	-
+proximal phalanx of left ring finger	1	-
+proximal phalanx of left second toe	1	-
+proximal phalanx of left third toe	1	-
+proximal phalanx of left thumb	1	-
+proximal phalanx of little finger	2	-
+proximal phalanx of little toe	2	-
+proximal phalanx of middle finger	2	-
+proximal phalanx of right big toe	1	-
+proximal phalanx of right fourth toe	1	-
+proximal phalanx of right index finger	1	-
+proximal phalanx of right little finger	1	-
+proximal phalanx of right little toe	1	-
+proximal phalanx of right middle finger	1	-
+proximal phalanx of right ring finger	1	-
+proximal phalanx of right second toe	1	-
+proximal phalanx of right third toe	1	-
+proximal phalanx of right thumb	1	-
+proximal phalanx of ring finger	2	-
+proximal phalanx of second toe	2	-
+proximal phalanx of third toe	2	-
+proximal phalanx of thumb	2	-
+psoas major	1	-
+pterygomandibular raphe	2	-
+pubic hair	1	-
+pubococcygeus	2	-
+puborectalis	2	-
+pulmonary arterial trunk	1	artery
+pulmonary artery	99	artery
+pulmonary segment of bronchial tree	98	-
+pulmonary trunk	1	artery
+pulmonary vein	84	vein
+pulmonary venous tree organ	7	vein
+putamen	2	-
+quadratus femoris	1	-
+radial artery	2	artery
+radial collateral artery	2	artery
+radial collateral branch of left deep brachial artery	1	artery
+radial collateral branch of right deep brachial artery	1	artery
+radial recurrent artery	2	artery
+radial vein	2	vein
+radius	2	-
+rectum	1	-
+rectus capitis anterior	2	-
+rectus capitis lateralis	2	-
+rectus capitis posterior major	2	-
+rectus capitis posterior minor	2	-
+rectus femoris	1	-
+recurrent interosseous artery	2	artery
+region of anterior sector of left liver (in-vivo)	2	-
+region of anterior sector of right liver (in-vivo)	3	-
+region of cerebral cortex	2	-
+region of cerebral white matter	2	-
+region of ciliary body	2	-
+region of dura mater	1	-
+region of lateral papillary muscle of left ventricle	1	-
+region of layer of wall of eyeball	4	-
+region of organ component	33	-
+region of papillary muscle	4	-
+region of papillary muscle of left ventricle	1	-
+region of peritoneum	3	-
+region of posterior sector of right liver (in-vivo)	2	-
+region of retina	2	-
+region of serous membrane	3	-
+region of vascular layer of eyeball	6	-
+region of vascular tree organ	906	-
+region of ventricular system of brain	5	-
+region of ventricular system of neuraxis	6	-
+region of visceral peritoneum	3	-
+region of wall of heart	3	-
+region of wall of ventricular system of neuraxis	2	-
+renal artery	2	artery
+renal vein	4	vein
+retinaculum	1	-
+rhomboid major	1	-
+rhomboid minor	1	-
+rib	24	-
+right abductor hallucis	1	-
+right abductor pollicis brevis	1	-
+right abductor pollicis longus	1	-
+right adductor brevis	1	-
+right adductor longus	1	-
+right adductor magnus	1	-
+right adductor minimus	1	-
+right adrenal gland	1	-
+right amygdala	1	-
+right anconeus	1	-
+right angular gyrus	1	-
+right anterior basal segmental bronchial tree	3	-
+right anterior basal segmental vein	2	vein
+right anterior branch of anterior interventricular branch of left coronary artery	5	artery
+right anterior cerebral artery	1	artery
+right anterior choroidal artery	1	artery
+right anterior circumflex humeral artery	1	artery
+right anterior circumflex humeral vein	1	vein
+right anterior cusp of pulmonary valve	1	-
+right anterior ethmoidal nerve	1	-
+right anterior interosseous artery	1	artery
+right anterior parietal artery	1	artery
+right anterior segmental artery	2	artery
+right anterior segmental bronchial tree	7	-
+right anterior segmental vein	2	vein
+right anterior spinal artery	1	artery
+right anterior temporal artery	1	artery
+right anterior tibial artery	1	artery
+right anterior tibial recurrent artery	1	artery
+right anterior tibial vein	2	vein
+right anterior ulnar recurrent artery	1	artery
+right apical segmental bronchial tree	8	-
+right arcuate artery	1	artery
+right arteria princeps pollicis	2	artery
+right arteria radialis indicis	2	artery
+right aryepiglotticus	1	-
+right arytenoid cartilage	1	-
+right ascending lumbar vein	1	vein
+right axillary artery	1	artery
+right axillary vein	1	vein
+right basilic vein	1	vein
+right brachial artery	1	artery
+right brachialis	1	-
+right brachiocephalic vein	1	vein
+right brachioradialis	1	-
+right calcaneal tendon	1	-
+right calcaneus	1	-
+right callosomarginal artery	1	artery
+right capitate	1	-
+right caudate nucleus	1	-
+right cephalic vein	1	vein
+right cervical rotator	1	-
+right choroid	2	-
+right ciliary ganglion	1	-
+right cingulate gyrus	1	-
+right circumflex scapular artery	1	artery
+right circumflex scapular vein	1	vein
+right clavicle	1	-
+right coccygeus	1	-
+right colic artery	1	artery
+right colic vein	1	vein
+right common carotid artery	1	artery
+right common iliac artery	1	artery
+right common iliac vein	1	vein
+right common interosseous artery	1	artery
+right common tendinous ring	1	-
+right conus artery	2	artery
+right conus elasticus	1	-
+right coracobrachialis	1	-
+right cornea	1	-
+right corniculate cartilage	1	-
+right corona ciliaris	1	-
+right costocervical trunk	1	artery
+right cuboid bone	1	-
+right cuneiform cartilage	1	-
+right deep brachial artery	1	artery
+right deep cervical artery	1	artery
+right deep femoral vein	1	vein
+right deep palmar arch	1	-
+right deep palmar venous arch	1	vein
+right deep plantar artery	1	artery
+right deferent duct	1	-
+right descending genicular artery	1	artery
+right digastric	2	-
+right dorsal artery of penis	2	artery
+right dorsal carpal branch of ulnar artery	1	artery
+right dorsal scapular artery	1	artery
+right dorsalis pedis artery	1	artery
+right eighth rib	1	-
+right eleventh rib	1	-
+right epididymis	1	-
+right extensor carpi radialis brevis	1	-
+right extensor carpi radialis longus	1	-
+right extensor carpi ulnaris	2	-
+right extensor digiti minimi	1	-
+right extensor digitorum	1	-
+right extensor digitorum longus	1	-
+right extensor hallucis brevis	1	-
+right extensor hallucis longus	1	-
+right extensor indicis	1	-
+right extensor pollicis brevis	1	-
+right extensor pollicis longus	1	-
+right external iliac artery	1	artery
+right external iliac vein	1	vein
+right external oblique	1	-
+right femoral artery	1	artery
+right femoral vein	1	vein
+right femur	1	-
+right fibula	1	-
+right fibular vein	3	vein
+right fibularis brevis	1	-
+right fibularis longus	1	-
+right fibularis tertius	1	-
+right fifth costal cartilage	1	-
+right fifth metacarpal bone	1	-
+right fifth metatarsal bone	1	-
+right fifth rib	1	-
+right first common palmar digital artery	1	artery
+right first costal cartilage	1	-
+right first metacarpal bone	1	-
+right first metatarsal bone	1	-
+right first posterior intercostal artery	1	artery
+right first rib	1	-
+right flexor accessorius	1	-
+right flexor carpi radialis	1	-
+right flexor digitorum brevis	1	-
+right flexor digitorum longus	1	-
+right flexor digitorum profundus	1	-
+right flexor digitorum superficialis	2	-
+right flexor hallucis longus	1	-
+right flexor pollicis longus	1	-
+right fornix of forebrain	1	-
+right fourth common palmar digital artery	1	artery
+right fourth costal cartilage	1	-
+right fourth metacarpal bone	1	-
+right fourth metatarsal bone	1	-
+right fourth rib	1	-
+right frontal nerve	1	-
+right fusiform gyrus	1	-
+right gastric artery	1	artery
+right gastric vein	1	vein
+right gastro-epiploic artery	1	artery
+right gastroepiploic vein	1	vein
+right gemellus inferior	1	-
+right gemellus superior	1	-
+right genicular vein	4	vein
+right genioglossus	1	-
+right geniohyoid	1	-
+right globus pallidus	1	-
+right gluteus maximus	1	-
+right gluteus medius	1	-
+right gluteus minimus	1	-
+right gracilis	1	-
+right great saphenous vein	1	vein
+right hamate	1	-
+right hepatic duct	1	-
+right hepatic vein	1	vein
+right hip bone	1	-
+right hippocampus	1	-
+right humerus	1	-
+right hyoglossus	1	-
+right iliacus	1	-
+right iliococcygeus	1	-
+right iliocostalis cervicis	1	-
+right iliocostalis lumborum	1	-
+right iliocostalis thoracis	1	-
+right iliolumbar vein	1	vein
+right iliotibial tract	1	-
+right inferior colliculus	1	-
+right inferior epigastric artery	1	artery
+right inferior epigastric vein	1	vein
+right inferior frontal gyrus	1	-
+right inferior gluteal vein	1	vein
+right inferior lateral genicular artery	1	artery
+right inferior medial genicular artery	1	artery
+right inferior nasal concha	1	-
+right inferior oblique	1	-
+right inferior pharyngeal constrictor	1	-
+right inferior phrenic artery	8	artery
+right inferior pulmonary vein	1	vein
+right inferior rectus	1	-
+right inferior suprarenal artery	1	artery
+right inferior temporal gyrus	1	-
+right inferior thyroid artery	1	artery
+right inferior ulnar collateral artery	1	artery
+right infraspinatus muscle	1	-
+right infratrochlear nerve	1	-
+right insula	1	-
+right intermediate cuneiform bone	1	-
+right intermediate tendon	1	-
+right internal capsule	1	-
+right internal carotid artery	1	artery
+right internal iliac artery	1	artery
+right internal iliac vein	6	vein
+right internal jugular vein	1	vein
+right internal pudendal vein	1	vein
+right internal thoracic artery	1	artery
+right internal thoracic vein	1	vein
+right interspinalis thoracis	1	-
+right iris	1	-
+right kidney	1	-
+right lacrimal bone	1	-
+right lacrimal canaliculus	1	-
+right lacrimal gland	1	-
+right lacrimal lake	1	-
+right lacrimal nerve	1	-
+right lacrimal sac	1	-
+right lateral basal segmental bronchial tree	4	-
+right lateral basal segmental vein	4	vein
+right lateral circumflex femoral artery	1	artery
+right lateral circumflex femoral vein	1	vein
+right lateral crico-arytenoid	1	-
+right lateral cuneiform bone	1	-
+right lateral frontobasal artery	2	artery
+right lateral geniculate body	1	-
+right lateral nasal cartilage	1	-
+right lateral occipital artery	1	artery
+right lateral plantar artery	1	artery
+right lateral rectus	1	-
+right lateral sacral vein	1	vein
+right lateral superior genicular artery	1	artery
+right lateral tarsal artery	1	artery
+right lateral thoracic artery	1	artery
+right lateral thoracic vein	1	vein
+right lateral thyrohyoid ligament	1	-
+right lateral ventricle	1	-
+right lens	1	-
+right levator palpebrae superioris	1	-
+right levator scapulae	1	-
+right levator veli palatini	1	-
+right lobe branch of right hepatic artery	2	artery
+right lobe of thymus	1	-
+right long ciliary nerve	1	-
+right long plantar ligament	1	-
+right longissimus capitis	1	-
+right longissimus cervicis	1	-
+right longissimus thoracis	1	-
+right longus capitis	1	-
+right lower central secondary incisor tooth	1	-
+right lower first secondary molar tooth	1	-
+right lower first secondary premolar tooth	1	-
+right lower lateral secondary incisor tooth	1	-
+right lower second secondary molar tooth	1	-
+right lower second secondary premolar tooth	1	-
+right lower secondary canine tooth	1	-
+right lumbar rotator	1	-
+right lunate	1	-
+right main bronchus proper	1	-
+right major alar cartilage	1	-
+right marginal vein	3	vein
+right maxilla	1	-
+right medial basal segmental bronchial tree	2	-
+right medial basal segmental vein	2	vein
+right medial brachial vein	1	vein
+right medial circumflex femoral vein	1	vein
+right medial cuneiform bone	1	-
+right medial frontobasal artery	1	artery
+right medial geniculate body	1	-
+right medial occipital artery	1	artery
+right medial plantar artery	1	artery
+right medial rectus	1	-
+right medial superior genicular artery	1	artery
+right median antebrachial vein	1	vein
+right median cubital vein	1	vein
+right middle frontal gyrus	1	-
+right middle genicular artery	1	artery
+right middle pharyngeal constrictor	1	-
+right middle suprarenal artery	1	artery
+right middle temporal gyrus	1	-
+right musculophrenic artery	1	artery
+right musculophrenic vein	1	vein
+right mylohyoid	1	-
+right nasal bone	1	-
+right nasociliary nerve	1	-
+right nasolacrimal duct	1	-
+right ninth rib	1	-
+right oblique arytenoid	1	-
+right obliquus capitis inferior	1	-
+right obliquus capitis superior	1	-
+right obturator externus	1	-
+right obturator internus	1	-
+right obturator vein	1	vein
+right occipital lobe	1	-
+right omohyoid	1	-
+right ophthalmic artery	1	artery
+right ophthalmic nerve	1	-
+right opponens pollicis	1	-
+right optic nerve	2	-
+right optic tract	1	-
+right palatine bone	1	-
+right palatopharyngeus	1	-
+right palmar metacarpal artery	1	artery
+right palmar metacarpal vein	3	vein
+right palmaris longus	1	-
+right parahippocampal gyrus	1	-
+right parietal bone	1	-
+right patella	1	-
+right pectineus	1	-
+right pectoralis minor	1	-
+right pericallosal artery	1	artery
+right piriformis	1	-
+right pisiform	1	-
+right plantar arch	1	-
+right plantaris	1	-
+right platysma	1	-
+right polar temporal artery	1	artery
+right popliteal artery	1	artery
+right popliteal vein	1	vein
+right popliteus	1	-
+right portal vein	2	vein
+right postcentral gyrus	1	-
+right posterior basal segmental bronchial tree	6	-
+right posterior basal segmental vein	9	vein
+right posterior circumflex humeral artery	2	artery
+right posterior communicating artery	1	artery
+right posterior crico-arytenoid	1	-
+right posterior cusp of aortic valve	1	-
+right posterior ethmoidal nerve	1	-
+right posterior inferior cerebellar artery	13	artery
+right posterior medial choroidal artery	1	artery
+right posterior parietal artery	1	artery
+right posterior segmental bronchial tree	6	-
+right posterior segmental vein	7	vein
+right posterior tibial artery	1	artery
+right posterior tibial vein	1	vein
+right posterior ulnar recurrent artery	1	artery
+right precentral gyrus	1	-
+right prefrontal artery	1	artery
+right pronator quadratus	1	-
+right psoas major	1	-
+right pterygomandibular raphe	1	-
+right pubococcygeus	1	-
+right puborectalis	1	-
+right pulmonary artery	1	artery
+right putamen	1	-
+right quadratus femoris	1	-
+right radial artery	1	artery
+right radial recurrent artery	1	artery
+right radial vein	1	vein
+right radius	1	-
+right rectus capitis anterior	1	-
+right rectus capitis lateralis	1	-
+right rectus capitis posterior major	1	-
+right rectus capitis posterior minor	1	-
+right rectus femoris	1	-
+right recurrent interosseous artery	1	artery
+right renal artery	1	artery
+right renal vein	2	vein
+right rhomboid major	1	-
+right rhomboid minor	1	-
+right salpingopharyngeus	1	-
+right sartorius	1	-
+right scalenus anterior	1	-
+right scalenus medius	1	-
+right scalenus posterior	1	-
+right scaphoid	1	-
+right scapula	1	-
+right sclera	1	-
+right second common palmar digital artery	1	artery
+right second costal cartilage	1	-
+right second metacarpal bone	1	-
+right second metatarsal bone	1	-
+right second posterior intercostal artery	1	artery
+right second rib	1	-
+right semimembranosus	1	-
+right seminal vesicle	1	-
+right semispinalis capitis	1	-
+right semispinalis cervicis	1	-
+right semispinalis thoracis	1	-
+right semitendinosus	1	-
+right serratus anterior	1	-
+right serratus posterior inferior	1	-
+right serratus posterior superior	1	-
+right seventh costal cartilage	1	-
+right seventh rib	1	-
+right sixth costal cartilage	1	-
+right sixth rib	1	-
+right small saphenous vein	1	vein
+right soleus	1	-
+right spinalis thoracis	1	-
+right splenial artery	2	artery
+right splenius capitis	1	-
+right splenius cervicis	1	-
+right sternocleidomastoid	1	-
+right sternohyoid	1	-
+right sternothyroid	1	-
+right stria medullaris of thalamus	1	-
+right stylohyoid	1	-
+right stylohyoid ligament	1	-
+right stylopharyngeus	1	-
+right subclavian artery	1	artery
+right subclavian vein	1	vein
+right subclavius	1	-
+right subcostal artery	1	artery
+right subcostal vein	1	vein
+right sublingual gland	1	-
+right submandibular gland	1	-
+right subscapular artery	1	artery
+right subscapular vein	1	vein
+right subscapularis	1	-
+right superficial cervical artery	1	artery
+right superficial dorsal vein of penis	1	vein
+right superficial epigastric artery	1	artery
+right superficial epigastric vein	1	vein
+right superficial medial plantar artery	1	artery
+right superficial palmar arterial arch	1	artery
+right superficial palmar venous arch	1	vein
+right superior cerebellar artery	1	artery
+right superior colliculus	1	-
+right superior epigastric artery	1	artery
+right superior epigastric vein	1	vein
+right superior frontal gyrus	1	-
+right superior gluteal vein	1	vein
+right superior intercostal artery	1	artery
+right superior intercostal vein	1	vein
+right superior oblique	1	-
+right superior parietal lobule	1	-
+right superior pharyngeal constrictor	1	-
+right superior pulmonary vein	1	vein
+right superior rectus	1	-
+right superior segmental bronchial tree	9	-
+right superior segmental vein	6	vein
+right superior ulnar collateral artery	1	artery
+right supinator	1	-
+right supra-orbital nerve	1	-
+right supramarginal gyrus	1	-
+right suprarenal vein	1	vein
+right suprascapular artery	1	artery
+right suprascapular vein	1	vein
+right supraspinatus	1	-
+right supratrochlear nerve	1	-
+right talus	1	-
+right temporal bone	1	-
+right tensor fasciae latae	1	-
+right tensor veli palatini	1	-
+right tenth rib	1	-
+right teres major	1	-
+right teres minor	1	-
+right testicular artery	1	artery
+right testicular vein	1	vein
+right testis	1	-
+right thalamogeniculate artery	1	artery
+right thalamoperforating artery	1	artery
+right thalamus	1	-
+right third common palmar digital artery	1	artery
+right third costal cartilage	1	-
+right third metacarpal bone	1	-
+right third metatarsal bone	1	-
+right third rib	1	-
+right thoracodorsal artery	1	artery
+right thoracodorsal vein	1	vein
+right thyro-arytenoid	2	-
+right thyrocervical trunk	1	artery
+right thyrohyoid	1	-
+right thyrohyoid membrane	1	-
+right tibia	1	-
+right tibialis anterior	1	-
+right tibialis posterior	1	-
+right transverse cervical artery	1	artery
+right transversus thoracis	1	-
+right trapezium	1	-
+right trapezoid	1	-
+right triquetral	1	-
+right trochlear nerve	1	-
+right twelfth rib	1	-
+right ulna	1	-
+right ulnar artery	1	artery
+right ulnar vein	1	vein
+right upper central secondary incisor tooth	1	-
+right upper first secondary molar tooth	1	-
+right upper first secondary premolar tooth	1	-
+right upper lateral secondary incisor tooth	1	-
+right upper lobar artery	1	artery
+right upper second secondary molar tooth	1	-
+right upper second secondary premolar tooth	1	-
+right upper secondary canine tooth	1	-
+right ureter	1	-
+right vastus intermedius	1	-
+right vastus lateralis	1	-
+right vastus medialis	1	-
+right vertebral artery	1	artery
+right vitreous body	1	-
+right vocal ligament	1	-
+right vocalis	1	-
+right zygomatic bone	1	-
+rotator muscle	3	-
+sacrum	1	-
+salivary gland	4	-
+salpingopharyngeus	2	-
+sartorius	1	-
+scalene muscle	6	-
+scalenus anterior	2	-
+scalenus medius	2	-
+scalenus posterior	2	-
+scaphoid	2	-
+scapula	2	-
+sclera	2	-
+second common palmar digital artery	2	artery
+second costal cartilage	2	-
+second lumbar vertebra	1	-
+second lumbrical of foot	1	-
+second lumbrical of right foot	1	-
+second metacarpal bone	2	-
+second metatarsal bone	2	-
+second plantar interosseous of foot	1	-
+second plantar interosseous of right foot	1	-
+second posterior intercostal artery	2	artery
+second rib	2	-
+second right anterior branch of anterior interventricular branch of left coronary artery	1	artery
+second septal branch of right posterior interventricular artery	1	artery
+second thoracic vertebra	1	-
+secondary canine tooth	4	-
+secondary incisor tooth	8	-
+secondary molar tooth	8	-
+segment of anterior tibial artery	2	artery
+segment of aorta	5	artery
+segment of arterial tree organ	535	artery
+segment of arterial trunk	9	artery
+segment of artery	6	artery
+segment of biliary tree	13	-
+segment of brain	44	-
+segment of bronchial tree	98	-
+segment of cerebral hemisphere	36	-
+segment of colon	3	-
+segment of forebrain	36	-
+segment of gyrus of cerebral hemisphere	4	-
+segment of hindbrain	2	-
+segment of lacrimal duct	6	-
+segment of large intestine	4	-
+segment of left hepatic biliary tree	7	-
+segment of liver	1	-
+segment of metencephalon	2	-
+segment of midbrain	4	-
+segment of midbrain tectum	4	-
+segment of neural tree organ	36	-
+segment of neuraxis	46	-
+segment of renal artery	30	artery
+segment of right hepatic biliary tree	5	-
+segment of subclavian artery	4	artery
+segment of systemic artery	6	artery
+segment of telencephalon	36	-
+segment of thoracic aorta	3	artery
+segment of tracheobronchial tree	101	-
+segment of venous tree organ	371	vein
+segment of white matter of neuraxis	14	-
+segmental pulmonary artery	45	artery
+segmental pulmonary vein	68	vein
+segmental renal artery	7	artery
+segmental tributary of left hepatic biliary tree	7	-
+segmental tributary of right hepatic biliary tree	5	-
+semimembranosus	1	-
+seminal vesicle	2	-
+semispinalis	3	-
+semispinalis capitis	1	-
+semispinalis cervicis	1	-
+semispinalis thoracis	1	-
+semitendinosus	1	-
+septal branch of anterior interventricular artery	3	artery
+septal branch of right posterior interventricular artery	2	artery
+septal leaflet of tricuspid valve	1	-
+septal nasal cartilage	1	-
+septal papillary muscle of right ventricle	1	-
+septum of neuraxis	1	-
+septum of telencephalon	1	-
+serratus anterior	1	-
+serratus posterior	2	-
+serratus posterior inferior	1	-
+serratus posterior superior	1	-
+sesamoid bone	6	-
+sesamoid bone of foot	4	-
+sesamoid bone of left foot	2	-
+sesamoid bone of right foot	2	-
+set of anterior cervical intertransversarii	1	-
+set of anterior intercostal veins	2	vein
+set of arteries	21	-
+set of calcaneal branches of posterior tibial artery	2	artery
+set of common plantar digital arteries	2	-
+set of dorsal digital arteries	4	-
+set of dorsal digital veins	2	vein
+set of dorsal interossei of hand	1	-
+set of dorsal interossei of right hand	1	-
+set of dorsal metacarpal arteries	2	-
+set of facial hairs	1	-
+set of hairs	1	-
+set of heterogeneous clusters	2	-
+set of interspinales cervicis	1	-
+set of interspinales lumborum	1	-
+set of levatores costarum breves	1	-
+set of levatores costarum longi	1	-
+set of lumbricals of hand	1	-
+set of lumbricals of right hand	1	-
+set of oesophageal branches of thoracic aorta	1	artery
+set of organ parts	35	-
+set of organ regions	35	-
+set of organs	9	-
+set of palmar interossei of hand	1	-
+set of palmar interossei of right hand	1	-
+set of perforating arteries	4	-
+set of perforating veins	5	vein
+set of plantar digital arteries proper	3	-
+set of plantar digital veins	2	vein
+set of posterior cervical intertransversarii	1	-
+set of posterior temporal branches of lateral occipital artery	1	artery
+set of right levatores costarum breves	1	-
+set of right levatores costarum longi	1	-
+set of veins	13	vein
+seventh cervical vertebra	1	-
+seventh costal cartilage	2	-
+seventh rib	2	-
+seventh thoracic vertebra	1	-
+short bone	36	-
+short ciliary nerve	2	-
+short head of biceps brachii	1	-
+short head of biceps femoris	1	-
+short head of right biceps brachii	1	-
+short head of right biceps femoris	1	-
+sigmoid artery	1	artery
+sigmoid vein	1	vein
+sixth cervical vertebra	1	-
+sixth costal cartilage	2	-
+sixth rib	2	-
+sixth thoracic vertebra	1	-
+skeletal ligament	6	-
+skin	1	-
+skin appendage	2	-
+small cardiac vein	2	vein
+small saphenous vein	2	vein
+soleus	1	-
+solid organ	284	-
+space of compartment of head	2	-
+sphenoid bone	1	-
+sphenoid part of middle cerebral artery	1	artery
+sphenoid part of right middle cerebral artery	1	artery
+spinal part of deltoid	1	-
+spinal part of right deltoid	1	-
+spinalis	2	-
+spinalis thoracis	1	-
+spleen	1	-
+splenial artery	2	artery
+splenic artery	4	artery
+splenic vein	1	vein
+splenius	2	-
+splenius capitis	1	-
+splenius cervicis	1	-
+sternocleidomastoid	2	-
+sternocostal part of pectoralis major	1	-
+sternocostal part of right pectoralis major	1	-
+sternohyoid	2	-
+sternothyroid	2	-
+stomach	1	-
+straight part of cricothyroid	2	-
+straight part of left cricothyroid	1	-
+straight part of right cricothyroid	1	-
+stria medullaris of thalamus	2	-
+stria of neuraxis	4	-
+stria of telencephalon	2	-
+stria terminalis	2	-
+stylohyoid	2	-
+stylohyoid ligament	2	-
+stylopharyngeus	2	-
+subarachnoid incisure	2	-
+subclavian artery	2	artery
+subclavian vein	2	vein
+subclavius	1	-
+subcostal artery	2	artery
+subcostal vein	2	vein
+subdivision of anterior division of internal iliac artery	4	artery
+subdivision of anterior tibial artery	8	artery
+subdivision of auriculotemporal part of head	1	-
+subdivision of brachiocephalic vein	44	vein
+subdivision of cardinal body part	2	-
+subdivision of celiac artery	32	artery
+subdivision of cerebral part of internal carotid artery	35	artery
+subdivision of common carotid artery	36	artery
+subdivision of common hepatic artery	21	artery
+subdivision of costocervical artery	4	artery
+subdivision of cranial dura mater	1	-
+subdivision of deep femoral artery	6	artery
+subdivision of epidermis	2	-
+subdivision of epithelium	2	-
+subdivision of external iliac artery	32	artery
+subdivision of external iliac artery proper	2	artery
+subdivision of external iliac vein	40	vein
+subdivision of face	1	-
+subdivision of femoral artery	8	artery
+subdivision of gastroduodenal artery	3	artery
+subdivision of head	2	-
+subdivision of head proper	1	-
+subdivision of hepatic artery proper	17	artery
+subdivision of hepatic portal vein	15	vein
+subdivision of inferior mesenteric artery	4	artery
+subdivision of inferior pancreaticoduodenal artery	2	artery
+subdivision of inferior vena caval tree	115	vein
+subdivision of internal carotid artery	35	artery
+subdivision of internal iliac artery	4	artery
+subdivision of internal pudendal artery	4	artery
+subdivision of internal thoracic artery	4	artery
+subdivision of laryngopharynx	1	-
+subdivision of left hepatic artery	7	artery
+subdivision of left hepatic portal vein	5	vein
+subdivision of left lobe branch of left hepatic artery	5	artery
+subdivision of mouth	1	-
+subdivision of muscle layer	3	-
+subdivision of nervous system	2	-
+subdivision of parasympathetic nervous system	2	-
+subdivision of pharynx	1	-
+subdivision of posterior tibial artery	6	artery
+subdivision of pre-hepatic portal vein	20	vein
+subdivision of right hepatic artery	9	artery
+subdivision of right hepatic portal vein	6	vein
+subdivision of right lobe branch of right hepatic artery	5	artery
+subdivision of splenic artery	5	artery
+subdivision of subarachnoid space	2	-
+subdivision of subclavian artery	111	artery
+subdivision of subclavian vein	34	vein
+subdivision of subscapular artery	4	artery
+subdivision of superior mesenteric artery	13	artery
+subdivision of superior temporal gyrus	4	-
+subdivision of superior vena caval tree	60	vein
+subdivision of thoraco-acromial artery	6	artery
+subdivision of thyrocervical artery	10	artery
+subdivision of transverse cervical artery	4	artery
+subdivisionof autonomic nervous system	2	-
+sublingual gland	2	-
+submandibular gland	2	-
+subscapular artery	2	artery
+subscapular vein	2	vein
+subscapularis	1	-
+subsegmental part of anterior basal segmental artery	3	artery
+subsegmental part of anterior segmental artery	7	artery
+subsegmental part of anterior segmental vein	2	vein
+subsegmental part of apical segmental artery	8	artery
+subsegmental part of apical segmental vein	5	vein
+subsegmental part of lateral basal segmental artery	4	artery
+subsegmental part of lateral segmental artery	4	artery
+subsegmental part of lateral segmental vein	6	vein
+subsegmental part of medial segmental artery	4	artery
+subsegmental part of medial segmental vein	3	vein
+subsegmental part of posterior basal segmental artery	6	artery
+subsegmental part of posterior segmental artery	6	artery
+subsegmental part of superior segmental artery	9	artery
+subsegmental pulmonary artery	51	artery
+subsegmental pulmonary vein	16	vein
+superficial cervical artery	2	artery
+superficial dorsal vein of penis	3	vein
+superficial epigastric artery	2	artery
+superficial epigastric vein	2	vein
+superficial head of flexor pollicis brevis	1	-
+superficial head of right flexor pollicis brevis	1	-
+superficial medial plantar artery	2	artery
+superficial muscle of anterior compartment of forearm	4	-
+superficial muscle of neck	4	-
+superficial muscle of posterior compartment of forearm	7	-
+superficial muscle of posterior compartment of leg	2	-
+superficial palmar arterial arch	2	artery
+superficial palmar venous arch	2	vein
+superficial perineal muscle	3	-
+superficial postvertebral muscle	10	-
+superior branch of left oculomotor nerve	1	-
+superior branch of medial segmental artery	2	artery
+superior branch of oculomotor nerve	2	-
+superior branch of right oculomotor nerve	1	-
+superior branch of right superior segmental artery	3	artery
+superior branch of superior segmental artery	3	artery
+superior cerebellar artery	1	artery
+superior colliculus	2	-
+superior epigastric artery	2	artery
+superior epigastric vein	2	vein
+superior frontal gyrus	2	-
+superior genicular artery	4	artery
+superior gluteal vein	2	vein
+superior lateral genicular artery	2	artery
+superior lingular artery	4	artery
+superior lingular bronchial tree	4	-
+superior lingular vein	2	vein
+superior medial genicular artery	2	artery
+superior mesenteric artery	2	artery
+superior mesenteric vein	1	vein
+superior oblique	2	-
+superior oblique part of left longus colli	1	-
+superior oblique part of longus colli	1	-
+superior pancreaticoduodenal artery	2	artery
+superior parietal lobule	2	-
+superior part of anterior segmental vein	1	vein
+superior part of medial segmental vein	1	vein
+superior part of right anterior segmental vein	1	vein
+superior pharyngeal constrictor	2	-
+superior phrenic vein	7	vein
+superior pulmonary vein	3	vein
+superior rectal artery	1	artery
+superior rectal vein	1	vein
+superior rectus	2	-
+superior segmental artery	7	artery
+superior segmental branch of left renal artery	1	artery
+superior segmental branch of right renal artery	1	artery
+superior segmental bronchial tree	16	-
+superior segmental renal artery	2	artery
+superior segmental vein	6	vein
+superior terminal branch of middle cerebral artery	11	artery
+superior ulnar collateral artery	2	artery
+superior vena cava	1	vein
+superior vermian branch of medial branch of right superior cerebellar artery	1	artery
+superior vermian branch of medial branch of superior cerebellar artery	1	artery
+supinator	1	-
+supra-orbital nerve	2	-
+suprahyoid muscle	11	-
+supramarginal gyrus	2	-
+suprarenal vein	2	vein
+suprascapular artery	2	artery
+suprascapular vein	2	vein
+supraspinatus	1	-
+supratrochlear nerve	2	-
+supreme intercostal artery	2	artery
+suspensory ligament of left lens	1	-
+suspensory ligament of lens	2	-
+suspensory ligament of right lens	1	-
+systemic arterial trunk	23	artery
+systemic artery	396	artery
+systemic vein	219	vein
+taenia coli	3	-
+taenia libera	1	-
+taenia mesocolica	1	-
+taenia omentalis	1	-
+talus	2	-
+tarsal bone	14	-
+tarsal ligament	1	-
+tarsal plate of eyelid	4	-
+tarsal plate of left lower eyelid	1	-
+tarsal plate of left upper eyelid	1	-
+tarsal plate of lower eyelid	2	-
+tarsal plate of right lower eyelid	1	-
+tarsal plate of right upper eyelid	1	-
+tarsal plate of upper eyelid	2	-
+temporal artery	2	artery
+temporal bone	2	-
+temporo-occipital branch of middle cerebral artery	1	artery
+temporo-occipital branch of right middle cerebral artery	1	artery
+tendinous arch of levator ani	3	-
+tendon	5	-
+tendon of levator palpebrae superioris	1	-
+tendon of right levator palpebrae superioris	1	-
+tensor fasciae latae	1	-
+tensor veli palatini	2	-
+tenth rib	2	-
+tenth thoracic vertebra	1	-
+tentorium cerebelli	1	-
+teres major	1	-
+teres minor	1	-
+testicular artery	2	artery
+testicular vein	2	vein
+testis	2	-
+thalamogeniculate artery	1	artery
+thalamoperforating artery	1	artery
+thalamus	2	-
+thenar muscle	3	-
+third cervical vertebra	1	-
+third common palmar digital artery	2	artery
+third costal cartilage	2	-
+third lumbar vertebra	1	-
+third lumbrical of foot	1	-
+third lumbrical of right foot	1	-
+third metacarpal bone	2	-
+third metatarsal bone	2	-
+third plantar interosseous of foot	1	-
+third plantar interosseous of right foot	1	-
+third rib	2	-
+third right anterior branch of anterior interventricular branch of left coronary artery	2	artery
+third thoracic vertebra	1	-
+third ventricle	1	-
+thoracic rotator	1	-
+thoracic vertebra	12	-
+thoracodorsal artery	2	artery
+thoracodorsal vein	2	vein
+thyro-arytenoid	4	-
+thyro-epiglottic ligament	1	-
+thyrocervical trunk	2	artery
+thyrohyoid	2	-
+thyrohyoid ligament	3	-
+thyrohyoid membrane	2	-
+thyroid cartilage	1	-
+tibia	2	-
+tibialis anterior	1	-
+tibialis posterior	1	-
+tongue	1	-
+tooth	28	-
+trachea	1	-
+transverse arytenoid	1	-
+transverse cervical artery	2	artery
+transverse colon	1	-
+transverse head of adductor hallucis	1	-
+transverse head of adductor pollicis	1	-
+transverse head of right adductor hallucis	1	-
+transverse head of right adductor pollicis	1	-
+transverse mesocolon	1	-
+transverse part of right trapezius	1	-
+transverse part of trapezius	1	-
+transversus thoracis	1	-
+trapezium	2	-
+trapezoid	2	-
+tributary of axillary vein	30	vein
+tributary of azygos vein	6	vein
+tributary of basilic vein	4	vein
+tributary of brachial vein	10	vein
+tributary of common palmar digital vein	18	vein
+tributary of deep femoral vein	23	vein
+tributary of deep palmar venous arch	2	vein
+tributary of external jugular vein	2	vein
+tributary of femoral vein	36	vein
+tributary of great saphenous vein	5	vein
+tributary of hepatic vein	14	vein
+tributary of inferior mesenteric vein	5	vein
+tributary of internal iliac vein	14	vein
+tributary of internal pudendal vein	1	vein
+tributary of internal thoracic vein	4	vein
+tributary of left hepatic vein	5	vein
+tributary of middle hepatic vein	5	vein
+tributary of plantar venous arch	6	vein
+tributary of popliteal vein	21	vein
+tributary of radial vein	6	vein
+tributary of right hepatic vein	4	vein
+tributary of splenic vein	7	vein
+tributary of subclavian vein	32	vein
+tributary of superficial external pudendal vein	3	vein
+tributary of superficial palmar venous arch	20	vein
+tributary of superior mesenteric vein	11	vein
+tributary of venous anastomosis	22	vein
+triquetral	2	-
+trochlea of left superior oblique	1	-
+trochlea of right superior oblique	1	-
+trochlea of superior oblique	2	-
+trochlear nerve	2	-
+true rib	14	-
+trunk of anterior interventricular branch of left coronary artery	1	artery
+trunk of apical segmental vein	1	vein
+trunk of branch of coeliac artery	3	artery
+trunk of branch of common hepatic artery	3	artery
+trunk of branch of common iliac artery	4	artery
+trunk of branch of coronary artery	1	artery
+trunk of branch of external iliac artery	4	artery
+trunk of branch of hepatic portal vein	2	vein
+trunk of branch of inferior mesenteric artery	2	artery
+trunk of branch of internal carotid artery	1	artery
+trunk of branch of left colic artery	2	artery
+trunk of branch of middle cerebral artery	1	artery
+trunk of branch of popliteal artery	4	artery
+trunk of branch of subclavian artery	4	artery
+trunk of coronary artery	2	artery
+trunk of gastroduodenal artery	1	artery
+trunk of hepatic artery	2	artery
+trunk of inferior terminal branch of middle cerebral artery	1	artery
+trunk of inferior terminal branch of right middle cerebral artery	1	artery
+trunk of intrapulmonary vein	1	vein
+trunk of left coronary artery	1	artery
+trunk of left hepatic artery	1	artery
+trunk of left portal vein	1	vein
+trunk of left renal artery	1	artery
+trunk of left thoraco-acromial artery	1	artery
+trunk of portal vein	2	vein
+trunk of pulmonary vein	1	vein
+trunk of renal artery	2	artery
+trunk of right apical segmental vein	1	vein
+trunk of right coronary artery	1	artery
+trunk of right hepatic artery	1	artery
+trunk of right portal vein	1	vein
+trunk of right renal artery	1	artery
+trunk of right thoraco-acromial artery	1	artery
+trunk of segmental pulmonary vein	1	vein
+trunk of subdivision of axillary artery	2	artery
+trunk of superior mesenteric artery	1	artery
+trunk of systemic vein	4	vein
+trunk of thoraco-acromial artery	2	artery
+tuber cinereum	2	-
+twelfth rib	2	-
+twelfth thoracic vertebra	1	-
+typical rib	10	-
+ulna	2	-
+ulnar artery	2	artery
+ulnar head of flexor carpi ulnaris	1	-
+ulnar head of pronator teres	1	-
+ulnar head of right flexor carpi ulnaris	1	-
+ulnar head of right pronator teres	1	-
+ulnar recurrent artery	4	artery
+ulnar vein	2	vein
+upper central secondary incisor tooth	2	-
+upper first secondary molar tooth	2	-
+upper first secondary premolar tooth	2	-
+upper lateral secondary incisor tooth	2	-
+upper lobar artery	1	artery
+upper second secondary molar tooth	2	-
+upper second secondary premolar tooth	2	-
+upper secondary canine tooth	2	-
+upper secondary incisor tooth	4	-
+upper secondary molar tooth	4	-
+upper secondary premolar tooth	4	-
+ureter	2	-
+ureteric segment of left renal artery	1	artery
+ureteric segment of renal artery	3	artery
+ureteric segment of right renal artery	2	artery
+urethra	1	-
+urinary bladder	1	-
+uvular muscle	1	-
+variant artery	1	artery
+variant bronchial artery	1	artery
+variant systemic artery	1	artery
+vascular anastomosis	8	-
+vascular tree	7	-
+vastus intermedius	1	-
+vastus lateralis	1	-
+vastus medialis	1	-
+vein	342	vein
+venous anastomosis	4	vein
+venous tree organ	7	vein
+venous trunk	29	vein
+ventricular branch of right coronary artery	17	artery
+vertebra	24	-
+vertebral artery	1	artery
+vertical intermediate part of left longus colli	1	-
+vertical intermediate part of longus colli	1	-
+vitreous body	2	-
+vocal ligament	2	-
+vocalis	2	-
+vomer	1	-
+wall of atrium	2	-
+wall of cardiac chamber	3	-
+wall of left atrium	1	-
+wall of right atrium	1	-
+wall of ventricle	1	-
+white matter of left cerebral hemisphere	1	-
+white matter of neuraxis	20	-
+white matter of right cerebral hemisphere	1	-
+white matter of telencephalon	6	-
+xiphoid process	1	-
+zone of artery	5	artery
+zone of bone organ	1	-
+zone of cavernous organ	2	-
+zone of continuity	9	-
+zone of corpus spongiosum of penis	1	-
+zone of cricothyroid	4	-
+zone of deltoid	3	-
+zone of diencephalon	3	-
+zone of fascia lata	1	-
+zone of ileum	31	-
+zone of investing fascia	1	-
+zone of investing fascia of free lower limb	1	-
+zone of investing fascia of lower limb	1	-
+zone of investing fascia of thigh	1	-
+zone of jejunum	23	-
+zone of levator ani	6	-
+zone of longus colli	3	-
+zone of middle cerebral artery	3	artery
+zone of muscle organ	25	-
+zone of neuraxis	3	-
+zone of oblique arytenoid	2	-
+zone of pectoralis major	2	-
+zone of posterior cerebral artery	2	artery
+zone of quadriceps femoris	4	-
+zone of small intestine	54	-
+zone of sternum	1	-
+zone of trapezius	1	-
+zone of trunk of lateral plantar artery	4	artery
+zygomatic bone	2	-

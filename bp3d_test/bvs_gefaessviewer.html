@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BVS-Gefäßviewer</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#ffffff;--fg:#1a1a1a;--mut:#666666;--panel:#f1f1f1;--art:#d62728;--vein:#1f5fbf;--org:#2e8b57;--oth:#888888;--axis:#b5b5b5}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#ececec;--mut:#9a9a9a;--panel:#23262b;--art:#ff6b6b;--vein:#5aa0ff;--org:#4fd18b;--oth:#aaaaaa;--axis:#555a61}}
+:root[data-theme="dark"]{--bg:#15171a;--fg:#ececec;--mut:#9a9a9a;--panel:#23262b;--art:#ff6b6b;--vein:#5aa0ff;--org:#4fd18b;--oth:#aaaaaa;--axis:#555a61}
+body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:var(--panel)}
+button,label.btn{background:var(--bg);color:var(--fg);border:1px solid var(--axis);border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 8px;vertical-align:baseline}
+#info{color:var(--mut);margin-left:auto}
+#wrap{flex:1;min-height:0;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#hint{position:absolute;left:10px;bottom:8px;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <label class="btn">CSV laden (Gefäße und/oder Organe)<input id="file" type="file" accept=".csv,.txt" multiple hidden></label>
+  <button id="front">Vorne</button><button id="side">Seite</button><button id="top">Oben</button><button id="reset">Reset</button>
+  <label><input id="ids" type="checkbox"> IDs</label>
+  <label><input id="org" type="checkbox" checked> Organe</label>
+  <label><input id="olab" type="checkbox" checked> Labels</label>
+  <label><input id="obox" type="checkbox"> Boxen</label>
+  <span><span class="dot" style="background:var(--art)"></span>0 Arterie<span class="dot" style="background:var(--vein)"></span>1 Vene<span class="dot" style="background:var(--org)"></span>2 Organ<span class="dot" style="background:var(--oth)"></span>sonst</span>
+  <span id="info"></span>
+</div>
+<div id="wrap"><canvas id="cv"></canvas>
+<div id="hint">Ziehen: drehen · Shift/Rechtsklick: verschieben · Mausrad: zoomen · CSV auch per Drag &amp; Drop · Die Datei bleibt lokal im Browser</div></div>
+<script>
+// Beispieldaten (Platzhalter), werden durch deine CSV ersetzt: ID,Kind,xs,ys,zs,xe,ye,ze
+const DEMO="1,0,0,0,2,-6,8,2\n2,0,-6,8,2,-6,20,2\n3,0,0,0,2,0,-30,2\n4,1,-6,20,-2,-6,8,-2\n5,1,0,-30,-2,0,0,-2\n6,2,-6,8,2,-6,8,-2\n";
+let segs=[],c=[0,0,0],base=1,yaw=-0.5,pitch=0.2,zoom=1,px=0,py=0,ids=false;
+let organs=[],opts=[],ohue={},showOrg=true,showLab=true,showBox=false;
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+let W=0,H=0,dpr=1;
+
+function parse(t){
+  const o=[];
+  for(const line of t.split(/\r?\n/)){
+    const p=line.trim().split(/[,;\t]/).filter(s=>s.trim()!=="").map(Number);
+    if(p.length<8||p.slice(0,8).some(isNaN))continue;
+    o.push({id:p[0],kind:p[1],a:p.slice(2,5),b:p.slice(5,8)});
+  }
+  return o;
+}
+function load(t){
+  segs=parse(t);
+  if(!segs.length&&!organs.length){document.getElementById("info").textContent="Keine gültigen Zeilen gefunden";draw();return}
+  const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+  for(const s of segs)for(const p of [s.a,s.b])for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i])}
+  for(const o of organs)for(const p of [o.mn,o.mx])for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i])}
+  c=mn.map((v,i)=>(v+mx[i])/2);
+  const ext=Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2],1e-6);
+  base=Math.min(W,H)/ext*0.85;
+  let len=0;for(const s of segs)len+=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1],s.b[2]-s.a[2]);
+  const kinds={};segs.forEach(s=>kinds[s.kind]=(kinds[s.kind]||0)+1);
+  document.getElementById("info").textContent=segs.length+" Segmente · "+(len/100).toFixed(2)+" m · Kind: "+Object.entries(kinds).map(([k,v])=>k+"×"+v).join(", ")+(organs.length?" · "+organs.length+" Organe":"");
+  draw();
+}
+function proj(p){
+  const x=p[0]-c[0],y=p[1]-c[1],z=p[2]-c[2];
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const x1=x*cy+z*sy,z1=-x*sy+z*cy;
+  const y2=y*cp-z1*sp,z2=y*sp+z1*cp;
+  const s=base*zoom;
+  return [W/2+px+x1*s,H/2+py-y2*s,z2];
+}
+function col(k){const v=k===0?"--art":k===1?"--vein":k===2?"--org":"--oth";return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const axis=getComputedStyle(document.documentElement).getPropertyValue("--axis").trim();
+  const mut=getComputedStyle(document.documentElement).getPropertyValue("--mut").trim();
+  // Koordinatenachsen am Ursprung (0,0,0), 10 cm lang
+  ctx.lineWidth=1;ctx.strokeStyle=axis;ctx.fillStyle=mut;ctx.font="12px system-ui";
+  const o=proj([0,0,0]);
+  [["x",[10,0,0]],["y",[0,10,0]],["z",[0,0,10]]].forEach(([n,d])=>{
+    const e=proj(d);ctx.beginPath();ctx.moveTo(o[0],o[1]);ctx.lineTo(e[0],e[1]);ctx.stroke();ctx.fillText(n,e[0]+3,e[1]-3);
+  });
+  if(showOrg){ctx.globalAlpha=0.4;for(const q of opts){const a=proj(q.p);ctx.fillStyle=oc(q.name);ctx.fillRect(a[0]-1,a[1]-1,2,2)}ctx.globalAlpha=1}
+  if(showBox){ctx.lineWidth=1;for(const o of organs){ctx.strokeStyle=oc(o.name);const m=o.mn,M=o.mx,cs=[];for(let i=0;i<8;i++)cs.push(proj([i&1?M[0]:m[0],i&2?M[1]:m[1],i&4?M[2]:m[2]]));for(const [i,j] of [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]]){ctx.beginPath();ctx.moveTo(cs[i][0],cs[i][1]);ctx.lineTo(cs[j][0],cs[j][1]);ctx.stroke()}}}
+  const items=segs.map(s=>({s,a:proj(s.a),b:proj(s.b)}));
+  items.sort((m,n)=>(n.a[2]+n.b[2])-(m.a[2]+m.b[2]));
+  ctx.lineCap="round";
+  for(const it of items){
+    ctx.strokeStyle=col(it.s.kind);ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(it.a[0],it.a[1]);ctx.lineTo(it.b[0],it.b[1]);ctx.stroke();
+    ctx.fillStyle=col(it.s.kind);ctx.beginPath();ctx.arc(it.b[0],it.b[1],2.5,0,6.283);ctx.fill();
+    if(ids){ctx.fillStyle=mut;ctx.fillText(it.s.id,(it.a[0]+it.b[0])/2+3,(it.a[1]+it.b[1])/2-3)}
+  }
+  if(showOrg&&showLab){ctx.font="bold 12px system-ui";for(const o of organs){const a=proj(o.c);ctx.fillStyle=oc(o.name);ctx.fillText(o.name,a[0]+4,a[1]-4)}}
+}
+function resize(){
+  dpr=window.devicePixelRatio||1;const r=cv.getBoundingClientRect();W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  if(segs.length){const k=zoom;load(lastText);zoom=k}else draw();
+}
+let lastText=DEMO;
+const _load=load;load=function(t){lastText=t;_load(t)};
+function view(y,p){yaw=y;pitch=p;draw()}
+document.getElementById("front").onclick=()=>view(0,0);
+document.getElementById("side").onclick=()=>view(-Math.PI/2,0);
+document.getElementById("top").onclick=()=>view(0,Math.PI/2);
+document.getElementById("reset").onclick=()=>{yaw=-0.5;pitch=0.2;zoom=1;px=0;py=0;draw()};
+document.getElementById("ids").onchange=e=>{ids=e.target.checked;draw()};
+function splitCSV(l){const o=[];let cur="",q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===","&&!q){o.push(cur);cur=""}else cur+=ch}o.push(cur);return o.map(s=>s.trim())}
+function oc(name){const h=ohue[name]!==undefined?ohue[name]:0;return "hsl("+h+" 65% 55%)"}
+function refreshOrg(){ohue={};let i=0;for(const o of organs)ohue[o.name]=(i++*47)%360;for(const q of opts)if(ohue[q.name]===undefined)ohue[q.name]=(i++*47)%360}
+function ingest(t){
+  const o=[],p=[];
+  for(const line of t.split(/\r?\n/)){
+    const f=splitCSV(line);if(f.length<4||f[0]==="")continue;
+    const n=f.slice(1).map(Number);
+    if(isNaN(Number(f[0]))&&!n.some(isNaN)){
+      if(f.length>=10)o.push({name:f[0],c:n.slice(0,3),mn:n.slice(3,6),mx:n.slice(6,9)});
+      else if(f.length===4)p.push({name:f[0],p:n});
+    }
+  }
+  if(o.length)organs=o;
+  if(p.length)opts=p;
+  refreshOrg();
+  if(parse(t).length){zoom=1;px=0;py=0;load(t)}
+  else if(o.length||p.length){zoom=1;px=0;py=0;load(lastText===DEMO?"":lastText)}
+}
+function readFile(f){if(!f)return;const r=new FileReader();r.onload=()=>ingest(r.result);r.readAsText(f)}
+function readFiles(fl){for(const f of fl)readFile(f)}
+document.getElementById("file").onchange=e=>readFiles(e.target.files);
+addEventListener("dragover",e=>e.preventDefault());
+addEventListener("drop",e=>{e.preventDefault();readFiles(e.dataTransfer.files)});
+document.getElementById("org").onchange=e=>{showOrg=e.target.checked;draw()};
+document.getElementById("olab").onchange=e=>{showLab=e.target.checked;draw()};
+document.getElementById("obox").onchange=e=>{showBox=e.target.checked;draw()};
+let drag=null;
+cv.addEventListener("contextmenu",e=>e.preventDefault());
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+  if(drag.pan){px+=dx;py+=dy}else{yaw+=dx*0.01;pitch=Math.max(-1.57,Math.min(1.57,pitch+dy*0.01))}
+  draw();
+});
+cv.addEventListener("pointerup",()=>drag=null);
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom*=Math.exp(-e.deltaY*0.001);draw()},{passive:false});
+addEventListener("resize",resize);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+resize();load(DEMO);
+</script>
+</body>
+</html>
