@@ -13,7 +13,13 @@ separate function so that intermediate results can be inspected:
                    never share a node, nor do pulmonary and systemic vessels),
                    exact duplicate segments removed, meshes that only represent
                    a *set* of vessels removed.
-  Step 2 (gaps):   (not yet implemented)
+  Step 2 (gaps):   open vessel ends are connected to the nearest point of a
+                   vessel of the same group in another connected component, if
+                   it is closer than a tolerance (default 1.5 cm). The target
+                   point may be a node or lie inside a segment (side branch);
+                   in the latter case the segment is split. Bridges are added
+                   greedily, shortest first, and only between different
+                   components, so no new cycles are created.
   Step 3 (heart, direction): (not yet implemented)
   Step 4 (capillary hubs, strong connectivity check): (not yet implemented)
 
@@ -202,6 +208,102 @@ def shared_av_nodes(segments):
     return sum(1 for v in kinds.values() if ARTERY in v and VEIN in v)
 
 
+# -------------------------------------------------------------- step 2: gaps
+
+def _closest_on_segments(p, A, B):
+    """Closest point to p on each segment A[i]-B[i]; returns (dist, t, q)."""
+    d = B - A
+    t = np.clip(((p - A) * d).sum(1) / np.maximum((d * d).sum(1), 1e-12), 0.0, 1.0)
+    q = A + t[:, None] * d
+    return np.linalg.norm(q - p, axis=1), t, q
+
+
+def step2_close_gaps(model, tol_cm=1.5, end_tol_cm=0.1):
+    """Bridge gaps between connected components of the same vessel group.
+
+    Repeatedly takes the globally shortest admissible link from an open end
+    (node of degree 1) to a segment of another component of the same group
+    and adds it, until no link shorter than tol_cm remains.
+
+    If the closest point lies within end_tol_cm of an end of the target
+    segment, the link goes to that node. Otherwise the target segment is split
+    at that point (side branch). Links shorter than end_tol_cm are not added
+    as segments; the open end is moved onto the target point instead, to
+    avoid near-zero-length segments.
+    """
+    segs = list(model.segments)
+    bridges, splits, moved = [], 0, 0
+    while True:
+        g = to_graph(segs)
+        comp = {}
+        for ci, c in enumerate(nx.connected_components(g)):
+            for n in c:
+                comp[n] = ci
+        A = np.array([s.start for s in segs])
+        B = np.array([s.end for s in segs])
+        grp = np.array([f"{s.kind}{s.circuit}" for s in segs])
+        segcomp = np.array([comp[node_key(s, s.start)] for s in segs])
+        best = None
+        for n, deg in g.degree():
+            if deg != 1:
+                continue
+            i = next(iter(g.edges(n, keys=True)))[2]          # segment of the open end
+            s = segs[i]
+            p = np.array(n[2:], float)
+            mask = (grp == f"{s.kind}{s.circuit}") & (segcomp != comp[n])
+            if not mask.any():
+                continue
+            idx = np.where(mask)[0]
+            dist, t, q = _closest_on_segments(p, A[idx], B[idx])
+            k = int(np.argmin(dist))
+            if dist[k] <= tol_cm and (best is None or dist[k] < best[0]):
+                best = (dist[k], i, p, idx[k], t[k], q[k])
+        if best is None:
+            break
+        d, i, p, j, t, q = best
+        tgt = segs[j]
+        seglen = tgt.length
+        if t * seglen <= end_tol_cm:
+            q, kind_t = tgt.start.copy(), "node"
+        elif (1 - t) * seglen <= end_tol_cm:
+            q, kind_t = tgt.end.copy(), "node"
+        else:
+            kind_t = "segment"
+            a = Segment(tgt.sid, tgt.kind, tgt.start.copy(), q.copy(), tgt.bp3d_file,
+                        tgt.diameter_cm, tgt.origin, tgt.circuit)
+            b = Segment(tgt.sid, tgt.kind, q.copy(), tgt.end.copy(), tgt.bp3d_file,
+                        tgt.diameter_cm, tgt.origin, tgt.circuit)
+            segs[j] = a
+            segs.append(b)
+            splits += 1
+        src = segs[i]
+        d = float(np.linalg.norm(q - p))
+        if d < end_tol_cm:
+            # move the open end onto the target point instead of a tiny bridge
+            if node_key(src, src.start) == node_key(src, p):
+                src.start = q.copy()
+            else:
+                src.end = q.copy()
+            moved += 1
+            bridges.append({"from": p, "to": q, "length_cm": d, "target": kind_t,
+                            "mode": "moved", "kind": src.kind, "circuit": src.circuit,
+                            "from_file": src.bp3d_file, "to_file": tgt.bp3d_file})
+            continue
+        br = Segment(0, src.kind, p.copy(), q.copy(), "", src.diameter_cm, "bridge", src.circuit)
+        segs.append(br)
+        bridges.append({"from": p, "to": q, "length_cm": d, "target": kind_t,
+                        "mode": "bridge", "kind": src.kind, "circuit": src.circuit,
+                        "from_file": src.bp3d_file, "to_file": tgt.bp3d_file})
+    out = Model(segments=segs, removed=model.removed, log=list(model.log))
+    out.bridges = bridges
+    out.log.append({"step": 2, "tol_cm": tol_cm, "links": len(bridges),
+                    "bridge_segments": sum(b["mode"] == "bridge" for b in bridges),
+                    "moved_ends": moved, "split_segments": splits,
+                    "to_segment_interior": sum(b["target"] == "segment" for b in bridges),
+                    "bridge_length_cm": round(sum(b["length_cm"] for b in bridges), 1)})
+    return out
+
+
 # ------------------------------------------------------------------------ main
 
 def main():
@@ -211,6 +313,7 @@ def main():
     ap.add_argument("--meta", required=True)
     ap.add_argument("--element-parts", required=True)
     ap.add_argument("--report", default=None, help="write key figures as JSON")
+    ap.add_argument("--gap-cm", type=float, default=1.5, help="max. gap bridged in step 2")
     args = ap.parse_args()
 
     segs = read_segments(args.vessels, args.meta)
@@ -224,8 +327,8 @@ def main():
               "shared_artery_vein_nodes": shared_av_nodes(segs)}
     m = step1_clean(segs, names)
     after = metrics(m.segments)
-    out = {"input": before, "input_separated_only": metrics(segs),
-           "step1": after, "log": m.log}
+    m2 = step2_close_gaps(m, args.gap_cm)
+    out = {"input": before, "step1": after, "step2": metrics(m2.segments), "log": m2.log}
     print(json.dumps(out, indent=2))
     if args.report:
         with open(args.report, "w") as f:

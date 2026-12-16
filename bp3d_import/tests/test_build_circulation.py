@@ -53,3 +53,40 @@ def test_metrics_length_and_open_ends():
     mt = bc.metrics(bc.step1_clean(segs, {}).segments)
     assert mt["length_total_m"] == 0.15
     assert mt["open_ends"] == 2 and mt["nodes"] == 3 and mt["components"] == 1
+
+
+def test_side_branch_is_attached_by_splitting_the_parent():
+    parent = seg(1, bc.ARTERY, [0, 0, 0], [10, 0, 0], "FJp")
+    branch = seg(2, bc.ARTERY, [5, 0.5, 0], [5, 6, 0], "FJb")   # 0.5 cm next to the middle
+    m2 = bc.step2_close_gaps(bc.step1_clean([parent, branch], {}), tol_cm=1.5)
+    mt = bc.metrics(m2.segments)
+    assert mt["components"] == 1
+    assert m2.log[-1]["split_segments"] == 1 and m2.log[-1]["bridge_segments"] == 1
+    assert abs(m2.bridges[0]["length_cm"] - 0.5) < 1e-9
+    # total length = parent + branch + bridge
+    assert abs(sum(s.length for s in m2.segments) - (10 + 5.5 + 0.5)) < 1e-9
+
+
+def test_gap_above_tolerance_and_other_kind_are_not_bridged():
+    a = seg(1, bc.ARTERY, [0, 0, 0], [10, 0, 0], "FJa")
+    far = seg(2, bc.ARTERY, [5, 2, 0], [5, 6, 0], "FJb")        # 2 cm away
+    vein = seg(3, bc.VEIN, [5, 0.2, 0], [5, -6, 0], "FJv")      # close, but a vein
+    m2 = bc.step2_close_gaps(bc.step1_clean([a, far, vein], {}), tol_cm=1.5)
+    assert m2.bridges == []
+    assert bc.metrics(m2.segments)["components"] == 3
+
+
+def test_no_bridge_inside_the_same_component():
+    # U-shaped vessel whose two open ends are 0.5 cm apart: must stay open
+    segs = [seg(1, bc.ARTERY, [0, 0, 0], [0, 5, 0]), seg(2, bc.ARTERY, [0, 5, 0], [0.5, 5, 0]),
+            seg(3, bc.ARTERY, [0.5, 5, 0], [0.5, 0, 0])]
+    m2 = bc.step2_close_gaps(bc.step1_clean(segs, {}), tol_cm=1.5)
+    assert m2.bridges == []
+
+
+def test_tiny_gap_moves_end_instead_of_zero_length_bridge():
+    a = seg(1, bc.ARTERY, [0, 0, 0], [10, 0, 0], "FJa")
+    b = seg(2, bc.ARTERY, [10.05, 0, 0], [15, 0, 0], "FJb")
+    m2 = bc.step2_close_gaps(bc.step1_clean([a, b], {}), tol_cm=1.5)
+    assert m2.log[-1]["moved_ends"] == 1 and m2.log[-1]["bridge_segments"] == 0
+    assert bc.metrics(m2.segments)["components"] == 1
