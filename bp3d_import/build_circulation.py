@@ -619,6 +619,7 @@ REGION_BY_NAME = [
     ("liver", ("hepatic", "cystic", "hepatovenous")),
 ]
 # Lateral regions get a side suffix (BVS x axis: + = left body side).
+LEG_KEYS = ("femoral", "iliac", "gluteal", "saphenous", "obturator", "pudendal", "popliteal")
 LATERAL = {"kidney", "upper arm", "forearm", "hand", "thigh/knee", "lower leg", "foot"}
 
 
@@ -640,7 +641,12 @@ def region_of(node, names):
         # intrahepatic portal branches end in the liver, unnamed tributaries drain the gut
         return "liver" if kind == VEIN and any("hepatic portal" in n or "portal vein" == n for n in names) \
             and not any("pre-hepatic" in n for n in names) else "intestine"
-    if abs(x) > 15 and y > -62:
+    # Limb membership by name first: the hand hangs at hip height, so position
+    # alone puts lateral thigh vessels (e.g. lateral circumflex femoral vein,
+    # |x| = 15.2 cm) into the hand region.
+    txt = " ".join(names)
+    leg_named = any(k in txt for k in LEG_KEYS)
+    if abs(x) > 15 and y > -62 and not leg_named:
         part = "upper arm" if y > -22 else ("forearm" if y > -45 else "hand")
         return part + side
     if y < -60:

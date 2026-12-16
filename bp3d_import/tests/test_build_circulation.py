@@ -145,3 +145,10 @@ def test_write_bvs_csv_format(tmp_path):
     meta = bc.write_bvs_csv(segs, str(p))
     assert p.read_text() == "1,0,0,0,0,1.23,-2.5,3,0,\n"
     assert open(meta).readline().startswith("ID,Kind,origin")
+
+
+def test_lateral_thigh_vein_is_not_hand():
+    # The hand hangs at hip height; a lateral thigh vessel must not land in the hand hub.
+    node = (VEIN, "systemic", -15.23, -46.28, -5.97)
+    assert region_of(node, ["right lateral circumflex femoral vein", "tributary of femoral vein"]) == "pelvis"
+    assert region_of(node, ["right fourth common palmar digital vein"]) == "hand R"
