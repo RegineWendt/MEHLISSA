@@ -21,7 +21,14 @@ separate function so that intermediate results can be inspected:
                    in the latter case the segment is split. Bridges are added
                    greedily, shortest first, and only between different
                    components, so no new cycles are created.
-  Step 3 (heart, direction): (not yet implemented)
+  Step 3 (heart, direction): small islands are attached from any node (not
+                   only open ends) if closer than the tolerance; explicitly
+                   listed anatomical gap fills are added (vessel segments that
+                   are missing in BP3D); the heart is inserted as pump nodes
+                   (right heart: caval veins and coronary sinus -> pulmonary
+                   trunk, left heart: pulmonary veins -> ascending aorta);
+                   remaining islands are removed; every segment is oriented
+                   in flow direction by shortest-path distance from the heart.
   Step 4 (capillary hubs, strong connectivity check): (not yet implemented)
 
 Input:  vessels.csv       ID,Kind,x_start,y_start,z_start,x_end,y_end,z_end (cm)
@@ -54,7 +61,8 @@ class Segment:
     bp3d_file: str = ""
     diameter_cm: float = float("nan")
     origin: str = "bp3d"     # bp3d | bridge | heart | hub (later steps)
-    circuit: str = "systemic"  # systemic | pulmonary | portal
+    circuit: str = "systemic"  # systemic | pulmonary | portal | heart | hub
+    keys: tuple = None         # explicit (start node, end node) for heart/hub segments
 
     @property
     def length(self) -> float:
@@ -110,6 +118,14 @@ def node_key(seg, p):
     return (seg.kind, seg.circuit, *np.round(p, COORD_DECIMALS).tolist())
 
 
+def seg_keys(seg):
+    """Graph nodes of a segment. Heart and hub segments connect nodes of
+    different groups and therefore carry their node keys explicitly."""
+    if seg.keys is not None:
+        return seg.keys
+    return node_key(seg, seg.start), node_key(seg, seg.end)
+
+
 def group_name(node):
     return f"{node[1]} {KIND_NAME[node[0]]}"
 
@@ -118,7 +134,7 @@ def to_graph(segments):
     """Undirected multigraph, one edge per segment (edge key = segment index)."""
     g = nx.MultiGraph()
     for i, s in enumerate(segments):
-        a, b = node_key(s, s.start), node_key(s, s.end)
+        a, b = seg_keys(s)
         g.add_edge(a, b, key=i, kind=s.kind, length=s.length)
     return g
 
@@ -229,7 +245,7 @@ def _closest_on_segments(p, A, B):
     return np.linalg.norm(q - p, axis=1), t, q
 
 
-def step2_close_gaps(model, tol_cm=1.5, end_tol_cm=0.1):
+def step2_close_gaps(model, tol_cm=1.5, end_tol_cm=0.1, any_node_max_nodes=0):
     """Bridge gaps between connected components of the same vessel group.
 
     Repeatedly takes the globally shortest admissible link from an open end
@@ -246,8 +262,9 @@ def step2_close_gaps(model, tol_cm=1.5, end_tol_cm=0.1):
     bridges, splits, moved = [], 0, 0
     while True:
         g = to_graph(segs)
-        comp = {}
+        comp, csize = {}, {}
         for ci, c in enumerate(nx.connected_components(g)):
+            csize[ci] = len(c)
             for n in c:
                 comp[n] = ci
         A = np.array([s.start for s in segs])
@@ -256,7 +273,7 @@ def step2_close_gaps(model, tol_cm=1.5, end_tol_cm=0.1):
         segcomp = np.array([comp[node_key(s, s.start)] for s in segs])
         best = None
         for n, deg in g.degree():
-            if deg != 1:
+            if deg != 1 and csize[comp[n]] > any_node_max_nodes:
                 continue
             i = next(iter(g.edges(n, keys=True)))[2]          # segment of the open end
             s = segs[i]
@@ -289,7 +306,7 @@ def step2_close_gaps(model, tol_cm=1.5, end_tol_cm=0.1):
             splits += 1
         src = segs[i]
         d = float(np.linalg.norm(q - p))
-        if d < end_tol_cm:
+        if d < end_tol_cm and g.degree(node_key(src, p)) == 1:
             # move the open end onto the target point instead of a tiny bridge
             if node_key(src, src.start) == node_key(src, p):
                 src.start = q.copy()
@@ -306,13 +323,236 @@ def step2_close_gaps(model, tol_cm=1.5, end_tol_cm=0.1):
                         "mode": "bridge", "kind": src.kind, "circuit": src.circuit,
                         "from_file": src.bp3d_file, "to_file": tgt.bp3d_file})
     out = Model(segments=segs, removed=model.removed, log=list(model.log))
-    out.bridges = bridges
-    out.log.append({"step": 2, "tol_cm": tol_cm, "links": len(bridges),
+    out.bridges = getattr(model, "bridges", []) + bridges
+    out.log.append({"step": 2 if not any_node_max_nodes else "3a", "tol_cm": tol_cm, "links": len(bridges),
                     "bridge_segments": sum(b["mode"] == "bridge" for b in bridges),
                     "moved_ends": moved, "split_segments": splits,
                     "to_segment_interior": sum(b["target"] == "segment" for b in bridges),
                     "bridge_length_cm": round(sum(b["length_cm"] for b in bridges), 1)})
     return out
+
+
+# ------------------------------------------------- step 3: heart, direction
+
+# Vessel segments that are missing in BP3D but whose course is anatomically
+# unambiguous. Each entry links the lower (proximal) end of a vessel to its
+# parent. They are added as straight segments of the child's kind and listed
+# in the output (origin = "gapfill"). ASSUMPTION: straight course.
+GAP_FILLS = [
+    # cervical part of the right internal carotid artery
+    {"child": "right internal carotid artery", "parent": "right common carotid artery",
+     "child_end": "lowest", "parent_at": "highest_end"},
+    # V1/V2 segment of the right vertebral artery, origin from the subclavian artery
+    {"child": "right vertebral artery", "parent": "right subclavian artery",
+     "child_end": "lowest", "parent_at": "closest_point"},
+]
+
+# Heart: BP3D concept names of the vessels that open into the heart.
+HEART_INFLOW_RIGHT = ["superior vena cava", "inferior vena cava", "coronary sinus"]
+HEART_OUTFLOW_RIGHT = "pulmonary trunk"
+HEART_OUTFLOW_LEFT = "ascending aorta"
+
+
+def _files_named(segments, element_names, concept):
+    return {s.bp3d_file for s in segments if concept in element_names.get(s.bp3d_file, [])}
+
+
+def _end_nodes(segments, files):
+    """All end points (as arrays) of the segments of the given files."""
+    return [p for s in segments if s.bp3d_file in files for p in (s.start, s.end)]
+
+
+def add_gap_fills(segments, element_names, fills=GAP_FILLS):
+    added = []
+    for gf in fills:
+        cf = _files_named(segments, element_names, gf["child"])
+        pf = _files_named(segments, element_names, gf["parent"])
+        if not cf or not pf:
+            added.append({"fill": gf, "status": "skipped: vessel not in data"})
+            continue
+        cpts = _end_nodes(segments, cf)
+        c = min(cpts, key=lambda p: p[1]) if gf["child_end"] == "lowest" else None
+        ref = next(s for s in segments if s.bp3d_file in cf)
+        if gf["parent_at"] == "highest_end":
+            q = max(_end_nodes(segments, pf), key=lambda p: p[1])
+        else:
+            idx = [i for i, s in enumerate(segments) if s.bp3d_file in pf]
+            A = np.array([segments[i].start for i in idx]); B = np.array([segments[i].end for i in idx])
+            d, t, qq = _closest_on_segments(c, A, B)
+            k = int(np.argmin(d)); j = idx[k]; q = qq[k]
+            tgt = segments[j]
+            if 0.0 < t[k] < 1.0:      # split the parent at the branching point
+                segments[j] = Segment(tgt.sid, tgt.kind, tgt.start.copy(), q.copy(), tgt.bp3d_file,
+                                      tgt.diameter_cm, tgt.origin, tgt.circuit)
+                segments.append(Segment(tgt.sid, tgt.kind, q.copy(), tgt.end.copy(), tgt.bp3d_file,
+                                        tgt.diameter_cm, tgt.origin, tgt.circuit))
+        seg = Segment(0, ref.kind, np.array(q, float), np.array(c, float), "", ref.diameter_cm,
+                      "gapfill", ref.circuit)
+        segments.append(seg)
+        added.append({"fill": gf, "status": "added", "length_cm": round(seg.length, 2)})
+    return added
+
+
+def _closest_end(segments, files, kind=None, open_only=True, g=None):
+    """End node of the given files that is closest to the origin (heart)."""
+    best = None
+    for s in segments:
+        if s.bp3d_file not in files:
+            continue
+        for p in (s.start, s.end):
+            k = node_key(s, p)
+            if open_only and g is not None and g.degree(k) != 1:
+                continue
+            d = float(np.linalg.norm(p))
+            if best is None or d < best[0]:
+                best = (d, k)
+    return best[1] if best else None
+
+
+def step3_heart_and_direction(model, element_names, tol_cm=1.5, island_max_nodes=60):
+    segs = list(model.segments)
+    log = {"step": 3}
+
+    # 3a: attach small islands from any node (same rule and tolerance as step 2)
+    m = step2_close_gaps(Model(segs, model.removed, model.log), tol_cm, any_node_max_nodes=island_max_nodes)
+    m.bridges = model.bridges + m.bridges[len(model.bridges):] if hasattr(model, "bridges") else m.bridges
+    segs = m.segments
+    log["island_links"] = m.log[-1]["links"]
+
+    # 3b: anatomical gap fills
+    log["gap_fills"] = add_gap_fills(segs, element_names)
+
+    # 3c: heart nodes
+    g = to_graph(segs)
+    ra_in = []
+    for name in HEART_INFLOW_RIGHT:
+        files = _files_named(segs, element_names, name)
+        k = _closest_end(segs, files, g=g) or _closest_end(segs, files, open_only=False)
+        if k:
+            ra_in.append((name, k))
+    pt = _closest_end(segs, _files_named(segs, element_names, HEART_OUTFLOW_RIGHT), open_only=False)
+    ao = _closest_end(segs, _files_named(segs, element_names, HEART_OUTFLOW_LEFT), open_only=False)
+    # left atrium inflow: for every pulmonary-vein component its node closest to the heart
+    la_in = []
+    for c in nx.connected_components(g):
+        n0 = next(iter(c))
+        if n0[0] == VEIN and n0[1] == "pulmonary":
+            la_in.append(("pulmonary vein", min(c, key=lambda n: np.linalg.norm(n[2:]))))
+    xyz = lambda k: np.array(k[2:], float)
+    ra = np.mean([xyz(k) for _, k in ra_in], axis=0)
+    la = np.mean([xyz(k) for _, k in la_in], axis=0)
+    heart = []
+    ra_key = (ORGAN, "heart", *np.round(ra, COORD_DECIMALS).tolist())
+    la_key = (ORGAN, "heart", *np.round(la, COORD_DECIMALS).tolist())
+    def add(ka, kb, label):
+        sg = Segment(0, ORGAN, xyz(ka), xyz(kb), "", float("nan"), "heart", "heart", keys=(ka, kb))
+        sg.label = label
+        segs.append(sg); heart.append(sg)
+    for name, k in ra_in:
+        add(k, ra_key, f"{name} -> right atrium")
+    add(ra_key, pt, "right heart (pump) -> pulmonary trunk")
+    for name, k in la_in:
+        add(k, la_key, f"{name} -> left atrium")
+    add(la_key, ao, "left heart (pump) -> ascending aorta")
+    log["heart_segments"] = len(heart)
+    log["heart_length_cm"] = round(sum(h.length for h in heart), 1)
+    roots = {"aorta": ao, "pulmonary_trunk": pt, "caval": [k for _, k in ra_in],
+             "pulmonary_veins": [k for _, k in la_in]}
+    model = Model(segs, model.removed, model.log)
+    model.bridges = m.bridges
+    model.heart = heart
+    model.roots = roots
+    model.log.append(log)
+    return model
+
+
+def _heart_graph(segments):
+    """Undirected graph in which heart segments connect the vessel groups."""
+    g = nx.Graph()
+    for i, s in enumerate(segments):
+        if s.origin == "heart":
+            # heart segments connect nodes of different groups: use the vessel
+            # node keys at the vessel side, plain coordinates at the atrium side
+            continue
+        g.add_edge(node_key(s, s.start), node_key(s, s.end), i=i, w=s.length)
+    return g
+
+
+def orient(model, element_names):
+    """Orient every vessel segment in flow direction.
+
+    Arteries: away from their root (aorta / pulmonary trunk), i.e. from the end
+    with the smaller shortest-path distance to the root to the larger one.
+    Veins: towards their outlet(s) (caval veins and coronary sinus / pulmonary
+    veins). Portal system: pre-hepatic part towards the porta hepatis, the
+    intrahepatic part away from it.
+    Segments that cannot be reached from a root are reported (and removed later).
+    """
+    segs = model.segments
+    g = _heart_graph(segs)
+    r = model.roots
+    portal_pre = {f for f, ns in element_names.items() if any("pre-hepatic" in n for n in ns)}
+    # porta hepatis: portal node closest to the intrahepatic portal branches' centroid
+    hep = [s for s in segs if s.circuit == "portal" and s.bp3d_file and s.bp3d_file not in portal_pre]
+    pre = [s for s in segs if s.circuit == "portal" and s.bp3d_file in portal_pre]
+    porta = None
+    if hep and pre:
+        pre_nodes = {node_key(s, p) for s in pre for p in (s.start, s.end)}
+        hep_nodes = {node_key(s, p) for s in hep for p in (s.start, s.end)}
+        both = pre_nodes & hep_nodes
+        cand = both if both else pre_nodes
+        c = np.mean([p for s in hep for p in (s.start, s.end)], axis=0)
+        porta = min(cand, key=lambda n: np.linalg.norm(np.array(n[2:]) - c))
+    r["porta_hepatis"] = porta
+    sources = {("systemic", ARTERY): ([r["aorta"]], +1), ("pulmonary", ARTERY): ([r["pulmonary_trunk"]], +1),
+               ("systemic", VEIN): (r["caval"], -1), ("pulmonary", VEIN): (r["pulmonary_veins"], -1),
+               ("portal", VEIN): ([porta], None)}
+    dist = {}
+    for (circ, kind), (rt, _) in sources.items():
+        sub = g.subgraph([n for n in g if n[0] == kind and n[1] == circ])
+        rt = [x for x in rt if x is not None and x in sub]
+        if rt:
+            dist.update(nx.multi_source_dijkstra_path_length(sub, rt, weight="w"))
+    flipped = unreached = ties = 0
+    for s in segs:
+        if s.origin == "heart":
+            continue
+        a, b = node_key(s, s.start), node_key(s, s.end)
+        if a not in dist or b not in dist:
+            s.unreached = True
+            unreached += 1
+            continue
+        da, db = dist[a], dist[b]
+        if da == db:
+            ties += 1
+        if s.kind == ARTERY:
+            forward = da <= db
+        elif s.circuit == "portal":
+            forward = (da >= db) if (s.bp3d_file in portal_pre) else (da <= db)
+        else:
+            forward = da >= db
+        if not forward:
+            s.start, s.end = s.end, s.start
+            if s.origin == "bp3d":
+                flipped += 1
+    n_bp3d = sum(1 for s in segs if s.origin == "bp3d")
+    model.log.append({"step": "3-orient", "flipped_vs_converter": flipped, "bp3d_segments": n_bp3d,
+                      "unreached": unreached, "ties": ties})
+    return model
+
+
+def remove_unreached(model, element_names):
+    """Drop segments that are not connected to the heart (islands)."""
+    keep, drop = [], []
+    for s in model.segments:
+        (drop if getattr(s, "unreached", False) else keep).append(s)
+    model.segments = keep
+    model.removed["island"] = drop
+    files = Counter(s.bp3d_file for s in drop if s.bp3d_file)
+    model.log.append({"step": "3-islands", "removed_segments": len(drop),
+                      "removed_length_cm": round(sum(s.length for s in drop), 1),
+                      "files": dict(files)})
+    return model
 
 
 # ------------------------------------------------------------------------ main
@@ -339,7 +579,10 @@ def main():
     m = step1_clean(segs, names)
     after = metrics(m.segments)
     m2 = step2_close_gaps(m, args.gap_cm)
-    out = {"input": before, "step1": after, "step2": metrics(m2.segments), "log": m2.log}
+    m3 = step3_heart_and_direction(m2, names, args.gap_cm)
+    m3 = remove_unreached(orient(m3, names), names)
+    out = {"input": before, "step1": after, "step2": metrics(m2.segments),
+           "step3": metrics(m3.segments), "log": m3.log}
     print(json.dumps(out, indent=2))
     if args.report:
         with open(args.report, "w") as f:

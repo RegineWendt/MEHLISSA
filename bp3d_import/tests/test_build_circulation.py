@@ -98,3 +98,31 @@ def test_portal_vein_is_own_circuit():
     m = bc.step1_clean(segs, names)
     assert [s.circuit for s in m.segments] == ["portal", "systemic"]
     assert bc.metrics(m.segments)["components"] == 2
+
+
+def _tiny_circulation():
+    """Aorta root at (0,1,0) with one branch going down, cava ending at (-1,0,0)."""
+    names = {"FJao": ["ascending aorta"], "FJart": ["femoral artery"],
+             "FJsvc": ["superior vena cava"], "FJpt": ["pulmonary trunk"],
+             "FJpv": ["pulmonary vein"], "FJivc": ["inferior vena cava"]}
+    segs = [seg(1, bc.ARTERY, [0, 1, 0], [0, 5, 0], "FJao"),        # drawn in flow direction
+            seg(2, bc.ARTERY, [0, -20, 0], [0, 5, 0], "FJart"),     # drawn against flow
+            seg(3, bc.VEIN, [-1, 0, 0], [-1, -20, 0], "FJivc"),     # drawn against flow
+            seg(4, bc.ARTERY, [1, 2, 0], [1, 6, 0], "FJpt"),
+            seg(5, bc.VEIN, [2, 6, 0], [2, 1, 0], "FJpv"),
+            seg(6, bc.ARTERY, [9, 9, 9], [9, 12, 9], "FJart")]       # island
+    return names, segs
+
+
+def test_heart_orientation_and_island_removal():
+    names, segs = _tiny_circulation()
+    m = bc.step2_close_gaps(bc.step1_clean(segs, names), tol_cm=1.5)
+    m = bc.step3_heart_and_direction(m, names, tol_cm=1.5)
+    m = bc.remove_unreached(bc.orient(m, names), names)
+    by_file = {s.bp3d_file: s for s in m.segments if s.origin == "bp3d"}
+    assert by_file["FJart"].end[1] == -20          # artery now flows away from the heart
+    assert by_file["FJivc"].end[1] == 0            # vein now flows towards the heart
+    assert len(m.removed["island"]) == 1           # the far away artery piece
+    labels = {h.label for h in m.heart}
+    assert "left heart (pump) -> ascending aorta" in labels
+    assert "right heart (pump) -> pulmonary trunk" in labels
