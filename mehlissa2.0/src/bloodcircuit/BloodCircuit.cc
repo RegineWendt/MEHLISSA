@@ -523,35 +523,97 @@ void BloodCircuit::ConnectBloodVessels() {
 }
 
 void BloodCircuit::SetTransitionProbabilities() {
+    // Two formats are accepted:
+    // (a) per-successor format, first line "from_id,to_id,probability":
+    //       from_id,to_id,p        one line per following vessel
+    // (b) legacy format without header (95-vessel model):
+    //       id,p1,p2[,]            p1/p2 refer to the following vessels in
+    //                              ascending ID order
+    // Vessels without entry keep the default (first following vessel 1).
     std::ifstream infile{transitionsFile};
     cout << "loading transitions";
-    if (infile.good()) {
-        std::vector<double> numbers;
-        numbers.resize(3);
-        std::string buffer;
-        buffer.reserve(64);
-        int errorflag = 0;
-        while (infile.good()) {
-            for (auto &&elem : numbers) {
-                if (std::getline(infile, buffer, ',')) {
-                    elem = std::stod(buffer);
-                } else {
-                    elem = 0;
-                    errorflag = 1;
-                }
-            }
-            if (errorflag == 0) {
-                m_bloodvessels[numbers[0]]->SetTransition1(numbers[1]);
-                m_bloodvessels[numbers[0]]->SetTransition2(numbers[2]);
-            }
-        }
-        cout << " ... done" << endl;
-    } else { // Old way of loading data
+    if (!infile.good()) {
         cout << " ... aborted" << endl;
         cout << "NO VALID CSV FILE FOUND! " << endl;
         cout << "Transitions set to 1 and 0" << endl;
+        WarnBranchesWithoutTransitions({});
+        return;
     }
+    std::string line;
+    unsigned int lineNumber = 0;
+    bool perSuccessor = false;
+    set<int> configured;
+    auto fail = [&](const string &msg) {
+        throw runtime_error(transitionsFile + ":" + to_string(lineNumber) +
+                            ": " + msg);
+    };
+    while (std::getline(infile, line)) {
+        lineNumber++;
+        if (lineNumber == 1 && line.rfind("from_id", 0) == 0) {
+            perSuccessor = true;
+            continue;
+        }
+        if (line.find_first_not_of(" \t\r,") == std::string::npos)
+            continue;
+        std::stringstream lineStream(line);
+        std::string buffer;
+        std::vector<double> numbers;
+        while (numbers.size() < 3 && std::getline(lineStream, buffer, ','))
+            numbers.push_back(std::stod(buffer));
+        if (numbers.size() < 3)
+            fail("expected 3 values");
+        int id = (int)numbers[0];
+        if (!m_bloodvessels.count(id))
+            fail("unknown vessel ID " + to_string(id));
+        shared_ptr<BloodVessel> vessel = m_bloodvessels[id];
+        configured.insert(id);
+        if (!perSuccessor) {
+            vessel->SetTransition1(numbers[1]);
+            vessel->SetTransition2(numbers[2]);
+            continue;
+        }
+        int toId = (int)numbers[1];
+        const auto &next = vessel->GetNextBloodVessels();
+        unsigned int k = 0;
+        while (k < next.size() && next[k]->GetbloodvesselID() != toId)
+            k++;
+        if (k == next.size())
+            fail("vessel " + to_string(toId) + " does not follow vessel " +
+                 to_string(id));
+        vessel->SetTransition(k, numbers[2]);
+    }
+    if (perSuccessor) {
+        // every listed vessel must have probabilities summing to 1
+        for (int id : configured) {
+            double sum = 0;
+            for (double p : m_bloodvessels[id]->GetTransitions())
+                sum += p;
+            if (fabs(sum - 1.0) > 1e-6)
+                throw runtime_error(transitionsFile + ": probabilities of "
+                                    "vessel " +
+                                    to_string(id) + " sum to " +
+                                    to_string(sum));
+        }
+    }
+    cout << " ... done (" << configured.size() << " vessels)" << endl;
+    WarnBranchesWithoutTransitions(configured);
 }
+
+void BloodCircuit::WarnBranchesWithoutTransitions(const set<int> &configured) {
+    vector<int> missing;
+    for (auto &[id, vessel] : m_bloodvessels)
+        if (vessel->GetNextBloodVessels().size() > 1 && !configured.count(id))
+            missing.push_back(id);
+    if (missing.empty())
+        return;
+    cout << "WARNING: " << missing.size()
+         << " branching vessel(s) without transition probabilities, all "
+            "particles take the first following vessel:";
+    for (size_t k = 0; k < missing.size() && k < 20; k++)
+        cout << " " << missing[k];
+    cout << (missing.size() > 20 ? " ..." : "") << endl;
+}
+
 void BloodCircuit::SetFingerprintTimes() {
     std::ifstream infile{fingerprintFile};
     cout << "loading fingerprint times";

@@ -34,6 +34,7 @@
 #include "BloodVessel.h"
 #include <fstream>
 #include <map>
+#include <set>
 #include <tuple>
 #include <functional>
 #include <memory>
@@ -80,6 +81,9 @@ private:
 
     // reads probabilities for transitions from csv if provided
     void SetTransitionProbabilities();
+
+    // prints branching vessels that are not listed in the transitions file
+    void WarnBranchesWithoutTransitions(const set<int> &configured);
 
     // reads fingerprint formation times for known organs from csv if provided
     void SetFingerprintTimes();
