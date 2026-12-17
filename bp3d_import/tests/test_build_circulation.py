@@ -193,3 +193,10 @@ def test_organ_rules_liver_and_heart():
     assert organ_of("wall of left atrium")[0] == "heart"
     assert organ_of("proximal part of jejunum")[0] == "jejunum"
     assert organ_of("right hepatic vein")[0] is None
+
+
+def test_hepatovenous_segments_are_not_veins():
+    from bp3d_to_bvs import classify
+    assert classify("hepatovenous segment iv") == "parenchyma"
+    assert classify("hepatovenous subsector") == "parenchyma"
+    assert classify("right hepatic vein") == "vein"

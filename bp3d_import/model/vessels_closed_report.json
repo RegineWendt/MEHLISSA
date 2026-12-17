@@ -1,13 +1,13 @@
 {
   "input": {
-    "segments": 3605,
-    "nodes_without_kind_separation": 3468,
-    "components_without_kind_separation": 199,
+    "segments": 3472,
+    "nodes_without_kind_separation": 3350,
+    "components_without_kind_separation": 198,
     "shared_artery_vein_nodes": 0
   },
   "step1": {
-    "segments": 3241,
-    "nodes": 3272,
+    "segments": 3112,
+    "nodes": 3152,
     "components": 197,
     "largest_component_nodes": 439,
     "components_per_group": {
@@ -17,19 +17,19 @@
       "systemic artery": 54,
       "systemic vein": 71
     },
-    "open_ends": 899,
+    "open_ends": 890,
     "length_m": {
       "portal vein": 4.65,
       "pulmonary artery": 4.52,
       "pulmonary vein": 3.84,
       "systemic artery": 40.8,
-      "systemic vein": 38.66
+      "systemic vein": 36.5
     },
-    "length_total_m": 92.47
+    "length_total_m": 90.31
   },
   "step2": {
-    "segments": 3573,
-    "nodes": 3424,
+    "segments": 3443,
+    "nodes": 3303,
     "components": 17,
     "largest_component_nodes": 1118,
     "components_per_group": {
@@ -39,19 +39,19 @@
       "systemic artery": 4,
       "systemic vein": 5
     },
-    "open_ends": 717,
+    "open_ends": 708,
     "length_m": {
       "portal vein": 4.66,
       "pulmonary artery": 4.62,
       "pulmonary vein": 3.93,
       "systemic artery": 41.04,
-      "systemic vein": 38.93
+      "systemic vein": 36.78
     },
-    "length_total_m": 93.18
+    "length_total_m": 91.03
   },
   "step3": {
-    "segments": 3590,
-    "nodes": 3418,
+    "segments": 3460,
+    "nodes": 3297,
     "components": 3,
     "largest_component_nodes": 1702,
     "components_per_group": {
@@ -62,22 +62,22 @@
       "systemic artery": 1,
       "systemic vein": 1
     },
-    "open_ends": 694,
+    "open_ends": 685,
     "length_m": {
       "heart organ": 0.3,
       "portal vein": 4.66,
       "pulmonary artery": 4.54,
       "pulmonary vein": 3.93,
       "systemic artery": 41.74,
-      "systemic vein": 38.75
+      "systemic vein": 36.6
     },
-    "length_total_m": 93.93
+    "length_total_m": 91.79
   },
   "step4": {
-    "segments": 4836,
-    "nodes": 3905,
+    "segments": 4677,
+    "nodes": 3768,
     "components": 1,
-    "largest_component_nodes": 3905,
+    "largest_component_nodes": 3768,
     "components_per_group": {
       "heart organ": 2,
       "portal vein": 1,
@@ -88,15 +88,15 @@
     },
     "open_ends": 0,
     "length_m": {
-      "capillary organ": 10.63,
+      "capillary organ": 10.55,
       "heart organ": 0.3,
       "portal vein": 4.66,
       "pulmonary artery": 4.54,
       "pulmonary vein": 3.93,
       "systemic artery": 41.74,
-      "systemic vein": 38.75
+      "systemic vein": 36.6
     },
-    "length_total_m": 104.57
+    "length_total_m": 102.35
   },
   "transitions_by_region": {
     "abdominal wall": {
@@ -145,11 +145,11 @@
     },
     "kidney R": {
       "n": 16,
-      "length_cm": 18.7
+      "length_cm": 21.0
     },
     "liver": {
-      "n": 65,
-      "length_cm": 90.5
+      "n": 53,
+      "length_cm": 80.6
     },
     "lung": {
       "n": 158,
@@ -169,7 +169,7 @@
     },
     "stomach": {
       "n": 8,
-      "length_cm": 8.3
+      "length_cm": 9.6
     },
     "thigh/knee L": {
       "n": 15,
@@ -180,8 +180,8 @@
       "length_cm": 18.8
     },
     "thorax wall": {
-      "n": 53,
-      "length_cm": 99.2
+      "n": 52,
+      "length_cm": 97.7
     },
     "upper arm L": {
       "n": 6,
@@ -216,7 +216,7 @@
         "FJ3431"
       ],
       "removed": {
-        "duplicate": 147,
+        "duplicate": 143,
         "set_mesh": 217
       }
     },
@@ -226,9 +226,9 @@
       "links": 180,
       "bridge_segments": 161,
       "moved_ends": 19,
-      "split_segments": 171,
-      "to_segment_interior": 171,
-      "bridge_length_cm": 72.2
+      "split_segments": 170,
+      "to_segment_interior": 170,
+      "bridge_length_cm": 73.3
     },
     {
       "step": 3,
@@ -340,8 +340,8 @@
     },
     {
       "step": "3-orient",
-      "flipped_vs_converter": 992,
-      "bp3d_segments": 3417,
+      "flipped_vs_converter": 888,
+      "bp3d_segments": 3287,
       "unreached": 10,
       "ties": 0
     },
@@ -358,21 +358,21 @@
     },
     {
       "step": 4,
-      "capillary_transitions": 758,
+      "capillary_transitions": 745,
       "companion": 61,
-      "nearest_point": 697,
-      "split_segments": 400,
-      "length_cm_total": 1063.2,
-      "length_cm_median": 1.13,
-      "length_cm_p90": 2.81,
+      "nearest_point": 684,
+      "split_segments": 387,
+      "length_cm_total": 1055.4,
+      "length_cm_median": 1.14,
+      "length_cm_p90": 2.82,
       "length_cm_max": 8.6
     },
     {
       "step": "4-check",
-      "nodes": 3905,
-      "edges": 4822,
+      "nodes": 3768,
+      "edges": 4663,
       "strongly_connected_components": 1,
-      "largest_scc_nodes": 3905,
+      "largest_scc_nodes": 3768,
       "nodes_outside_largest_scc": 0
     }
   ]

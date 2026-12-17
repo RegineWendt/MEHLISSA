@@ -35,6 +35,11 @@ ARTERY_KEYWORDS = ("artery", "aorta", "arteria", "pulmonary trunk", "brachioceph
 VEIN_KEYWORDS = ("vein", "vena", "venous", "sagittal sinus", "transverse sinus", "sigmoid sinus",
                  "cavernous sinus", "petrosal sinus", "straight sinus", "coronary sinus",
                  "confluence of sinuses", "occipital sinus", "marginal sinus", "dural venous sinus")
+# Organ parenchyma whose FMA name contains a vessel word: the hepatovenous
+# segments/subsectors are the Couinaud liver segments (tissue, 100-350 cm^3),
+# not veins. They are reported and skipped; export_organs_all.py uses them
+# for the liver.
+PARENCHYMA_KEYWORDS = ("hepatovenous segment", "hepatovenous subsector")
 # ---------------------------------------------------------------------------
 
 
@@ -88,6 +93,8 @@ def obj_header_name(path):
 
 
 def classify(name):
+    if any(k in name for k in PARENCHYMA_KEYWORDS):
+        return "parenchyma"
     a = any(k in name for k in ARTERY_KEYWORDS)
     v = any(k in name for k in VEIN_KEYWORDS)
     if a and not v:
@@ -309,7 +316,8 @@ def main():
     cls = [classify(names.get(f, "")) for f in files]
     print(f"{len(files)} OBJ-Dateien, davon Arterien: {cls.count('artery')}, "
           f"Venen: {cls.count('vein')}, mehrdeutig (uebersprungen): {cls.count('ambiguous')}, "
-          f"Mehrzahl-Meshes (uebersprungen): {cls.count('set')}")
+          f"Mehrzahl-Meshes (uebersprungen): {cls.count('set')}, "
+          f"Organgewebe (uebersprungen): {cls.count('parenchyma')}")
     segments, report = [], []
     for fid, path in sorted(files.items()):
         kind = classify(names.get(fid, ""))
@@ -324,6 +332,9 @@ def main():
             continue
         if kind == "set":
             report.append(row + ["uebersprungen: Mehrzahl, mehrere Gefaesse in einem Mesh"])
+            continue
+        if kind == "parenchyma":
+            report.append(row + ["uebersprungen: Organgewebe (Lebersegment), kein Gefaess"])
             continue
         if len(mesh.vertices) < 10:
             report.append(row + ["uebersprungen: Mesh zu klein"])
