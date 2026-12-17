@@ -57,3 +57,4 @@ it does not write the last time step.
 - MEHLISSA files (IDs from 0, duplicated rows at t = 0)
 - particle colours by vessel group, simulation time in seconds
 - warning if particle file and vessel model do not match
+- camera fits the selected vessel model

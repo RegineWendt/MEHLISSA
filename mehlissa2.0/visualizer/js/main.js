@@ -101,11 +101,30 @@ $(document).ready(function () {
         });
     }
 
+    // Points the camera at the whole model (models differ in height)
+    function fitCamera(model){
+        let c = model.coords;
+        let min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+        for (let i = 0; i < c.length; i++) {
+            min[i % 3] = Math.min(min[i % 3], c[i]);
+            max[i % 3] = Math.max(max[i % 3], c[i]);
+        }
+        let cx = (min[0] + max[0]) / 2, cy = (min[1] + max[1]) / 2, cz = (min[2] + max[2]) / 2;
+        let height = Math.max(max[1] - min[1], max[0] - min[0]);
+        // vertical field of view 50 degrees, 10 % margin
+        let distance = 1.1 * height / 2 / Math.tan(25 * Math.PI / 180);
+        viewAnimation.controls.target.set(cx * scaling, cy * scaling, cz * scaling);
+        viewAnimation.camera.position.set(cx * scaling, cy * scaling, (cz + distance) * scaling);
+        viewAnimation.camera.lookAt(cx * scaling, cy * scaling, cz * scaling);
+        viewAnimation.controls.update();
+    }
+
     // Shows a registered model and its legend
     function showModel(key){
         let model = BVSVIS_MODELS[key];
         viewVasculature.setModel(model, BVSVIS_GROUPS);
         datamodel.setModel(model, BVSVIS_GROUPS);
+        fitCamera(model);
         document.getElementById('modelselect').value = key;
         document.querySelector('#modelinfo').innerHTML = model.count + " vessels";
         let used = {};
