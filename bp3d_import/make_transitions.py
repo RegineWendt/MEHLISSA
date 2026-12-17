@@ -94,18 +94,31 @@ def read_kinds(vessel_csv):
             if r and r[0].strip()}
 
 
-def region_shares(succ, prob, kinds, meta, pi):
+def label_group(meta, v):
+    """Region group of a capillary transition from its meta label."""
+    m = meta[v]
+    if m.get("origin") != "capillary":
+        return None
+    return REGION_GROUPS.get(m.get("label", "").split(":")[-1].strip())
+
+
+def read_groups(path):
+    """CSV id,group: flow group of every first systemic capillary bed
+    (e.g. from make_flow_groups.py); other vessels are not listed."""
+    return {int(r["id"]): r["group"] for r in csv.DictReader(
+        line for line in open(path) if not line.startswith("#"))}
+
+
+def region_shares(succ, prob, kinds, meta, pi, groups=None):
     """Share of systemic first-bed flow per region group."""
     out = defaultdict(float)
     for v in succ:
         if kinds[v] != 0 or meta[v].get("circuit") != "systemic":
             continue
         for w, p in zip(succ[v], prob[v]):
-            m = meta[w]
-            if m.get("origin") == "capillary":
-                g = REGION_GROUPS.get(m.get("label", "").split(":")[-1].strip())
-                if g:
-                    out[g] += pi[v] * p
+            g = groups.get(w) if groups is not None else label_group(meta, w)
+            if g:
+                out[g] += pi[v] * p
     total = sum(out.values())
     return {g: x / total for g, x in out.items()}
 
@@ -193,17 +206,18 @@ def stationary(succ, prob, iterations=20000):
     return pi
 
 
-def hybrid(succ, prob, kinds, meta, targets, iterations=5000):
-    """Rescale branch probabilities in the systemic arteries, see doc."""
+def hybrid(succ, prob, kinds, meta, targets, iterations=5000,
+           bed_groups=None):
+    """Rescale branch probabilities in the systemic arteries, see doc.
+    bed_groups: optional dict capillary id -> group (default: meta label)."""
     groups = sorted(targets)
     arterial = {v for v in succ if kinds[v] == 0
                 and meta[v].get("circuit") == "systemic"}
 
     def bed_group(v):
-        m = meta[v]
-        if m.get("origin") != "capillary":
-            return None
-        return REGION_GROUPS.get(m.get("label", "").split(":")[-1].strip())
+        if bed_groups is not None:
+            return bed_groups.get(v)
+        return label_group(meta, v)
 
     # D[v][g]: probability to reach the first capillary bed in group g
     D = {v: dict.fromkeys(groups, 0.0) for v in arterial}
@@ -273,6 +287,9 @@ def main(argv=None):
     ap.add_argument("-o", "--output", required=True)
     ap.add_argument("--region-targets",
                     help="CSV group,share_percent: hybrid mode (see doc)")
+    ap.add_argument("--groups",
+                    help="CSV id,group of the first systemic capillary beds "
+                         "(default: region groups from the meta label)")
     args = ap.parse_args(argv)
 
     starts, ends, _, diameters = read_model(args.vessels, args.meta)
@@ -289,13 +306,19 @@ def main(argv=None):
         for vid, to, p in rows:
             prob[vid][succ[vid].index(to)] = p
         targets = read_targets(args.region_targets)
-        prob, before = hybrid(succ, prob, kinds, meta, targets)
+        bed_groups = read_groups(args.groups) if args.groups else None
+        if bed_groups is not None:
+            unknown = set(bed_groups.values()) - set(targets)
+            if unknown:
+                sys.exit(f"groups without target: {sorted(unknown)}")
+        prob, before = hybrid(succ, prob, kinds, meta, targets,
+                              bed_groups=bed_groups)
         rows = [(v, w, p) for v in sorted(succ) if len(succ[v]) > 1
                 for w, p in zip(succ[v], prob[v])]
         after_pi = stationary(succ, prob)
         print("region shares of systemic first-bed flow, d^n -> hybrid "
               "(target):")
-        check = region_shares(succ, prob, kinds, meta, after_pi)
+        check = region_shares(succ, prob, kinds, meta, after_pi, bed_groups)
         for g in sorted(targets):
             print(f"  {g:18s} {100 * before[g]:5.1f} % -> "
                   f"{100 * check.get(g, 0):5.1f} % ({100 * targets[g]:.1f} %)")

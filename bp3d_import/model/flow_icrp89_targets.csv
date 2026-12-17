@@ -1,0 +1,37 @@
+# ICRP 89 Table 2.40 (adult male, % of cardiac output); somatic tissues by segment mass, see make_flow_groups.py
+# somatic mass (g): head 4545, thorax 12568, abdomen 5156, pelvis 9750, upper arm 2372, forearm 1365, hand 475, thigh 7665, leg 3468, foot 1044
+group,share_percent
+abdominal wall L,1.3961
+abdominal wall R,1.3961
+brain L,6.0000
+brain R,6.0000
+coronary,4.0000
+foot L,0.5653
+foot R,0.5653
+forearm L,0.7393
+forearm R,0.7393
+gonads/bladder,0.1100
+hand L,0.2570
+hand R,0.2570
+head rest L,1.2306
+head rest R,1.2306
+kidney L,9.6500
+kidney R,9.6500
+large intestine,4.0000
+liver arterial,6.5000
+lower leg L,1.8778
+lower leg R,1.8778
+pancreas,1.0000
+pelvis L,2.6400
+pelvis R,2.6400
+small intestine,10.0000
+spleen,3.0000
+stomach/oesophagus,1.0000
+thigh/knee L,4.1510
+thigh/knee R,4.1510
+thorax wall L,4.6531
+thorax wall R,4.6531
+thyroid L,0.7500
+thyroid R,0.7500
+upper arm L,1.2848
+upper arm R,1.2848
