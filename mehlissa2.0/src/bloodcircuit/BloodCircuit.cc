@@ -18,6 +18,8 @@
  */
 
 #include "BloodCircuit.h"
+#include <fstream>
+#include <sstream>
 
 /**
  * This function sets the BloodVessel map of the human body of a female:
@@ -30,6 +32,7 @@ string BloodCircuit::vasculatureFile;
 string BloodCircuit::transitionsFile;
 string BloodCircuit::fingerprintFile;
 double BloodCircuit::kind2TransitTime = 4.0;
+string BloodCircuit::transitTimeFile = "";
 unsigned int BloodCircuit::randomSeed = mt19937::default_seed;
 string BloodCircuit::simOutputFile = "csvNano.csv";
 string BloodCircuit::gwOutputFile = "gwDetect.csv";
@@ -487,6 +490,50 @@ void BloodCircuit::ApplyTransitTimes() {
     cout << "transit times: " << kind2 << " Kind-2 segments "
          << kind2TransitTime << " s, " << heartVessels.size()
          << " heart vessels " << heartTransitTime << " s" << endl;
+    if (transitTimeFile.empty())
+        return;
+    ifstream in(transitTimeFile);
+    if (!in)
+        throw runtime_error("cannot open transit time file " +
+                            transitTimeFile);
+    string line;
+    int colId = -1, colTime = -1;
+    unsigned int n = 0, lineNo = 0;
+    while (getline(in, line)) {
+        lineNo++;
+        if (line.empty() || line[0] == '#')
+            continue;
+        vector<string> cells;
+        stringstream ss(line);
+        string cell;
+        while (getline(ss, cell, ','))
+            cells.push_back(cell);
+        if (colId < 0) { // header
+            for (unsigned int i = 0; i < cells.size(); i++) {
+                if (cells[i] == "id")
+                    colId = i;
+                if (cells[i] == "transit_time_s")
+                    colTime = i;
+            }
+            if (colId < 0 || colTime < 0)
+                throw runtime_error(transitTimeFile +
+                                    ": header needs id and transit_time_s");
+            continue;
+        }
+        if ((int)cells.size() <= max(colId, colTime))
+            throw runtime_error(transitTimeFile + " line " +
+                                to_string(lineNo) + ": too few columns");
+        int id = stoi(cells[colId]);
+        double t = stod(cells[colTime]);
+        if (!m_bloodvessels.count(id))
+            throw runtime_error(transitTimeFile + " line " +
+                                to_string(lineNo) + ": unknown vessel " +
+                                to_string(id));
+        m_bloodvessels[id]->SetTransitTime(t);
+        n++;
+    }
+    cout << "transit times from " << transitTimeFile << ": " << n
+         << " vessels" << endl;
 }
 
 void BloodCircuit::AddVesselData(int id, BloodVesselType type, Position start,

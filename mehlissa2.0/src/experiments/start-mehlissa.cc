@@ -59,6 +59,7 @@ int main(int argc, char *argv[]) {
         string heartVessels;
         double heartTransitTime;
         double kind2TransitTime;
+        string transitTimeFile;
 
         po::options_description desc("Allowed options");
         desc.add_options()
@@ -118,6 +119,10 @@ int main(int argc, char *argv[]) {
                 "heartTransitTime",
                 po::value<double>(&heartTransitTime)->default_value(0.8),
                 "time to cross one heart vessel in s")(
+                "transitTimeFile",
+                po::value<string>(&transitTimeFile)->default_value(""),
+                "CSV with per-vessel transit times (columns id, "
+                "transit_time_s), e.g. from bp3d_import/make_kind2_times.py")(
                 "kind2TransitTime",
                 po::value<double>(&kind2TransitTime)->default_value(4.0),
                 "time to cross a Kind-2 segment (organ/capillary) in s")(
@@ -154,6 +159,7 @@ int main(int argc, char *argv[]) {
         }
         BloodCircuit::SetTransitTimes(kind2TransitTime, heartIDs,
                                       heartTransitTime);
+        BloodCircuit::SetTransitTimeFile(transitTimeFile);
         BloodCircuit::SetOutputFiles(simFile, gwFile);
         if (!flowLogPrefix.empty())
             bloodcircuit::FlowTracker::Enable(

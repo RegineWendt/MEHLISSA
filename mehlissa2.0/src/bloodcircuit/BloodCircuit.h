@@ -166,6 +166,11 @@ public:
     }
     static vector<int> heartVessels;
     static double heartTransitTime;
+    // optional per-vessel transit times (CSV with header containing id and
+    // transit_time_s, lines starting with # ignored); applied after the
+    // Kind-2 and heart defaults, empty = off
+    static string transitTimeFile;
+    static void SetTransitTimeFile(string f) { transitTimeFile = f; }
 
     static void SetTransitTimes(double kind2Time, vector<int> heart,
                                 double heartTime) {
