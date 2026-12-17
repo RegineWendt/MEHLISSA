@@ -228,6 +228,33 @@ def lam_interval(paths, stat, lo, hi, t_cap, t_cap_lung, lung):
     return solve(lo), solve(hi)
 
 
+def check_times(net, a):
+    """Organ transits for a complete transit time file (no free lam)."""
+    t = {int(r["id"]): float(r["transit_time_s"]) for r in csv.DictReader(
+        line for line in open(a.times) if not line.startswith("#"))}
+    if a.heart_time:
+        net.heart_time = a.heart_time
+    net.etimes = {v: x for v, x in t.items() if net.kinds[v] != 2}
+    parts = {v: x for v, x in t.items() if net.kinds[v] == 2}
+    out = {}
+    for organ, m in MEASURED.items():
+        lung = organ.startswith("lung")
+        src, dst = (([net.right], {net.left}) if lung else
+                    (net.entry(net.files(m["inflow"])), net.files(m["outflow"])))
+        paths, lost = net.walk(src, dst, parts, a.n, random.Random(a.seed),
+                               stop_at_heart=not lung)
+        s = stats(transit(paths, 1.0, 0.0))
+        out[organ] = dict(s, measured=[m["lo"], m["hi"]], stat=m["stat"],
+                          reached=len(paths))
+        flag = "ok" if m["lo"] <= s[m["stat"]] <= m["hi"] else "OUTSIDE"
+        print(f"{organ:12s} {m['stat']} {s[m['stat']]:5.2f} s  (P5 "
+              f"{s['p5']:.1f}, median {s['median']:.1f})  measured "
+              f"{m['lo']}-{m['hi']} s  {flag}")
+    if a.output:
+        json.dump(out, open(a.output, "w"), indent=1)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("config", help="MEHLISSA config of the BP3D model")
@@ -246,8 +273,14 @@ def main(argv=None):
     ap.add_argument("--v-ven", type=float, default=23.0)
     ap.add_argument("--v-cap", type=float, default=0.15)
     ap.add_argument("--d-cap", type=float, default=0.001)
+    ap.add_argument("--times", help="check mode: transit time file of all "
+                    "vessels (tools/icrp_times.py); no calibration")
+    ap.add_argument("--heart-time", type=float,
+                    help="heart segment time for --times")
     a = ap.parse_args(argv)
     net = Network(a.config)
+    if a.times:
+        return check_times(net, a)
     results = []
     for gamma in a.gamma:
         if a.velocity == "literature":
