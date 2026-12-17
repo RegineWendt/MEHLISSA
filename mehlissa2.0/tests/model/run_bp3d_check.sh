@@ -8,8 +8,9 @@ MODEL=$(cd "$HERE/../../../bp3d_import/model" && pwd)
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 cd "$WORK"
-"$BIN/Mehlissa" --networkFile "$MODEL/vessels_closed.csv" \
-    --transitionsFile "$MODEL/vessels_closed_transitions_d3.csv" \
+"$BIN/Mehlissa" --config "$HERE/../../configs/transport_bp3d_hybrid_d3.cfg" \
+    --networkFile "$MODEL/vessels_closed.csv" \
+    --transitionsFile "$MODEL/vessels_closed_transitions_hybrid_d3.csv" \
     --fingerprintFile none --simulationDuration 60 --numOfParticles 100 \
     --numOfCollectors 0 > run.log 2>&1
 python3 "$HERE/check_positions.py" "$MODEL/vessels_closed.csv" csvNano.csv
