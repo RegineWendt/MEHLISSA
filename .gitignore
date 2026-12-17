@@ -42,3 +42,4 @@ mehlissa2.0/src/Makefile
 mehlissa2.0/src/cmake_install.cmake
 mehlissa2.0/src/CMakeCache.txt
 
+__pycache__/
