@@ -168,7 +168,10 @@ def test_local_transitions_close_the_circulation():
 def test_mirror_files_are_parsed(tmp_path):
     # Left-side mirror meshes are named FJ....M; they must not be dropped.
     import importlib, types
-    sys.modules.setdefault("trimesh", types.ModuleType("trimesh"))
+    try:
+        import trimesh  # noqa: F401
+    except ImportError:  # the converter only needs trimesh for loading meshes
+        sys.modules["trimesh"] = types.ModuleType("trimesh")
     conv = importlib.import_module("bp3d_to_bvs")
     p = tmp_path / "ep.txt"
     p.write_text("concept id\tname\telement file id\nFMA4062\tleft internal carotid artery\tFJ1682M\n"
@@ -200,3 +203,22 @@ def test_hepatovenous_segments_are_not_veins():
     assert classify("hepatovenous segment iv") == "parenchyma"
     assert classify("hepatovenous subsector") == "parenchyma"
     assert classify("right hepatic vein") == "vein"
+
+
+def test_skeleton_splits_t_shaped_tube_into_branches():
+    import pytest
+    trimesh = pytest.importorskip("trimesh")
+    pytest.importorskip("skimage")
+    from skeleton_centerline import skeleton_polylines
+    # open-ended tubes (no caps), like the BP3D vessel meshes
+    def tube(p, q, r=3.0):
+        c = trimesh.creation.cylinder(radius=r, segment=[p, q], sections=24)
+        return trimesh.Trimesh(c.vertices, c.faces[np.abs(c.face_normals @ ((q - np.array(p)) / np.linalg.norm(q - np.array(p)))) < 0.9])
+    a = tube(np.array([0, 0, 0.]), np.array([0, 0, 80.]))
+    b = tube(np.array([0, 0, 40.]), np.array([40, 0, 40.]))
+    lines = skeleton_polylines(trimesh.util.concatenate([a, b]), pitch=0.5, prune_mm=5.0)
+    assert len(lines) == 3
+    total = sum(np.linalg.norm(np.diff(l, axis=0), axis=1).sum() for l, _ in lines)
+    assert 100 < total < 135  # 80 + 40 mm, minus the overlap inside the trunk
+    for _, r in lines:
+        assert 2.0 < r < 4.0

@@ -266,6 +266,11 @@ def main():
     ap.add_argument("--organ-points", type=int, default=300, help="Punkte pro Organ")
     ap.add_argument("--names-from-obj-header", action="store_true",
                     help="Dateien ohne Eintrag in den Namenslisten: Namen aus dem OBJ-Kopf lesen")
+    ap.add_argument("--centerline", choices=["pca", "skeleton"], default="pca",
+                    help="pca: slice centroids along the main axis (old); skeleton: voxel "
+                         "skeleton, one polyline per branch (needs scipy + scikit-image)")
+    ap.add_argument("--skeleton-cache", default=None,
+                    help="folder for cached skeletons (precompute: python skeleton_centerline.py OBJ_DIR CACHE)")
     ap.add_argument("--find", default=None,
                     help='Namen durchsuchen, z.B. --find "sinus,cerebral vein" (braucht --element-parts)')
     args = ap.parse_args()
@@ -339,23 +344,34 @@ def main():
         if len(mesh.vertices) < 10:
             report.append(row + ["uebersprungen: Mesh zu klein"])
             continue
-        line, radius_mm = centerline(mesh)
-        if len(line) < 2:
+        status = "ok"
+        if args.centerline == "skeleton":
+            from skeleton_centerline import skeleton_for_file
+            lines = skeleton_for_file(path, args.skeleton_cache)
+            if not lines:
+                status = "ok (PCA-Fallback, kein Skelett)"
+        if args.centerline == "pca" or not lines:
+            line, radius_mm = centerline(mesh)
+            lines = [(line, radius_mm)] if len(line) >= 2 else []
+        if not lines:
             report.append(row + ["uebersprungen: keine Mittellinie"])
             continue
-        line = to_bvs(line, origin)
-        line = douglas_peucker(line, args.simplify_cm)
-        # Richtung: Arterie weg vom Herz (Ursprung), Vene hin zum Herz
-        d0, d1 = np.linalg.norm(line[0]), np.linalg.norm(line[-1])
-        if (kind == "artery" and d0 > d1) or (kind == "vein" and d0 < d1):
-            line = line[::-1]
         n_before = len(segments)
-        for a, b in zip(line[:-1], line[1:]):
-            if np.linalg.norm(b - a) >= args.min_len_cm:
-                segments.append({"fid": fid, "kind": KIND[kind], "start": a, "end": b,
-                                 "diam_cm": 2 * radius_mm / 10.0,
-                                 "circuit": circuit_of(kind, names.get(fid, ""))})
-        report.append(row + ["ok" if len(segments) > n_before else "uebersprungen: Segmente zu kurz"])
+        for line, radius_mm in lines:
+            line = to_bvs(line, origin)
+            line = douglas_peucker(line, args.simplify_cm)
+            # Richtung: Arterie weg vom Herz (Ursprung), Vene hin zum Herz
+            d0, d1 = np.linalg.norm(line[0]), np.linalg.norm(line[-1])
+            if (kind == "artery" and d0 > d1) or (kind == "vein" and d0 < d1):
+                line = line[::-1]
+            for a, b in zip(line[:-1], line[1:]):
+                if np.linalg.norm(b - a) >= args.min_len_cm:
+                    segments.append({"fid": fid, "kind": KIND[kind], "start": a, "end": b,
+                                     "diam_cm": 2 * radius_mm / 10.0,
+                                     "circuit": circuit_of(kind, names.get(fid, ""))})
+        if len(lines) > 1:
+            status += f" ({len(lines)} Aeste)"
+        report.append(row + [status if len(segments) > n_before else "uebersprungen: Segmente zu kurz"])
 
     n_raw = len(segments)
     segments = snap_endpoints(segments, args.snap_cm)
