@@ -25,8 +25,9 @@ RandomStream::RandomStream(unsigned int seed, double min, double max) {
     this->min = min;
     this->max = max;
     this->m_seed = seed;
-    mt19937 rnd_stream(m_seed);
-    uniform_real_distribution uni_stream(0.0, 1.0);
+    // seed the member generator (a local variable shadowed it before)
+    rnd_stream.seed(m_seed);
+    uni_stream = uniform_real_distribution<>(0.0, 1.0);
 }
 
 RandomStream::~RandomStream() {}

@@ -30,6 +30,7 @@ string BloodCircuit::vasculatureFile;
 string BloodCircuit::transitionsFile;
 string BloodCircuit::fingerprintFile;
 double BloodCircuit::kind2TransitTime = 4.0;
+unsigned int BloodCircuit::randomSeed = mt19937::default_seed;
 string BloodCircuit::simOutputFile = "csvNano.csv";
 string BloodCircuit::gwOutputFile = "gwDetect.csv";
 vector<int> BloodCircuit::heartVessels = {2, 58};
@@ -103,7 +104,7 @@ shared_ptr<BloodCircuit> BloodCircuit::BeginSimulation(
     unsigned int injectionVessel, unsigned int numOfCollectors,
     unsigned int numOfLocators, unsigned int particleMode,
     bool isDeterministic) {
-    Randomizer::InitRandomizer(isDeterministic);
+    Randomizer::InitRandomizer(isDeterministic, randomSeed);
     shared_ptr<Printer> printNano =
         make_shared<Printer>(particleMode, simOutputFile, gwOutputFile);
     // Create the bloodcircuit (the number of locators was passed as the
@@ -128,7 +129,7 @@ shared_ptr<BloodCircuit> BloodCircuit::CancerSimulation(
     unsigned int detectionVessel, bool isDeterministic, string simFile,
     string gwFile) {
     try {
-        Randomizer::InitRandomizer(isDeterministic);
+        Randomizer::InitRandomizer(isDeterministic, randomSeed);
         IDCounter::InitIDCounter();
         shared_ptr<Printer> printNano =
             make_shared<Printer>(0, simFile, gwFile);

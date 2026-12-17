@@ -32,7 +32,15 @@ namespace utils {
 class Randomizer {
 private:
 public:
-    static void InitRandomizer(bool isDeterministic);
+    // Seeds the global generator. Deterministic runs use the given seed; the
+    // default (mt19937::default_seed = 5489) reproduces earlier outputs,
+    // which always ran with the default-constructed generator. Otherwise
+    // the seed is drawn from std::random_device and printed.
+    static void InitRandomizer(bool isDeterministic,
+                               unsigned int seed = mt19937::default_seed);
+
+    // seed of the current run
+    static unsigned int GetSeed();
 
     // Will return either true or false randomly
     static bool GetRandomBoolean();

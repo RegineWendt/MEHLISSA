@@ -58,3 +58,8 @@ add_test(NAME regression_95_v2
 add_test(NAME bp3d_model_positions
          COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/../tests/model/run_bp3d_check.sh
                  $<TARGET_FILE_DIR:Mehlissa>)
+
+# Seeds: same seed reproduces, other seed or random seed differs.
+add_test(NAME seeds
+         COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/../tests/regression/check_seeds.sh
+                 $<TARGET_FILE_DIR:Mehlissa>)

@@ -153,6 +153,10 @@ public:
     // 5 cm/s (0.8 s, one cardiac cycle).
     static double kind2TransitTime;
 
+    // seed for deterministic runs (default: generator's default seed)
+    static unsigned int randomSeed;
+    static void SetRandomSeed(unsigned int seed) { randomSeed = seed; }
+
     // output files of BeginSimulation (formerly fixed to csvNano.csv)
     static string simOutputFile;
     static string gwOutputFile;

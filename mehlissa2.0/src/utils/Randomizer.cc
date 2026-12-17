@@ -25,16 +25,22 @@ static mt19937 rnd_stream;
 static uniform_real_distribution stream_bool;
 static uniform_real_distribution stream_0_1;
 
-void Randomizer::InitRandomizer(bool isDeterministic) {
-    std::random_device rnd = std::random_device();
-    if (isDeterministic == true)
-        m_seed = 1;
-    else
+void Randomizer::InitRandomizer(bool isDeterministic, unsigned int seed) {
+    // Before, local variables shadowed the static generator here, so the
+    // seed had no effect and every run used the default state.
+    if (isDeterministic == true) {
+        m_seed = seed;
+    } else {
+        std::random_device rnd = std::random_device();
         m_seed = rnd();
-    mt19937 rnd_stream(m_seed);
-    uniform_real_distribution stream_bool(0.0, 1.0);
-    uniform_real_distribution stream_0_1(0.0, 1.0);
+    }
+    rnd_stream.seed(m_seed);
+    stream_bool = uniform_real_distribution(0.0, 1.0);
+    stream_0_1 = uniform_real_distribution(0.0, 1.0);
+    cout << "random seed: " << m_seed << endl;
 }
+
+unsigned int Randomizer::GetSeed() { return m_seed; }
 
 bool Randomizer::GetRandomBoolean() {
     double value = stream_bool(rnd_stream);

@@ -41,6 +41,7 @@ int main(int argc, char *argv[]) {
         int detectionVessel;
         bool isDeterministic;
         int parallel;
+        unsigned int seed;
         string simFile;
         string gwFile;
         string networkFile;
@@ -74,7 +75,11 @@ int main(int argc, char *argv[]) {
                 "detectionVessel")(
                 "isDeterministic",
                 po::value<bool>(&isDeterministic)->default_value(true),
-                "isDeterministic")("parallel",
+                "isDeterministic")(
+                "seed",
+                po::value<unsigned int>(&seed)->default_value(5489),
+                "random seed for deterministic runs (5489 = previous "
+                "behaviour)")("parallel",
                                    po::value<int>(&parallel)->default_value(1),
                                    "parallel")(
                 "simFile",
@@ -98,6 +103,7 @@ int main(int argc, char *argv[]) {
         po::store(po::parse_command_line(argc, argv, desc), vm);
         po::notify(vm);
 
+        BloodCircuit::SetRandomSeed(seed);
         BloodCircuit::SetVasculature(networkFile, transitionsFile,
                                      fingerprintFile);
         shared_ptr<BloodCircuit> circuit = BloodCircuit::CancerSimulation(
