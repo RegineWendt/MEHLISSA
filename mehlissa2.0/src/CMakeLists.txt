@@ -50,6 +50,11 @@ set_property(TARGET Mehlissa PROPERTY CXX_STANDARD 23)
 
 # Regression test: old 95-vessel model against stored reference outputs.
 enable_testing()
-add_test(NAME regression_95_v1
+add_test(NAME regression_95_v2
          COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/../tests/regression/run_regression.sh
-                 $<TARGET_FILE_DIR:Mehlissa> v1)
+                 $<TARGET_FILE_DIR:Mehlissa> v2)
+
+# Smoke test: BP3D model runs and all particles stay on their vessels.
+add_test(NAME bp3d_model_positions
+         COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/../tests/model/run_bp3d_check.sh
+                 $<TARGET_FILE_DIR:Mehlissa>)

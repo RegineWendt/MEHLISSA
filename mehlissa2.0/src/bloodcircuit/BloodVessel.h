@@ -131,11 +131,20 @@ private:
     // string m_nbTraceFilename;
     shared_ptr<Printer> printer;
 
-    Position SetPosition(Position nbv, double distance, double angle,
-                         int bloodvesselType, double startPosZ);
+    // Moves a position by distance along the axis of this vessel.
+    Position SetPosition(Position nbv, double distance);
 
-    // calculate Angle
+    // Distance of a position from the vessel start, measured along the axis.
+    double DistanceAlongAxis(Position p);
+
+    // Unit vectors perpendicular to the vessel axis for the stream offsets.
+    void CalcStreamBasis(Position &n1, Position &n2);
+
+    // calculate Angle (2D, x/y plane; kept for output and legacy code)
     double CalcAngle();
+
+    // unit vector from start to stop position (3D)
+    Position m_direction;
 
     // calculate Length
     double CalcLength();

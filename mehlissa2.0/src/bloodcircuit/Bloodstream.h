@@ -125,6 +125,12 @@ public:
      */
     void SetAngle(double angle, double offsetX, double offsetY);
 
+    /**
+     * Sets the 3D offset of this stream from the vessel centre line.
+     * \param offset: offset vector in cm (perpendicular to the vessel axis)
+     */
+    void SetOffset(Position offset);
+
 }; //  Class End
 }; // namespace bloodcircuit
 #endif

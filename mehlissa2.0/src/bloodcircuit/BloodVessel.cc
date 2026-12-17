@@ -71,42 +71,42 @@ shared_ptr<BloodVessel> BloodVessel::Step(uint64_t timeInS) {
         return shared_from_this();
 }
 
-Position BloodVessel::SetPosition(Position nbv, double distance, double angle,
-                                  int bloodvesselType, double startPosZ) {
-    // Check vessel direction and move according to distance.
-    // right
-    if (angle == 0.00 && bloodvesselType != ORGAN) {
-        nbv.x += distance;
-    }
-    // left
-    else if (angle == -180.00 || angle == 180.00) {
-        nbv.x -= distance;
-    }
-    // down
-    else if (angle == -90.00) {
-        nbv.y -= distance;
-    }
-    // up
-    else if (angle == 90.00) {
-        nbv.y += distance;
-    }
-    // back
-    else if (angle == 0.00 && bloodvesselType == ORGAN && startPosZ == 2) {
-        nbv.z -= distance;
-    }
-    // front
-    else if (angle == 0.00 && bloodvesselType == ORGAN && startPosZ == -2) {
-        nbv.z += distance;
-    }
-    // right up
-    else if ((0.00 < angle && angle < 90.00) ||
-             (-90.00 < angle && angle < 0.00) ||
-             (90.00 < angle && angle < 180.00) ||
-             (-180.00 < angle && angle < -90.00)) {
-        nbv.x += distance * (cos(fmod((angle), 360) * M_PI / 180));
-        nbv.y += distance * (sin(fmod((angle), 360) * M_PI / 180));
-    }
+Position BloodVessel::SetPosition(Position nbv, double distance) {
+    // Straight segment: move along the 3D unit vector of the vessel. For the
+    // 95-vessel model this reproduces the former 2D movement (x/y by angle)
+    // and the z movement of organs (all organs run exactly along z).
+    nbv.x += distance * m_direction.x;
+    nbv.y += distance * m_direction.y;
+    nbv.z += distance * m_direction.z;
     return nbv;
+}
+
+double BloodVessel::DistanceAlongAxis(Position p) {
+    // Stream offsets are perpendicular to the axis and do not contribute.
+    return (p.x - m_startPositionBloodVessel.x) * m_direction.x +
+           (p.y - m_startPositionBloodVessel.y) * m_direction.y +
+           (p.z - m_startPositionBloodVessel.z) * m_direction.z;
+}
+
+void BloodVessel::CalcStreamBasis(Position &n1, Position &n2) {
+    const Position &u = m_direction;
+    double horizontal = sqrt(u.x * u.x + u.y * u.y);
+    if (horizontal < 1e-9 || (u.y == 0 && u.z == 0 && u.x > 0)) {
+        // Former special case for a 2D angle of exactly 0: vessels along z
+        // (all organs of the 95-vessel model) and vessels pointing exactly
+        // in +x. Kept so that the 95-vessel model places streams as before
+        // (first offset -> y, second offset -> x; for +x vessels the second
+        // offset lies along the axis, a harmless legacy quirk).
+        n1 = Position(0, 1, 0);
+        n2 = Position(1, 0, 0);
+        return;
+    }
+    // n1 = u x e_z (horizontal, perpendicular to the axis), n2 = n1 x u.
+    // For vessels in the x/y plane this gives the former offsets
+    // (first offset in the plane, second offset along z).
+    n1 = Position(u.y / horizontal, -u.x / horizontal, 0);
+    n2 = Position(n1.y * u.z - n1.z * u.y, n1.z * u.x - n1.x * u.z,
+                  n1.x * u.y - n1.y * u.x);
 }
 
 void BloodVessel::TranslateParticles() {
@@ -136,18 +136,12 @@ bool BloodVessel::moveParticle(shared_ptr<Particle> nb, int i,
         distance = (velocity - ((velocity / 100) * randVelocityOffset)) * dt;
     else
         distance = (velocity + ((velocity / 100) * randVelocityOffset)) * dt;
-    // Check vessel direction and move accordingly.
-    Position nbv =
-        SetPosition(nb->GetPosition(), distance, GetBloodVesselAngle(),
-                    GetBloodVesselType(), m_startPositionBloodVessel.z);
+    // Move along the vessel axis.
+    Position nbv = SetPosition(nb->GetPosition(), distance);
     nb->SetPosition(nbv);
     nb->SetTimeStep();
-    double nbx = nb->GetPosition().x - m_startPositionBloodVessel.x;
-    double nby = nb->GetPosition().y - m_startPositionBloodVessel.y;
-    double length = sqrt(nbx * nbx + nby * nby);
     // check if position exceeds bloodvessel
-    return (length > m_bloodvesselLength || (nbv.z < -2 && m_angle == 0) ||
-            (nbv.z > 2 && m_angle == 0));
+    return DistanceAlongAxis(nbv) > m_bloodvesselLength;
 }
 
 void BloodVessel::TranslatePosition(double dt) {
@@ -320,20 +314,12 @@ bool BloodVessel::transposeParticle(shared_ptr<Particle> botToTranspose,
     distance = distance /
                thisBloodVessel->m_bloodstreams[stream]->GetVelocity() *
                nextBloodVessel->m_bloodstreams[stream]->GetVelocity();
-    botToTranspose->SetPosition(nextBloodVessel->GetStartPositionBloodVessel());
-    Position rmp = SetPosition(botToTranspose->GetPosition(), distance,
-                               nextBloodVessel->GetBloodVesselAngle(),
-                               nextBloodVessel->GetBloodVesselType(),
-                               thisBloodVessel->GetStopPositionBloodVessel().z);
+    Position rmp = nextBloodVessel->SetPosition(
+        nextBloodVessel->GetStartPositionBloodVessel(), distance);
     botToTranspose->SetPosition(rmp);
-    double nbx = botToTranspose->GetPosition().x -
-                 nextBloodVessel->GetStartPositionBloodVessel().x;
-    double nby = botToTranspose->GetPosition().y -
-                 nextBloodVessel->GetStartPositionBloodVessel().y;
-    double length = sqrt(nbx * nbx + nby * nby);
-    // check if position exceeds bloodvessel
-    return length > nextBloodVessel->GetbloodvesselLength() || rmp.z < -2 ||
-           rmp.z > 2;
+    // check if position exceeds the next bloodvessel
+    return nextBloodVessel->DistanceAlongAxis(rmp) >
+           nextBloodVessel->GetbloodvesselLength();
 }
 
 bool BloodVessel::NeedsTransferStep() { return reachedEndMap.size() > 0; }
@@ -411,23 +397,17 @@ void BloodVessel::initStreams() {
 }
 
 double BloodVessel::CalcLength() {
-    if (GetBloodVesselType() == ORGAN) {
-        return 4;
-    } else {
-        Position m_start = GetStartPositionBloodVessel();
-        Position m_end = GetStopPositionBloodVessel();
-        double l =
-            sqrt(pow(m_end.x - m_start.x, 2) + pow(m_end.y - m_start.y, 2));
-        return l;
-    }
+    // 3D length. Organs of the 95-vessel model run 4 cm along z, which is
+    // the fixed organ length used before.
+    return Position::CalcDistance(GetStartPositionBloodVessel(),
+                                  GetStopPositionBloodVessel());
 }
 
 double BloodVessel::CalcDistance(shared_ptr<Particle> n_1,
                                  shared_ptr<Particle> n_2) {
     Position v_1 = n_1->GetPosition();
     Position v_2 = n_2->GetPosition();
-    double l = sqrt(pow(v_1.x - v_2.x, 2) + pow(v_1.y - v_2.y, 2));
-    return l;
+    return Position::CalcDistance(v_1, v_2);
 }
 
 double BloodVessel::CalcAngle() {
@@ -501,6 +481,16 @@ void BloodVessel::InitBloodstreamLengthAngleAndVelocity(double velocity) {
     double length = CalcLength();
     m_bloodvesselLength = length < 0 ? 10000 : length;
     m_angle = CalcAngle();
+    if (m_bloodvesselLength <= 0)
+        throw runtime_error("Vessel " + to_string(m_bloodvesselID) +
+                            " has length 0");
+    {
+        Position a = GetStartPositionBloodVessel();
+        Position b = GetStopPositionBloodVessel();
+        m_direction = Position((b.x - a.x) / m_bloodvesselLength,
+                               (b.y - a.y) / m_bloodvesselLength,
+                               (b.z - a.z) / m_bloodvesselLength);
+    }
 
     if (velocity >= 0) {
         m_basevelocity = velocity;
@@ -516,12 +506,16 @@ void BloodVessel::InitBloodstreamLengthAngleAndVelocity(double velocity) {
         if (m_bloodvesselID == 2 || m_bloodvesselID == 58)
             m_basevelocity = 5; // duration of one cardiac cycle 0.8 seconds and
                                 // 4 cm distance.
-        // Set velocity, angle and position offset
+        // Set velocity and the stream offset perpendicular to the axis
+        Position n1, n2;
+        CalcStreamBasis(n1, n2);
         for (i = 0; i < m_numberOfStreams; i++) {
             m_bloodstreams[i]->SetVelocity(m_basevelocity);
-            m_bloodstreams[i]->SetAngle(m_angle,
-                                        stream_definition[i][1] * offset,
-                                        stream_definition[i][2] * offset);
+            double o1 = stream_definition[i][1] * offset;
+            double o2 = stream_definition[i][2] * offset;
+            m_bloodstreams[i]->SetOffset(Position(o1 * n1.x + o2 * n2.x,
+                                                  o1 * n1.y + o2 * n2.y,
+                                                  o1 * n1.z + o2 * n2.z));
         }
     }
 }

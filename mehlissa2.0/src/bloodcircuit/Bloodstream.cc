@@ -109,6 +109,12 @@ void Bloodstream::SetAngle(double angle, double offsetX, double offsetY) {
     }
 }
 
+void Bloodstream::SetOffset(Position offset) {
+    m_offset_x = offset.x;
+    m_offset_y = offset.y;
+    m_offset_z = offset.z;
+}
+
 void Bloodstream::SortStream(void) {
     m_nanobots.sort(particles::Particle::Compare);
 }

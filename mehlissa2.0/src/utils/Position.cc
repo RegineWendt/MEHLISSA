@@ -42,6 +42,6 @@ Position::Position(std::shared_ptr<Position> p) {
 Position::~Position() {}
 
 double Position::CalcDistance(Position a, Position b) {
-    return sqrt(pow(b.x - a.x, 2) + pow(b.y - a.y, 2) + pow(b.z - b.z, 2));
+    return sqrt(pow(b.x - a.x, 2) + pow(b.y - a.y, 2) + pow(b.z - a.z, 2));
 }
 } // namespace utils
