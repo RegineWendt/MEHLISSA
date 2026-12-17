@@ -473,12 +473,19 @@ GAP_FILLS = [
     # system); the internal jugular vein of the 4.0 set ends in the neck. The
     # sigmoid sinus continues as the internal jugular vein at the jugular foramen
     # (textbook anatomy); the fill stands for the jugular bulb and the upper IJV.
+    # "lateral_of": in the carotid sheath the IJV runs lateral to the internal
+    # carotid artery. If the straight fill comes closer to the ICA fill than the
+    # sum of both radii (lumina would overlap), it is routed through one waypoint
+    # placed lateral to the ICA at exactly that distance (ASSUMPTION: minimal
+    # separation, real distance not modelled).
     {"child": "right sigmoid sinus", "parent": "right internal jugular vein",
-     "child_end": "lowest", "parent_at": "highest_end"},
+     "child_end": "lowest", "parent_at": "highest_end",
+     "lateral_of": "right internal carotid artery"},
     # left dural sinuses: mirror images of the right ones (BP3D median plane
     # x = 0 mm, the rule BP3D uses for its own *M files), see brain_veins_lr
     {"child": "left sigmoid sinus", "parent": "left internal jugular vein",
-     "child_end": "lowest", "parent_at": "highest_end"},
+     "child_end": "lowest", "parent_at": "highest_end",
+     "lateral_of": "left internal carotid artery"},
     # Internal pudendal artery is missing in BP3D. The dorsal artery of the penis is
     # a terminal branch of the internal pudendal artery, which arises from the
     # anterior division of the internal iliac artery (textbook anatomy). The fill
@@ -539,12 +546,70 @@ def add_gap_fills(segments, element_names, fills=GAP_FILLS):
                                       tgt.diameter_cm, tgt.origin, tgt.circuit)
                 segments.append(Segment(tgt.sid, tgt.kind, q.copy(), tgt.end.copy(), tgt.bp3d_file,
                                         tgt.diameter_cm, tgt.origin, tgt.circuit))
-        seg = Segment(0, ref.kind, np.array(q, float), np.array(c, float), "", ref.diameter_cm,
-                      "gapfill", ref.circuit)
-        segments.append(seg)
-        seg.label = f"gap fill: {gf['parent']} -> {gf['child']}"
-        added.append({"fill": gf, "status": "added", "length_cm": round(seg.length, 2)})
+        pts = [np.array(q, float), np.array(c, float)]
+        info = {}
+        if gf.get("lateral_of"):
+            pts, info = _route_lateral(pts, segments, gf, ref.diameter_cm)
+        length = 0.0
+        for a, b in zip(pts[:-1], pts[1:]):
+            seg = Segment(0, ref.kind, a.copy(), b.copy(), "", ref.diameter_cm, "gapfill", ref.circuit)
+            seg.label = f"gap fill: {gf['parent']} -> {gf['child']}"
+            segments.append(seg)
+            length += seg.length
+        added.append({"fill": gf, "status": "added", "length_cm": round(length, 2), **info})
     return added
+
+
+def _seg_seg_distance(p1, q1, p2, q2, n=200):
+    """Minimum distance between two straight segments (sampled) and the points."""
+    t = np.linspace(0.0, 1.0, n)[:, None]
+    A = p1 + t * (q1 - p1)
+    B = p2 + t * (q2 - p2)
+    d = np.linalg.norm(A[:, None, :] - B[None, :, :], axis=2)
+    i, j = np.unravel_index(int(np.argmin(d)), d.shape)
+    return float(d[i, j]), A[i], B[j]
+
+
+def _route_lateral(pts, segments, gf, diameter_cm, n=81):
+    """Keep a vein gap fill out of the lumen of the artery gap fill named in
+    gf['lateral_of']. Where the straight fill comes closer to the artery than
+    the sum of both radii, its sample points are placed on a cylinder of that
+    radius around the artery; the direction around the artery turns from the
+    vein's own offset before the conflict, through the lateral side (x > 0 is
+    the left body side), to its offset after the conflict. Outside the conflict
+    the straight course is kept."""
+    art = [s for s in segments if s.origin == "gapfill"
+           and getattr(s, "label", "").endswith("-> " + gf["lateral_of"])]
+    if not art:
+        return pts, {"lateral_of": "artery fill not found"}
+    a = art[0]
+    sep = (np.nan_to_num(diameter_cm, nan=0.0) + np.nan_to_num(a.diameter_cm, nan=0.0)) / 2
+    d0_all = _seg_seg_distance(pts[0], pts[1], a.start, a.end)[0]
+    if d0_all >= sep:
+        return pts, {"min_distance_to_artery_cm": round(d0_all, 2)}
+    ab = a.end - a.start
+    u = ab / np.linalg.norm(ab)
+    perp = lambda v: v - np.dot(v, u) * u
+    unit = lambda v: v / np.linalg.norm(v) if np.linalg.norm(v) > 1e-9 else v
+    side = 1.0 if gf["child"].startswith("left") else -1.0
+    L = unit(perp(np.array([side, 0.0, 0.0])))
+    t = np.linspace(0.0, 1.0, n)
+    P = pts[0] + t[:, None] * (pts[1] - pts[0])
+    tt = np.clip((P - a.start) @ ab / (ab @ ab), 0.0, 1.0)
+    PA = a.start + tt[:, None] * ab
+    V = P - PA
+    bad = np.where(np.linalg.norm(V, axis=1) < sep)[0]
+    i0, i1 = int(bad[0]), int(bad[-1])
+    dA = unit(perp(V[i0 - 1])) if i0 > 0 else L
+    dB = unit(perp(V[i1 + 1])) if i1 < n - 1 else L
+    for k in range(i0, i1 + 1):
+        f = (k - i0 + 1) / (i1 - i0 + 2)
+        d = unit((1 - 2 * f) * dA + 2 * f * L) if f < 0.5 else unit((2 - 2 * f) * L + (2 * f - 1) * dB)
+        P[k] = PA[k] + d * sep
+    new = [pts[0], *[P[k] for k in range(i0, i1 + 1)], pts[1]]
+    d2 = min(_seg_seg_distance(p, q, a.start, a.end)[0] for p, q in zip(new[:-1], new[1:]))
+    return new, {"rerouted_lateral": True, "distance_before_cm": round(d0_all, 2),
+                 "min_distance_to_artery_cm": round(d2, 2), "required_cm": round(sep, 2)}
 
 
 def _closest_end(segments, files, kind=None, open_only=True, g=None):
@@ -1027,6 +1092,45 @@ def final_cleanup(model, decimals=2):
     return out
 
 
+def impute_small_diameters(model, min_cm=0.05):
+    """Diameters below min_cm (0.5 mm) come from tiny mesh fragments (e.g. 86
+    triangles, PCA fallback) and are not measurements of the vessel. Replace them
+    by the median diameter of the adjacent vessel segments (same kind, not
+    capillary) and mark the row as 'imputed' in the meta file."""
+    segs = model.segments
+    at = defaultdict(list)
+    for i, s in enumerate(segs):
+        for p in (s.start, s.end):
+            at[node_key(s, p)].append(i)
+    changed = []
+    for i, s in enumerate(segs):
+        if s.origin == "capillary" or not (np.isfinite(s.diameter_cm) and s.diameter_cm < min_cm):
+            continue
+        # walk outwards until neighbours with a usable diameter are found
+        seen, frontier, vals = {i}, [i], []
+        while frontier and not vals:
+            nxt = []
+            for k in frontier:
+                for p in (segs[k].start, segs[k].end):
+                    for j in at[node_key(segs[k], p)]:
+                        if j in seen or segs[j].origin == "capillary" or segs[j].kind != s.kind:
+                            continue
+                        seen.add(j)
+                        d = segs[j].diameter_cm
+                        if np.isfinite(d) and d >= min_cm:
+                            vals.append(d)
+                        else:
+                            nxt.append(j)
+            frontier = nxt
+        if vals:
+            changed.append({"file": s.bp3d_file, "from_cm": round(s.diameter_cm, 3),
+                            "to_cm": round(float(np.median(vals)), 3)})
+            s.diameter_cm = float(np.median(vals))
+            s.diameter_source = "imputed"
+    model.log.append({"step": "diameter-imputation", "min_cm": min_cm, "changed": changed})
+    return model
+
+
 def write_bvs_csv(segments, path, decimals=2):
     """Write the model in the format of mehlissa2.0/data/95_vasculature.csv:
     ID,Kind,x_start,y_start,z_start,x_end,y_end,z_end,0,   (cm, trailing comma)
@@ -1042,11 +1146,13 @@ def write_bvs_csv(segments, path, decimals=2):
     with open(meta, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["ID", "Kind", "origin", "circuit", "bp3d_file", "input_id", "diameter_cm",
-                    "length_cm", "label"])
+                    "length_cm", "label", "diameter_source"])
         for i, s in enumerate(segments, 1):
             w.writerow([i, s.kind, s.origin, s.circuit, s.bp3d_file, s.sid or "",
                         "" if np.isnan(s.diameter_cm) else round(s.diameter_cm, 2),
-                        round(s.length, 2), getattr(s, "label", "")])
+                        round(s.length, 2), getattr(s, "label", ""),
+                        getattr(s, "diameter_source", "") or
+                        ("measured" if s.origin == "bp3d" and not np.isnan(s.diameter_cm) else "")])
     return meta
 
 
@@ -1098,6 +1204,7 @@ def main():
         m4 = step4_local_transitions(m3, names)
         detail = {"transitions_by_region": m4.transitions}
     m4 = final_cleanup(m4)
+    m4 = impute_small_diameters(m4)
     check_closed(m4)
     out = {"input": before, "step1": after, "step2": metrics(m2.segments),
            "step3": s3, "step4": metrics(m4.segments), **detail, "log": m4.log}

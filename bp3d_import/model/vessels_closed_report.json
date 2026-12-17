@@ -50,8 +50,8 @@
     "length_total_m": 103.65
   },
   "step3": {
-    "segments": 4051,
-    "nodes": 3795,
+    "segments": 4078,
+    "nodes": 3822,
     "components": 3,
     "largest_component_nodes": 1851,
     "components_per_group": {
@@ -69,15 +69,15 @@
       "pulmonary artery": 4.42,
       "pulmonary vein": 3.87,
       "systemic artery": 44.01,
-      "systemic vein": 47.64
+      "systemic vein": 47.65
     },
     "length_total_m": 104.76
   },
   "step4": {
-    "segments": 5604,
-    "nodes": 4425,
+    "segments": 5628,
+    "nodes": 4449,
     "components": 1,
-    "largest_component_nodes": 4425,
+    "largest_component_nodes": 4449,
     "components_per_group": {
       "heart organ": 2,
       "portal vein": 1,
@@ -88,15 +88,15 @@
     },
     "open_ends": 0,
     "length_m": {
-      "capillary organ": 12.13,
+      "capillary organ": 12.12,
       "heart organ": 0.31,
       "portal vein": 4.5,
       "pulmonary artery": 4.42,
       "pulmonary vein": 3.87,
       "systemic artery": 44.01,
-      "systemic vein": 47.64
+      "systemic vein": 47.65
     },
-    "length_total_m": 116.89
+    "length_total_m": 116.88
   },
   "transitions_by_region": {
     "abdominal wall": {
@@ -129,7 +129,7 @@
     },
     "head/neck": {
       "n": 202,
-      "length_cm": 293.5
+      "length_cm": 292.6
     },
     "heart wall": {
       "n": 46,
@@ -830,20 +830,30 @@
             "child": "right sigmoid sinus",
             "parent": "right internal jugular vein",
             "child_end": "lowest",
-            "parent_at": "highest_end"
+            "parent_at": "highest_end",
+            "lateral_of": "right internal carotid artery"
           },
           "status": "added",
-          "length_cm": 12.1
+          "length_cm": 12.28,
+          "rerouted_lateral": true,
+          "distance_before_cm": 0.07,
+          "min_distance_to_artery_cm": 0.37,
+          "required_cm": 0.38
         },
         {
           "fill": {
             "child": "left sigmoid sinus",
             "parent": "left internal jugular vein",
             "child_end": "lowest",
-            "parent_at": "highest_end"
+            "parent_at": "highest_end",
+            "lateral_of": "left internal carotid artery"
           },
           "status": "added",
-          "length_cm": 12.19
+          "length_cm": 12.42,
+          "rerouted_lateral": true,
+          "distance_before_cm": 0.01,
+          "min_distance_to_artery_cm": 0.37,
+          "required_cm": 0.38
         },
         {
           "fill": {
@@ -892,8 +902,8 @@
       "capillary_transitions": 932,
       "companion": 71,
       "nearest_point": 861,
-      "split_segments": 501,
-      "length_cm_total": 1219.1,
+      "split_segments": 503,
+      "length_cm_total": 1218.2,
       "length_cm_median": 1.04,
       "length_cm_p90": 2.74,
       "length_cm_max": 6.4
@@ -904,11 +914,27 @@
       "duplicate": 9
     },
     {
+      "step": "diameter-imputation",
+      "min_cm": 0.05,
+      "changed": [
+        {
+          "file": "FJ1708M",
+          "from_cm": 0.03,
+          "to_cm": 0.1
+        },
+        {
+          "file": "FJ2712",
+          "from_cm": 0.04,
+          "to_cm": 0.1
+        }
+      ]
+    },
+    {
       "step": "4-check",
-      "nodes": 4425,
-      "edges": 5604,
+      "nodes": 4449,
+      "edges": 5628,
       "strongly_connected_components": 1,
-      "largest_scc_nodes": 4425,
+      "largest_scc_nodes": 4449,
       "nodes_outside_largest_scc": 0
     }
   ]

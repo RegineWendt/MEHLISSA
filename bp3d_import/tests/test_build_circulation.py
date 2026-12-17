@@ -260,3 +260,24 @@ def test_snap_keeps_crossing_vessels_apart_but_joins_branch_ends():
     assert tuple(ends[4]["start"]) == node_a         # branch end joins parent
     fused = snap_endpoints(segs(), 0.8, mode="all")
     assert tuple(fused[2]["end"]) == tuple(fused[0]["end"])  # old behaviour
+
+
+def test_tiny_diameter_is_imputed_from_neighbour():
+    a = seg(1, bc.ARTERY, [0, 0, 0], [1, 0, 0], "FJa")
+    b = seg(2, bc.ARTERY, [1, 0, 0], [2, 0, 0], "FJb")
+    b.diameter_cm = 0.03
+    m = bc.impute_small_diameters(bc.Model(segments=[a, b]))
+    assert abs(b.diameter_cm - 0.3) < 1e-9 and b.diameter_source == "imputed"
+    assert m.log[-1]["changed"][0]["file"] == "FJb"
+
+
+def test_vein_fill_is_routed_lateral_of_artery_fill():
+    # artery fill along y at x=0; the straight vein fill would cross it
+    art = seg(0, bc.ARTERY, [0, 0, 0], [0, 10, 0], "")
+    art.origin, art.label, art.diameter_cm = "gapfill", "gap fill: x -> left internal carotid artery", 0.5
+    pts = [np.array([-1.0, 0, 0.2]), np.array([1.0, 10, 0.1])]
+    gf = {"child": "left sigmoid sinus", "lateral_of": "left internal carotid artery"}
+    new, info = bc._route_lateral(pts, [art], gf, 1.0)
+    assert len(new) > 2 and info["rerouted_lateral"]
+    assert max(p[0] for p in new[1:-1]) > 0.7    # goes around on the left (+x) side
+    assert info["min_distance_to_artery_cm"] >= 0.75 * 0.85
