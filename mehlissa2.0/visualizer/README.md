@@ -16,6 +16,16 @@ on start, as in BVS-Vis.
 `index.html?model=bp3d` (or `old95`, `bvs94`) selects the vessel model at
 start. A particle file written by `tools/bvsvis_export.py` selects it by itself.
 
+## Example runs
+
+`examples/` holds one run per model (1000 particles, 120 s, seed 1,
+injection into the aorta ascendens, `--fixSkip 1`, configs
+`transport_bp3d_hybrid_d3.cfg` and `transport_old95.cfg` as of
+2026-12-17, reduced with `tools/bvsvis_export.py`). They only illustrate
+the visualizer; the transport parameters are still being calibrated.
+Load them with "Change File"; with a web server the BP3D example is
+loaded on start.
+
 ## Vessel models
 
 Presets in `models/*.js` are generated from the model CSVs:

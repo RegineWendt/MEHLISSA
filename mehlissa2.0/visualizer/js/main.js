@@ -172,25 +172,34 @@ $(document).ready(function () {
         return model;
     }
 
-    // Check for a Data File and load it if it is there and not local
+    // With a web server: load csv/csvNano.csv if present (as in BVS-Vis),
+    // otherwise the BP3D example run. Not possible from file://.
     function preloadFileIfAvailable(){
-        if (!window.location.href.startsWith("file://")) {
+        if (window.location.href.startsWith("file://")) {
+            return;
+        }
+        const candidates = ["csv/csvNano.csv", "examples/bp3d_1000p_120s.csv"];
+        (function tryNext(i) {
+            if (i >= candidates.length) {
+                return;
+            }
+            let url = candidates[i];
             $.ajax({
-                url: "csv/csvNano.csv",
+                url: url,
                 type: 'HEAD',
                 async: true,
                 error: function () {
-                    console.log('The file does not exist');
+                    tryNext(i + 1);
                 },
                 success: function () {
                     csvLoader.isParsingDone = false;
-                    csvLoader.loadcsv('csv/csvNano.csv', function (results) {
+                    csvLoader.loadcsv(url, function (results) {
                         datamodel.loadData(results)
                     }, csvLoader);
-                    document.querySelector('.file-info').innerHTML = "<a href=\"csv/csvNano.csv\">csvNano.csv</a>";
+                    document.querySelector('.file-info').innerHTML = "<a href=\"" + url + "\">" + url.split("/").pop() + "</a>";
                 }
             });
-        }
+        })(0);
     }
 
     // Set up all slider default values and event listener for sliders
