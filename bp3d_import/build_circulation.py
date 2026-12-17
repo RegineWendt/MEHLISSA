@@ -742,23 +742,36 @@ def step4_hubs(model, element_names):
 GUT_REGIONS = {"intestine", "stomach", "spleen", "pancreas"}
 
 
-def step4_local_transitions(model, element_names):
+# Companion rule (decided with R. Wendt, 17.12.2026): deep veins accompany the
+# arteries of the same name and drain the same territory (venae comitantes;
+# Gray's Anatomy, "The Veins"). Exceptions named there and not used here:
+# pulmonary veins (run between the segments, not with the arteries) and the
+# veins and dural sinuses of the brain (independent course).
+COMPANION_MAX_CM = 5.0
+NO_COMPANION_WORDS = ("cerebral", "cerebellar", "sinus", "emissary", "diploic", "anastomotic",
+                      "pulmonary", "segmental", "lingular")
+
+
+def _sided_names(names, word):
+    """'left radial artery' -> {'left radial'} for word='artery'."""
+    return {n[: -len(word) - 1] for n in names
+            if n.startswith(("left ", "right ")) and n.endswith(" " + word)}
+
+
+def step4_local_transitions(model, element_names, companion_max_cm=COMPANION_MAX_CM):
     """Close the circulation with local capillary transitions (Kind 2).
 
-    Decided with R. Wendt (16.12.2026) instead of one hub per region: every
-    arterial end gets one short Kind-2 segment to the nearest node of the venous
-    tree it drains into, and every venous start gets one from the nearest node
-    of the arterial tree that feeds it:
-      pulmonary artery end   -> pulmonary vein
-      gut artery end         -> portal vein (gut regions, see GUT_REGIONS)
-      other systemic artery  -> systemic vein
+    Every arterial end gets one Kind-2 segment to the venous tree it drains
+    into, every venous start one from the arterial tree that feeds it:
+      pulmonary artery end    -> pulmonary vein
+      gut artery end          -> portal vein (GUT_REGIONS)
+      other systemic artery   -> systemic vein
       intrahepatic portal end -> hepatic vein (liver sinusoids)
-    and the reverse for venous starts (hepatic vein start <- intrahepatic portal
-    node). ASSUMPTION: the nearest node stands for the local capillary bed; the
-    geometric length of these segments is not a vessel length. The region of
-    each transition is kept as a label for grouping (comparison with the old
-    model's organ segments)."""
-    from scipy.spatial import cKDTree
+    Target: the companion vessel of the same name and side if it is in the
+    data and within companion_max_cm (see COMPANION rule above), otherwise the
+    closest point on any vessel of the target tree. A target point inside a
+    segment splits that segment. ASSUMPTION: the target point stands for the
+    local capillary bed; the length of the transition is not a vessel length."""
     segs = model.segments
     G = nx.MultiDiGraph()
     files_at = defaultdict(set)
@@ -769,68 +782,114 @@ def step4_local_transitions(model, element_names):
             files_at[a].add(s.bp3d_file); files_at[b].add(s.bp3d_file)
     names_at = lambda n: [x for f in files_at[n] for x in element_names.get(f, [])]
     hep = getattr(model, "intrahepatic_nodes", set())
-    nodes = [n for n in G if n[0] != ORGAN]
-    hepatic_vein = lambda n: n[0] == VEIN and n[1] == "systemic" and \
-        any("hepatic vein" in x and "portal" not in x for x in names_at(n))
+    fnames = lambda s: element_names.get(s.bp3d_file, [])
+    is_hep_vein = lambda s: s.kind == VEIN and s.circuit == "systemic" and \
+        any(("hepatic vein" in x or "hepatovenous" in x) and "portal" not in x for x in fnames(s))
+    vessel = [i for i, s in enumerate(segs) if s.keys is None and s.kind in (ARTERY, VEIN)]
     pools = {
-        "sys_v": [n for n in nodes if n[0] == VEIN and n[1] == "systemic"],
-        "pul_v": [n for n in nodes if n[0] == VEIN and n[1] == "pulmonary"],
-        "por_v": [n for n in nodes if n[0] == VEIN and n[1] == "portal" and n not in hep],
-        "hep_v": [n for n in nodes if hepatic_vein(n)],
-        "sys_a": [n for n in nodes if n[0] == ARTERY and n[1] == "systemic"],
-        "pul_a": [n for n in nodes if n[0] == ARTERY and n[1] == "pulmonary"],
-        "hep_p": [n for n in nodes if n in hep],
+        "sys_v": [i for i in vessel if segs[i].kind == VEIN and segs[i].circuit == "systemic"],
+        "pul_v": [i for i in vessel if segs[i].kind == VEIN and segs[i].circuit == "pulmonary"],
+        "por_v": [i for i in vessel if segs[i].kind == VEIN and segs[i].circuit == "portal"
+                  and not all(k in hep for k in seg_keys(segs[i]))],
+        "hep_v": [i for i in vessel if is_hep_vein(segs[i])],
+        "sys_a": [i for i in vessel if segs[i].kind == ARTERY and segs[i].circuit == "systemic"],
+        "pul_a": [i for i in vessel if segs[i].kind == ARTERY and segs[i].circuit == "pulmonary"],
+        "hep_p": [i for i in vessel if all(k in hep for k in seg_keys(segs[i]))],
     }
-    trees = {k: (v, cKDTree([n[2:5] for n in v])) for k, v in pools.items() if v}
+    pools = {k: v for k, v in pools.items() if v}
 
-    def nearest(pool, n):
-        pts, t = trees[pool]
-        d, i = t.query(n[2:5])
-        return pts[i], float(d)
+    def closest(idx, p):
+        A = np.array([segs[i].start for i in idx]); B = np.array([segs[i].end for i in idx])
+        d, t, q = _closest_on_segments(np.asarray(p, float), A, B)
+        k = int(np.argmin(d))
+        return idx[k], float(t[k]), q[k], float(d[k])
 
-    def add(a, b, reg):
+    plans = []       # (end node, direction, pool seg idx, t, q, region, rule)
+    for n in [n for n in G if n[0] in (ARTERY, VEIN)]:
+        reg = region_of(n, names_at(n))
+        nms = names_at(n)
+        for direction in ("out", "in"):
+            if direction == "out" and G.out_degree(n) != 0:
+                continue
+            if direction == "in" and G.in_degree(n) != 0:
+                continue
+            if direction == "out":
+                if n[0] == ARTERY:
+                    pool = "pul_v" if n[1] == "pulmonary" else ("por_v" if reg in GUT_REGIONS else "sys_v")
+                    own, other = "artery", "vein"
+                elif n in hep:
+                    pool, own, other = ("hep_v" if "hep_v" in pools else "sys_v"), None, None
+                else:
+                    continue
+            else:
+                if n[0] != VEIN:
+                    continue
+                hv = any(("hepatic vein" in x or "hepatovenous" in x) and "portal" not in x
+                         for x in nms) and n[1] == "systemic"
+                pool = "pul_a" if n[1] == "pulmonary" else ("hep_p" if hv and "hep_p" in pools else "sys_a")
+                own, other = "vein", "artery"
+            rule = "nearest"
+            target = None
+            if own and not any(w in x for x in nms for w in NO_COMPANION_WORDS):
+                want = {f"{st} {other}" for st in _sided_names(nms, own)}
+                comp = [i for i in pools[pool] if want & set(fnames(segs[i]))
+                        and not any(w in x for x in fnames(segs[i]) for w in NO_COMPANION_WORDS)]
+                if comp:
+                    c = closest(comp, n[2:5])
+                    if c[3] <= companion_max_cm:
+                        target, rule = c, "companion"
+            if target is None:
+                target = closest(pools[pool], n[2:5])
+            plans.append((n, direction, *target[:3], reg, rule))
+
+    # split target segments at interior target points, then add transitions
+    END_EPS = 0.05
+    cuts = defaultdict(list)
+    orig = {i: (segs[i].start.copy(), segs[i].end.copy()) for _, _, i, *_ in plans}
+    for n, direction, i, t, q, reg, rule in plans:
+        s = segs[i]
+        if np.linalg.norm(q - s.start) > END_EPS and np.linalg.norm(q - s.end) > END_EPS:
+            cuts[i].append(t)
+    for i, ts in cuts.items():
+        s = segs[i]
+        pts = [s.start] + [s.start + t * (s.end - s.start) for t in sorted(set(ts))] + [s.end]
+        pieces = [Segment(s.sid, s.kind, a.copy(), b.copy(), s.bp3d_file, s.diameter_cm, s.origin, s.circuit)
+                  for a, b in zip(pts[:-1], pts[1:])]
+        for pc in pieces:
+            if hasattr(s, "label"):
+                pc.label = s.label
+        segs[i] = pieces[0]
+        segs.extend(pieces[1:])
+
+    made = []
+    for n, direction, i, t, q, reg, rule in plans:
+        ref = segs[i]
+        s0, s1 = orig[i]
+        if np.linalg.norm(q - s0) <= END_EPS:
+            q = s0
+        elif np.linalg.norm(q - s1) <= END_EPS:
+            q = s1
+        tk = node_key(ref, q)
+        a, b = (n, tk) if direction == "out" else (tk, n)
         sg = Segment(0, ORGAN, np.array(a[2:5], float), np.array(b[2:5], float), "",
                      float("nan"), "capillary", "capillary", keys=(a, b))
-        sg.label = f"capillary transition: {reg}"; sg.region = reg
-        segs.append(sg)
-        return sg
+        sg.label = f"capillary transition ({rule}): {reg}"; sg.region = reg; sg.rule = rule
+        segs.append(sg); made.append(sg)
 
-    made, skipped = [], []
-    for n in nodes:
-        reg = region_of(n, names_at(n))
-        if G.out_degree(n) == 0:
-            if n[0] == ARTERY:
-                pool = "pul_v" if n[1] == "pulmonary" else ("por_v" if reg in GUT_REGIONS else "sys_v")
-            elif n[0] == VEIN and n in hep:
-                pool = "hep_v" if "hep_v" in trees else "sys_v"
-            else:
-                skipped.append(("sink", n)); continue
-            t, d = nearest(pool, n)
-            made.append(add(n, t, reg))
-        if G.in_degree(n) == 0:
-            if n[0] != VEIN:
-                skipped.append(("source", n)); continue
-            if n[1] == "pulmonary":
-                pool = "pul_a"
-            elif hepatic_vein(n) and "hep_p" in trees:
-                pool = "hep_p"
-            else:
-                pool = "sys_a"
-            t, d = nearest(pool, n)
-            made.append(add(t, n, reg))
     L = np.array([s.length for s in made]) if made else np.zeros(1)
     by_reg = defaultdict(lambda: [0, 0.0])
     for s in made:
         by_reg[s.region][0] += 1; by_reg[s.region][1] += s.length
     model.transitions = {r: {"n": v[0], "length_cm": round(v[1], 1)} for r, v in sorted(by_reg.items())}
     model.log.append({"step": 4, "capillary_transitions": len(made),
+                      "companion": sum(s.rule == "companion" for s in made),
+                      "nearest_point": sum(s.rule == "nearest" for s in made),
+                      "split_segments": len(cuts),
                       "length_cm_total": round(float(L.sum()), 1),
                       "length_cm_median": round(float(np.median(L)), 2),
                       "length_cm_p90": round(float(np.percentile(L, 90)), 2),
-                      "length_cm_max": round(float(L.max()), 1),
-                      "skipped_ends": [(k, n[:5]) for k, n in skipped]})
+                      "length_cm_max": round(float(L.max()), 1)})
     return model
-
 
 def check_closed(model):
     """Strong connectivity of the directed graph: in a closed circulation every

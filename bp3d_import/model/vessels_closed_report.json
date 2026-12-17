@@ -74,10 +74,10 @@
     "length_total_m": 93.93
   },
   "step4": {
-    "segments": 4348,
-    "nodes": 3418,
+    "segments": 4836,
+    "nodes": 3905,
     "components": 1,
-    "largest_component_nodes": 3418,
+    "largest_component_nodes": 3905,
     "components_per_group": {
       "heart organ": 2,
       "portal vein": 1,
@@ -88,7 +88,7 @@
     },
     "open_ends": 0,
     "length_m": {
-      "capillary organ": 11.88,
+      "capillary organ": 10.63,
       "heart organ": 0.3,
       "portal vein": 4.66,
       "pulmonary artery": 4.54,
@@ -96,100 +96,100 @@
       "systemic artery": 41.74,
       "systemic vein": 38.75
     },
-    "length_total_m": 105.81
+    "length_total_m": 104.57
   },
   "transitions_by_region": {
     "abdominal wall": {
       "n": 47,
-      "length_cm": 83.7
+      "length_cm": 69.7
     },
     "foot L": {
       "n": 17,
-      "length_cm": 28.4
+      "length_cm": 26.6
     },
     "foot R": {
       "n": 20,
-      "length_cm": 31.8
+      "length_cm": 29.9
     },
     "forearm L": {
       "n": 6,
-      "length_cm": 7.1
+      "length_cm": 4.2
     },
     "forearm R": {
       "n": 8,
-      "length_cm": 8.3
+      "length_cm": 5.6
     },
     "hand L": {
       "n": 19,
-      "length_cm": 13.7
+      "length_cm": 13.5
     },
     "hand R": {
       "n": 22,
-      "length_cm": 12.0
+      "length_cm": 12.9
     },
     "head/neck": {
       "n": 145,
-      "length_cm": 265.4
+      "length_cm": 237.8
     },
     "heart wall": {
       "n": 48,
-      "length_cm": 38.7
+      "length_cm": 29.5
     },
     "intestine": {
       "n": 24,
-      "length_cm": 17.5
+      "length_cm": 14.7
     },
     "kidney L": {
       "n": 13,
-      "length_cm": 13.4
+      "length_cm": 15.9
     },
     "kidney R": {
       "n": 16,
-      "length_cm": 15.4
+      "length_cm": 18.7
     },
     "liver": {
       "n": 65,
-      "length_cm": 106.7
+      "length_cm": 90.5
     },
     "lung": {
       "n": 158,
-      "length_cm": 261.6
+      "length_cm": 244.0
     },
     "pancreas": {
       "n": 6,
-      "length_cm": 5.1
+      "length_cm": 3.8
     },
     "pelvis": {
       "n": 31,
-      "length_cm": 77.3
+      "length_cm": 73.3
     },
     "spleen": {
       "n": 10,
-      "length_cm": 7.3
+      "length_cm": 10.8
     },
     "stomach": {
       "n": 8,
-      "length_cm": 8.2
+      "length_cm": 8.3
     },
     "thigh/knee L": {
       "n": 15,
-      "length_cm": 26.8
+      "length_cm": 21.7
     },
     "thigh/knee R": {
       "n": 14,
-      "length_cm": 24.1
+      "length_cm": 18.8
     },
     "thorax wall": {
       "n": 53,
-      "length_cm": 113.8
+      "length_cm": 99.2
     },
     "upper arm L": {
       "n": 6,
-      "length_cm": 9.4
+      "length_cm": 6.0
     },
     "upper arm R": {
       "n": 7,
-      "length_cm": 12.4
+      "length_cm": 7.5
     }
   },
   "log": [
@@ -359,18 +359,20 @@
     {
       "step": 4,
       "capillary_transitions": 758,
-      "length_cm_total": 1187.9,
-      "length_cm_median": 1.34,
-      "length_cm_p90": 2.89,
-      "length_cm_max": 8.6,
-      "skipped_ends": []
+      "companion": 61,
+      "nearest_point": 697,
+      "split_segments": 400,
+      "length_cm_total": 1063.2,
+      "length_cm_median": 1.13,
+      "length_cm_p90": 2.81,
+      "length_cm_max": 8.6
     },
     {
       "step": "4-check",
-      "nodes": 3418,
-      "edges": 4264,
+      "nodes": 3905,
+      "edges": 4822,
       "strongly_connected_components": 1,
-      "largest_scc_nodes": 3418,
+      "largest_scc_nodes": 3905,
       "nodes_outside_largest_scc": 0
     }
   ]
