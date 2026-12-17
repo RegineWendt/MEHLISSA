@@ -96,6 +96,10 @@ def classify(name):
         return "vein"
     if a and v:
         return "ambiguous"
+    if "arteries" in name:
+        # plural name = several vessels in one mesh (e.g. "posterior intercostal
+        # arteries"); the PCA centre line is not usable -> reported and skipped
+        return "set"
     return None
 
 
@@ -304,7 +308,8 @@ def main():
 
     cls = [classify(names.get(f, "")) for f in files]
     print(f"{len(files)} OBJ-Dateien, davon Arterien: {cls.count('artery')}, "
-          f"Venen: {cls.count('vein')}, mehrdeutig (uebersprungen): {cls.count('ambiguous')}")
+          f"Venen: {cls.count('vein')}, mehrdeutig (uebersprungen): {cls.count('ambiguous')}, "
+          f"Mehrzahl-Meshes (uebersprungen): {cls.count('set')}")
     segments, report = [], []
     for fid, path in sorted(files.items()):
         kind = classify(names.get(fid, ""))
@@ -316,6 +321,9 @@ def main():
         row = [fid, kind, nm, *np.round(cen, 1)]
         if kind == "ambiguous":
             report.append(row + ["uebersprungen: mehrdeutiger Name"])
+            continue
+        if kind == "set":
+            report.append(row + ["uebersprungen: Mehrzahl, mehrere Gefaesse in einem Mesh"])
             continue
         if len(mesh.vertices) < 10:
             report.append(row + ["uebersprungen: Mesh zu klein"])
