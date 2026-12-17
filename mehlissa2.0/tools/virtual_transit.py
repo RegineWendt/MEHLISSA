@@ -43,6 +43,7 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "bp3d_import"))
 import make_kind2_times as k2  # noqa: E402
+import make_transit_times as mtt  # noqa: E402
 
 STREAM_FACTORS = [1.00] + [0.99] * 8 + [0.86] * 12
 
@@ -109,6 +110,9 @@ class Network:
                     acc += p[w]
                     c.append(acc)
                 self.cum[v] = (nx, c)
+        self.etimes = None
+        self.model = None
+        self.transitions_csv = rel(cfg["transitionsFile"])
         self.pred = defaultdict(list)
         for v, nx in self.succ.items():
             for w in nx:
@@ -121,14 +125,27 @@ class Network:
         """Most upstream segments of a vessel (no predecessor in the set)."""
         return sorted(v for v in ids if not any(p in ids for p in self.pred[v]))
 
+    def use_law(self, law):
+        """Explicit vessel times and transitions from a velocity law
+        (make_transit_times.VelocityLaw) instead of the type constants."""
+        self.model = mtt.Model(self.vessel_csv, self.meta_csv,
+                               self.transitions_csv, sorted(self.heart),
+                               self.left)
+        self.model.law = law
+        self.etimes = self.model.explicit_times()
+
     def kind2_parts(self, gamma, alpha, d_c):
         """lam-free time part S_v (lam = 1, t_cap = 0) of every transition."""
+        if self.model is not None:
+            return self.model.kind2_parts(gamma, alpha, d_c)
         rows = k2.times(self.geo, gamma, alpha, 1.0, d_c, 0.0)
         return {r["id"]: r["transit_time_s"] for r in rows}
 
     def explicit_time(self, v):
         if v in self.heart:
             return self.heart_time
+        if self.etimes is not None:
+            return self.etimes.get(v, 0.0)
         k = self.kinds[v]
         if k == 2:
             return 0.0
@@ -222,10 +239,20 @@ def main(argv=None):
     ap.add_argument("-n", type=int, default=20000, help="particles per organ")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("-o", "--output", help="JSON with all results")
+    ap.add_argument("--velocity", choices=["type", "literature"],
+                    default="literature",
+                    help="type = MEHLISSA constants 10/3.7 cm/s")
+    ap.add_argument("--v-art", type=float, default=14.0)
+    ap.add_argument("--v-ven", type=float, default=23.0)
+    ap.add_argument("--v-cap", type=float, default=0.15)
+    ap.add_argument("--d-cap", type=float, default=0.001)
     a = ap.parse_args(argv)
     net = Network(a.config)
     results = []
     for gamma in a.gamma:
+        if a.velocity == "literature":
+            net.use_law(mtt.VelocityLaw(a.v_art, a.v_ven, a.v_cap, a.d_cap,
+                                        gamma))
         for alpha in a.alpha:
             parts = net.kind2_parts(gamma, alpha, a.d_c)
             for organ, m in MEASURED.items():

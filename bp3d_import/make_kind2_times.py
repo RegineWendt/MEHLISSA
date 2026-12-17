@@ -62,6 +62,24 @@ def side_time(d0, v0, gamma, alpha, lam, d_c):
     return pre * (d1 ** e - d_c ** e) / e
 
 
+def side_time_law(d0, vel, gamma, alpha, lam, d_c, steps=400):
+    """Like side_time, but with a velocity law vel(d) (cm/s) instead of the
+    Murray scaling anchored at d0: numerical integration over the
+    generations between d1 = d0 * 2^(-1/gamma) and d_c (log-spaced)."""
+    d1 = d0 * 2 ** (-1.0 / gamma)
+    if d1 <= d_c:
+        return 0.0
+    a, b = math.log(d_c), math.log(d1)
+    h = (b - a) / steps
+    total = 0.0
+    for i in range(steps + 1):
+        d = math.exp(a + i * h)
+        w = 0.5 if i in (0, steps) else 1.0
+        # generations per d ln d: gamma / ln 2; time per generation L/v
+        total += w * lam * d ** alpha / vel(d)
+    return gamma / math.log(2.0) * total * h
+
+
 def read(vessel_csv, meta_csv):
     kinds, starts, ends = {}, {}, {}
     for row in csv.reader(open(vessel_csv)):

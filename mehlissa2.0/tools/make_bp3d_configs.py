@@ -15,6 +15,12 @@ MODEL = os.path.join(HERE, "..", "..", "bp3d_import", "model")
 CONFIGS = os.path.join(HERE, "..", "configs")
 
 VARIANTS = {
+    "icrp89_d3": ("vessels_closed_transitions_icrp89_d3.csv",
+                  "transitions hybrid: ICRP 89 organ flow shares, "
+                  "d^3 within groups"),
+    "icrp89_d2": ("vessels_closed_transitions_icrp89_d2.csv",
+                  "transitions hybrid: ICRP 89 organ flow shares, "
+                  "d^2 within groups"),
     "d3": ("vessels_closed_transitions_d3.csv", "transitions d^3"),
     "d2": ("vessels_closed_transitions_d2.csv", "transitions d^2"),
     "hybrid_d3": ("vessels_closed_transitions_hybrid_d3.csv",

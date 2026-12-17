@@ -37,6 +37,29 @@ import make_transitions as mt
 CARDIAC_OUTPUT_ML_S = 6.5 * 1000 / 60      # ICRP 89, adult male
 
 
+class VelocityLaw:
+    """Mean velocity as a function of diameter (literature mode).
+
+    Large vessels (d >= d_k): constant V (time-averaged mean velocity from
+    measurements, separate for arteries and veins; Sherman 1981: Murray's
+    law does not hold for the largest vessels). Below d_k the symmetric
+    Murray tree gives v = V (d / d_k)^(gamma - 2). d_k is chosen so that the
+    velocity at the capillary diameter d_cap equals the measured capillary
+    red cell velocity v_cap:
+        d_k = d_cap (V / v_cap)^(1 / (gamma - 2)).
+    """
+
+    def __init__(self, v_art, v_ven, v_cap, d_cap, gamma):
+        self.V = {0: v_art, 1: v_ven}
+        self.gamma = gamma
+        self.d_k = {k: d_cap * (V / v_cap) ** (1.0 / (gamma - 2.0))
+                    for k, V in self.V.items()}
+
+    def __call__(self, d, kind):
+        V, dk = self.V[kind], self.d_k[kind]
+        return V if d >= dk else V * (d / dk) ** (self.gamma - 2.0)
+
+
 def read_prob(path, succ):
     p = defaultdict(dict)
     for r in csv.DictReader(open(path)):
@@ -87,8 +110,12 @@ class Model:
                 out[v] = max(nxt) if nxt else None
         return out
 
+    law = None      # VelocityLaw; None = continuity Q / A
+
     def velocity(self, v):
         d = self.diam[v]
+        if self.law is not None:
+            return self.law(d, self.kinds[v])
         return self.flow[v] / (math.pi * d * d / 4)
 
     def explicit_times(self):
@@ -99,6 +126,13 @@ class Model:
         out = {}
         for v, g in self.geo.items():
             d_in, d_out = k2.entry_exit(g)
+            if self.law is not None:
+                fin = lambda d, k=g["k_in"]: self.law(d, k)
+                fout = lambda d, k=g["k_out"]: self.law(d, k)
+                out[v] = (k2.side_time_law(d_in, fin, gamma, alpha, 1.0, d_c)
+                          + k2.side_time_law(d_out, fout, gamma, alpha, 1.0,
+                                             d_c))
+                continue
             q = self.flow[v]
             v_in = q / (math.pi * d_in ** 2 / 4)
             v_out = q / (math.pi * d_out ** 2 / 4)
@@ -122,9 +156,21 @@ def main(argv=None):
     ap.add_argument("--d-c", type=float, default=0.001)
     ap.add_argument("--t-cap", type=float, default=1.0)
     ap.add_argument("--t-cap-lung", type=float, default=None)
+    ap.add_argument("--velocity", choices=["literature", "continuity"],
+                    default="literature")
+    ap.add_argument("--v-art", type=float, default=14.0,
+                    help="large arteries, cm/s (literature median)")
+    ap.add_argument("--v-ven", type=float, default=23.0,
+                    help="large veins, cm/s (literature median)")
+    ap.add_argument("--v-cap", type=float, default=0.15,
+                    help="capillary red cell velocity, cm/s")
+    ap.add_argument("--d-cap", type=float, default=0.001,
+                    help="capillary diameter for v-cap, cm")
     a = ap.parse_args(argv)
     m = Model(a.vessels, a.meta, a.transitions,
               [int(x) for x in a.heart.split(",")], a.left)
+    if a.velocity == "literature":
+        m.law = VelocityLaw(a.v_art, a.v_ven, a.v_cap, a.d_cap, a.gamma)
     rows = []
     for v, t in m.explicit_times().items():
         rows.append(dict(id=v, transit_time_s=t, kind=m.kinds[v],
