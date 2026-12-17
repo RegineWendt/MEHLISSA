@@ -29,7 +29,9 @@ Printer::Printer(int particleMode) {
 
 Printer::Printer(int particleMode, string simFile, string gwFile) {
     particlePrintMode = particleMode;
-    output.open(simFile, ios::out | ios::trunc);
+    // simFile "none" switches the per-particle output off (large runs)
+    if (simFile != "none")
+        output.open(simFile, ios::out | ios::trunc);
     gwOutput.open(gwFile, ios::out | ios::trunc);
 }
 
@@ -50,6 +52,8 @@ void Printer::PrintGateway(int vesselID, int cancerCellNumber,
 }
 
 void Printer::PrintParticle(shared_ptr<Particle> n, int vesselID) {
+    if (!output.is_open())
+        return;
     int id = n->GetParticleID();
     double x = n->GetPosition().x;
     double y = n->GetPosition().y;
@@ -94,6 +98,8 @@ void Printer::PrintParticle(shared_ptr<Particle> n, int vesselID) {
 }
 
 void Printer::PrintParticles(list<shared_ptr<Particle>> nbl, int vesselID) {
+    if (!output.is_open())
+        return;
     for (const shared_ptr<Particle> bot : nbl)
         PrintParticle(bot, vesselID);
 }

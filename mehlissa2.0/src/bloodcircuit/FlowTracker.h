@@ -53,6 +53,7 @@ private:
     static std::set<int> heart;
     static std::map<int, ParticleState> particles;
     static std::map<int, long> entries;
+    static std::map<int, double> firstEntry; // time of the first entry
     static std::ofstream halfCircuits;
     static std::string entriesPath;
 };

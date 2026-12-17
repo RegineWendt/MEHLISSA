@@ -9,6 +9,7 @@ int FlowTracker::rightHeart = 0;
 std::set<int> FlowTracker::heart;
 std::map<int, FlowTracker::ParticleState> FlowTracker::particles;
 std::map<int, long> FlowTracker::entries;
+std::map<int, double> FlowTracker::firstEntry;
 std::ofstream FlowTracker::halfCircuits;
 std::string FlowTracker::entriesPath;
 
@@ -32,7 +33,8 @@ void FlowTracker::Enter(int particleID, int vesselID, bool isKind2,
                         double t) {
     if (!enabled)
         return;
-    entries[vesselID]++;
+    if (entries[vesselID]++ == 0)
+        firstEntry[vesselID] = t;
     ParticleState &s = particles[particleID];
     if (vesselID == leftHeart || vesselID == rightHeart) {
         // a half circuit ends at the other pump; the first pump entry of a
@@ -61,9 +63,9 @@ void FlowTracker::Finish() {
         return;
     halfCircuits.close();
     std::ofstream out(entriesPath, std::ios::out | std::ios::trunc);
-    out << "vessel,entries\n";
+    out << "vessel,entries,first_entry\n";
     for (auto &[id, n] : entries)
-        out << id << "," << n << "\n";
+        out << id << "," << n << "," << firstEntry[id] << "\n";
     enabled = false;
 }
 

@@ -1,0 +1,4 @@
+date: 2026-12-17T13:19:13Z
+commit: 2b038454a8ecb9d222d2ad45a7cfd0f00899ae0a
+seeds: 1..10, particles: 1000, duration: 1800 s
+models: old95 bp3d_hybrid_d3 bp3d_hybrid_d2
