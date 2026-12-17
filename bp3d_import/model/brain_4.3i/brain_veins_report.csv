@@ -1,9 +1,9 @@
 bp3d_file,klasse,name,x_cm,y_cm,z_cm,status
 FJ4654,vein,straight sinus,-1.2,31.1,-6.7,ok
-FJ4694,vein,superior cerebral vein,-5.5,34.6,-5.7,ok
-FJ4694M,vein,left superior cerebral vein,3.1,34.6,-5.7,ok
-FJ4696,vein,superior cerebral vein,-1.4,35.5,-5.4,ok
-FJ4697,vein,superior cerebral vein,-1.4,36.0,-5.0,ok
+FJ4694,vein,superior cerebral vein,-5.5,34.6,-5.7,ok (3 Aeste)
+FJ4694M,vein,left superior cerebral vein,3.1,34.6,-5.7,ok (3 Aeste)
+FJ4696,vein,superior cerebral vein,-1.4,35.5,-5.4,ok (18 Aeste)
+FJ4697,vein,superior cerebral vein,-1.4,36.0,-5.0,ok (8 Aeste)
 FJ4698,vein,right superior cerebellar vein,-5.4,29.0,-6.8,ok
 FJ4698M,vein,left superior cerebellar vein,3.0,29.0,-6.8,ok
 FJ4699,vein,right superior cerebellar vein,-4.2,29.2,-7.7,ok
@@ -12,9 +12,9 @@ FJ4700,vein,right superior cerebellar vein,-3.8,29.5,-6.8,ok
 FJ4700M,vein,left superior cerebellar vein,1.5,29.5,-6.8,ok
 FJ4705,vein,straight sinus,-1.3,29.7,-9.3,ok
 FJ4707,vein,anterior intercavernous sinus,-1.3,29.9,-0.9,ok
-FJ4714,vein,right inferior petrosal sinus,-1.3,28.2,-3.0,ok
-FJ4714M,vein,left inferior petrosal sinus,-1.1,28.2,-3.0,ok
-FJ4716,vein,inferior sagittal sinus,-1.3,34.3,-4.4,ok
+FJ4714,vein,right inferior petrosal sinus,-1.3,28.2,-3.0,ok (81 Aeste)
+FJ4714M,vein,left inferior petrosal sinus,-1.1,28.2,-3.0,ok (77 Aeste)
+FJ4716,vein,inferior sagittal sinus,-1.3,34.3,-4.4,ok (17 Aeste)
 FJ4979,vein,posterior intercavernous sinus,-1.3,29.9,-1.8,ok
 FJ4985,vein,right central retinal vein,-3.6,29.4,1.2,ok
 FJ4985M,vein,left central retinal vein,1.2,29.4,1.2,ok
@@ -28,22 +28,22 @@ FJ5000,vein,right nasofrontal vein,-3.2,31.5,5.5,ok
 FJ5000M,vein,left nasofrontal vein,0.9,31.5,5.5,ok
 FJ5001,vein,right parietal emissary vein,-2.9,38.6,-10.1,ok
 FJ5001M,vein,left parietal emissary vein,0.6,38.6,-10.1,ok
-FJ5002,vein,right mastoid emissary vein,-7.6,27.8,-5.7,ok
-FJ5002M,vein,left mastoid emissary vein,5.2,27.8,-5.7,ok
+FJ5002,vein,right mastoid emissary vein,-7.6,27.8,-5.7,ok (5 Aeste)
+FJ5002M,vein,left mastoid emissary vein,5.2,27.8,-5.7,ok (5 Aeste)
 FJ5005,vein,right sigmoid sinus,-6.3,27.9,-5.6,ok
 FJ5005M,vein,left sigmoid sinus,3.9,27.9,-5.6,ok
 FJ5010,vein,right cavernous sinus,-3.2,30.2,1.7,ok
 FJ5010M,vein,left cavernous sinus,0.8,30.2,1.7,ok
 FJ5064,vein,right cavernous sinus,-2.9,29.3,-1.6,ok
 FJ5064M,vein,left cavernous sinus,0.5,29.3,-1.6,ok
-FJ5090,vein,right inferior anastomotic vein,-7.0,31.3,-7.6,ok
-FJ5090M,vein,left inferior anastomotic vein,4.6,31.3,-7.6,ok
+FJ5090,vein,right inferior anastomotic vein,-7.0,31.3,-7.6,ok (3 Aeste)
+FJ5090M,vein,left inferior anastomotic vein,4.6,31.3,-7.6,ok (3 Aeste)
 FJ5091,vein,right inferior anastomotic vein,-7.7,31.7,-2.8,ok
 FJ5091M,vein,left inferior anastomotic vein,5.3,31.7,-2.8,ok
 FJ5098,vein,right inferior petrosal sinus,-3.1,27.4,-3.6,ok
 FJ5098M,vein,left inferior petrosal sinus,0.7,27.4,-3.6,ok
-FJ5120,vein,right marginal sinus,-2.6,25.8,-6.2,ok
-FJ5120M,vein,left marginal sinus,0.2,25.8,-6.2,ok
+FJ5120,vein,right marginal sinus,-2.6,25.8,-6.2,ok (10 Aeste)
+FJ5120M,vein,left marginal sinus,0.2,25.8,-6.2,ok (5 Aeste)
 FJ5140,vein,occipital sinus,-2.7,26.4,-8.2,ok
 FJ5141,vein,right occipital diploic vein,-5.8,26.0,-6.1,ok
 FJ5141M,vein,left occipital diploic vein,3.4,26.0,-6.1,ok
@@ -51,10 +51,10 @@ FJ5186,vein,right cavernous sinus,-5.3,31.1,0.3,ok
 FJ5186M,vein,left cavernous sinus,2.9,31.1,0.3,ok
 FJ5194,vein,right cavernous sinus,-6.7,32.6,-3.0,ok
 FJ5194M,vein,left cavernous sinus,4.3,32.6,-3.0,ok
-FJ5195,vein,right cavernous sinus,-6.4,33.2,1.2,ok
-FJ5195M,vein,left cavernous sinus,4.0,33.2,1.2,ok
-FJ5196,vein,right cavernous sinus,-7.1,32.0,-0.9,ok
-FJ5196M,vein,left cavernous sinus,4.7,32.0,-0.9,ok
+FJ5195,vein,right cavernous sinus,-6.4,33.2,1.2,ok (6 Aeste)
+FJ5195M,vein,left cavernous sinus,4.0,33.2,1.2,ok (3 Aeste)
+FJ5196,vein,right cavernous sinus,-7.1,32.0,-0.9,ok (3 Aeste)
+FJ5196M,vein,left cavernous sinus,4.7,32.0,-0.9,ok (3 Aeste)
 FJ5207,vein,right superior petrosal sinus,-5.4,28.9,-5.0,ok
 FJ5207M,vein,left superior petrosal sinus,3.1,28.9,-5.0,ok
 FJ5222,vein,right transverse sinus,-5.1,28.6,-9.9,ok

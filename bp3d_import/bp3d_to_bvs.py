@@ -266,7 +266,7 @@ def main():
     ap.add_argument("--organ-points", type=int, default=300, help="Punkte pro Organ")
     ap.add_argument("--names-from-obj-header", action="store_true",
                     help="Dateien ohne Eintrag in den Namenslisten: Namen aus dem OBJ-Kopf lesen")
-    ap.add_argument("--centerline", choices=["pca", "skeleton"], default="pca",
+    ap.add_argument("--centerline", choices=["pca", "skeleton"], default="skeleton",
                     help="pca: slice centroids along the main axis (old); skeleton: voxel "
                          "skeleton, one polyline per branch (needs scipy + scikit-image)")
     ap.add_argument("--skeleton-cache", default=None,

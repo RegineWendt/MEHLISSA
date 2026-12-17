@@ -13,12 +13,24 @@ Origin: center of the heart. Coordinates in cm.
 2. pip install -r requirements.txt
 3. python bp3d_to_bvs.py --obj-dir isa_BP3D_4.0_obj_99 --parts-list isa_parts_list_e.txt --element-parts isa_element_parts.txt --out vessels.csv
 
+Centre lines: by default each mesh is voxelised (0.5 mm) and thinned to a
+skeleton (`skeleton_centerline.py`, needs scipy + scikit-image); every branch
+becomes its own polyline with its own diameter (`_meta.csv`). Skeletons take
+seconds per mesh; precompute them in parallel with
+`python skeleton_centerline.py OBJ_DIR CACHE [N]` and pass `--skeleton-cache CACHE`.
+`--centerline pca` gives the older slice-centroid lines (zigzag on branched or
+curved meshes).
+
+The closed circulation (directed graph, capillary transitions as Kind 2) is
+built by `build_circulation.py` -> `model/vessels_closed.csv` (+ `_meta.csv`).
+
 Generated files are in model/. Raw BP3D data is not part of this repository.
 
 ## Known limitations
 
-- Not a closed circulation yet (arteries do not connect to veins).
-- Some cerebral veins are missing in the current output.
+- `model/vessels.csv` alone is not closed; use `model/vessels_closed.csv`.
+- Dural sinuses/cerebral veins come from the Anatomography 4.3i download
+  (right side + midline); the left side is mirrored (`mirror_obj.py`).
 - Single male reference body (BP3D).
 
 ## Attribution

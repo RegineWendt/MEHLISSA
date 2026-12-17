@@ -402,6 +402,13 @@ GAP_FILLS = [
      "child_end": "highest", "parent_at": "lowest_end"},
     {"child": "right dorsal artery of penis", "parent": "right internal iliac artery",
      "child_end": "highest", "parent_at": "lowest_end"},
+    # The left gastric vein ends in the hepatic portal vein (textbook anatomy,
+    # Gray's Anatomy; variant: splenic vein). In BP3D its end meets the right
+    # gastric and a pancreaticoduodenal vein 0.5 cm beside the portal trunk but
+    # is not joined to it; the fill joins this confluence to the nearest point of
+    # the portal trunk.
+    {"child": "left gastric vein", "parent": "hepatic portal vein",
+     "child_end": "closest_to_parent", "parent_at": "closest_point"},
 ]
 
 # Heart: BP3D concept names of the vessels that open into the heart.
@@ -428,7 +435,12 @@ def add_gap_fills(segments, element_names, fills=GAP_FILLS):
             added.append({"fill": gf, "status": "skipped: vessel not in data"})
             continue
         cpts = _end_nodes(segments, cf)
-        c = (min if gf["child_end"] == "lowest" else max)(cpts, key=lambda p: p[1])
+        if gf["child_end"] == "closest_to_parent":
+            ppts = [(s.start, s.end) for s in segments if s.bp3d_file in pf]
+            A = np.array([a for a, _ in ppts]); B = np.array([b for _, b in ppts])
+            c = min(cpts, key=lambda p: float(_closest_on_segments(p, A, B)[0].min()))
+        else:
+            c = (min if gf["child_end"] == "lowest" else max)(cpts, key=lambda p: p[1])
         ref = next(s for s in segments if s.bp3d_file in cf)
         if gf["parent_at"] == "highest_end":
             q = max(_end_nodes(segments, pf), key=lambda p: p[1])
