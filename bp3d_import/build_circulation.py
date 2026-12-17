@@ -225,8 +225,12 @@ REDUNDANT_FILES = {
 }
 
 
-def step1_clean(segments, element_names):
-    """Separate node sets per kind and circuit, drop exact duplicates, redundant and set meshes."""
+def step1_clean(segments, element_names, keep_set_meshes=True):
+    """Separate node sets per kind and circuit, drop exact duplicates and redundant
+    meshes. Set meshes ('set of anterior intercostal veins', ...) are kept by
+    default: the skeleton centre line splits them into one polyline per tube.
+    With PCA centre lines (one line through several tubes) drop them
+    (keep_set_meshes=False)."""
     for s in segments:
         s.circuit = circuit_of(s.kind, element_names.get(s.bp3d_file, []))
     model = Model(segments=[])
@@ -236,7 +240,7 @@ def step1_clean(segments, element_names):
                  if f and is_set_mesh(element_names.get(f, []))}
     seen = set()
     for s in segments:
-        if s.bp3d_file in set_files:
+        if s.bp3d_file in set_files and not keep_set_meshes:
             removed["set_mesh"].append(s)
             continue
         if s.bp3d_file in REDUNDANT_FILES:
@@ -1058,6 +1062,9 @@ def main():
                     help="add the output of a second converter run (e.g. brain veins 4.3i)")
     ap.add_argument("--report", default=None, help="write key figures as JSON")
     ap.add_argument("--gap-cm", type=float, default=1.5, help="max. gap bridged in step 2")
+    ap.add_argument("--set-meshes", choices=["keep", "drop"], default="keep",
+                    help="keep: use 'set of ...' meshes (needs skeleton centre lines, "
+                         "default); drop: old behaviour for PCA centre lines")
     ap.add_argument("--capillaries", choices=["local", "hubs"], default="local",
                     help="local transitions per arterial end (default) or one hub per region")
     ap.add_argument("--out", default=None, help="write the resulting model as BVS CSV (+ _meta.csv)")
@@ -1078,7 +1085,7 @@ def main():
     before = {"segments": len(segs), "nodes_without_kind_separation": g0.number_of_nodes(),
               "components_without_kind_separation": nx.number_connected_components(g0),
               "shared_artery_vein_nodes": shared_av_nodes(segs)}
-    m = step1_clean(segs, names)
+    m = step1_clean(segs, names, args.set_meshes == "keep")
     after = metrics(m.segments)
     m2 = step2b_lumen_joins(step2_close_gaps(m, args.gap_cm))
     m3 = step3_heart_and_direction(m2, names, args.gap_cm)

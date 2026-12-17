@@ -43,9 +43,13 @@ def test_set_mesh_removed_but_named_vessel_kept():
              "FJlum": ["lumbar artery", "set of arteries"]}
     segs = [seg(1, bc.VEIN, [0, 0, 0], [5, 0, 0], "FJset"),
             seg(2, bc.ARTERY, [0, 1, 0], [5, 1, 0], "FJlum")]
-    m = bc.step1_clean(segs, names)
+    m = bc.step1_clean(segs, names, keep_set_meshes=False)
     assert [s.sid for s in m.segments] == [2]
     assert len(m.removed["set_mesh"]) == 1
+    # Default (skeleton centre lines): set meshes are kept.
+    m = bc.step1_clean(segs, names)
+    assert sorted(s.sid for s in m.segments) == [1, 2]
+    assert "set_mesh" not in m.removed
 
 
 def test_metrics_length_and_open_ends():
@@ -234,3 +238,25 @@ def test_lumen_join_connects_end_inside_parent_lumen():
     assert m.log[-1]["lumen_joins"] == 1
     j = m.log[-1]["joins"][0]
     assert (j["from_file"], j["to_file"]) == ("FJC", "FJP")
+
+
+def test_snap_keeps_crossing_vessels_apart_but_joins_branch_ends():
+    # Vessel A runs along x, vessel B crosses it with an interior point 0.3 cm
+    # from A's interior point, vessel C is a branch whose free end lies 0.3 cm
+    # from that point. Mode "ends": B stays separate, C joins A.
+    from bp3d_to_bvs import snap_endpoints
+
+    def s(fid, a, b):
+        return {"fid": fid, "kind": 0, "circuit": "systemic",
+                "start": np.array(a, float), "end": np.array(b, float)}
+
+    def segs():
+        return [s("A", [0, 0, 0], [5, 0, 0]), s("A", [5, 0, 0], [10, 0, 0]),
+                s("B", [5, -5, 0.3], [5, 0, 0.3]), s("B", [5, 0, 0.3], [5, 5, 0.3]),
+                s("C", [5.3, 0, 0], [5.3, 0, 6])]
+    ends = snap_endpoints(segs(), 0.8, mode="ends")
+    node_a = tuple(ends[0]["end"])
+    assert tuple(ends[2]["end"]) != node_a           # crossing vessel not fused
+    assert tuple(ends[4]["start"]) == node_a         # branch end joins parent
+    fused = snap_endpoints(segs(), 0.8, mode="all")
+    assert tuple(fused[2]["end"]) == tuple(fused[0]["end"])  # old behaviour

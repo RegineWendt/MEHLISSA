@@ -21,8 +21,16 @@ seconds per mesh; precompute them in parallel with
 `--centerline pca` gives the older slice-centroid lines (zigzag on branched or
 curved meshes).
 
+End points closer than `--snap-cm` (0.8 cm) are merged per vessel group. With
+`--snap-mode ends` (default) only free vessel ends join other vessels, so
+vessels that merely cross or run side by side (e.g. testicular artery over the
+external iliac artery) are not fused. `--snap-mode all` is the old behaviour.
+
 The closed circulation (directed graph, capillary transitions as Kind 2) is
 built by `build_circulation.py` -> `model/vessels_closed.csv` (+ `_meta.csv`).
+Set meshes ("set of anterior intercostal veins", ...) are used by default
+(`--set-meshes keep`), because the skeleton splits them into single tubes; use
+`--set-meshes drop` together with `--centerline pca`.
 
 Generated files are in model/. Raw BP3D data is not part of this repository.
 

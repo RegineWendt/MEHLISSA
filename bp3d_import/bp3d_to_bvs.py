@@ -171,7 +171,7 @@ def circuit_of(kind, name):
     return "systemic"
 
 
-def snap_endpoints(segments, tol):
+def snap_endpoints(segments, tol, mode="all"):
     """Merge end points into shared nodes, separately for each vessel group
     (kind x circuit, see circuit_of). Arteries and veins are never merged with
     each other, even if they lie closer than tol (e.g. accompanying veins), and
@@ -179,18 +179,40 @@ def snap_endpoints(segments, tol):
     arch, superior mesenteric vein and inferior vena cava). Within a group the
     merging is NOT transitive: a point is only assigned to a node that is itself
     at most tol away, so dense regions (head, thorax) do not collapse into a
-    single point."""
+    single point.
+
+    mode "ends": interior points of two DIFFERENT files are never merged. Only a
+    file's free ends (points that occur once in that file) may join a node of
+    another file, e.g. a branch origin snapping onto its parent. Without this,
+    vessels that merely cross or run side by side (testicular artery over the
+    external iliac artery, ICA past a pontine branch) were fused into shared
+    nodes and the overlapping piece was later dropped as a duplicate.
+    mode "all": old behaviour, every point may merge with every point."""
     groups = {}
     for s in segments:
         groups.setdefault((s["kind"], s.get("circuit", "")), []).append(s)
     for grp in groups.values():
-        _snap_group(grp, tol)
+        _snap_group(grp, tol, mode)
     return segments
 
 
-def _snap_group(segments, tol):
+def _file_end_flags(segments):
+    """True for every segment end point that occurs only once within its file."""
+    count = {}
+    for s in segments:
+        for p in (s["start"], s["end"]):
+            k = (s.get("fid"), tuple(np.round(p, 6)))
+            count[k] = count.get(k, 0) + 1
+    return [count[(s.get("fid"), tuple(np.round(p, 6)))] == 1
+            for s in segments for p in (s["start"], s["end"])]
+
+
+def _snap_group(segments, tol, mode="all"):
     pts = np.array([p for s in segments for p in (s["start"], s["end"])])
+    fids = [s.get("fid") for s in segments for _ in (0, 1)]
+    is_end = _file_end_flags(segments) if mode == "ends" else [True] * len(pts)
     centers, grid = [], {}
+    interior_files = []                    # per node: files that put an interior point into it
     assign = np.empty(len(pts), dtype=int)
     for i, p in enumerate(pts):
         key = tuple((p // tol).astype(int))
@@ -199,13 +221,18 @@ def _snap_group(segments, tol):
             for dy in (-1, 0, 1):
                 for dz in (-1, 0, 1):
                     for ci in grid.get((key[0] + dx, key[1] + dy, key[2] + dz), []):
+                        if not is_end[i] and interior_files[ci] - {fids[i]}:
+                            continue       # two different vessels passing through: keep apart
                         d = np.linalg.norm(centers[ci] - p)
                         if d < best:
                             best, found = d, ci
         if found < 0:
             centers.append(p.copy())
+            interior_files.append(set())
             found = len(centers) - 1
             grid.setdefault(key, []).append(found)
+        if not is_end[i]:
+            interior_files[found].add(fids[i])
         assign[i] = found
     centers = np.array(centers)
     for c in range(len(centers)):          # Knoten = Mittelwert seiner Mitglieder
@@ -258,6 +285,9 @@ def main():
     ap.add_argument("--out", default="vessels.csv")
     ap.add_argument("--simplify-cm", type=float, default=0.5, help="Douglas-Peucker Toleranz")
     ap.add_argument("--snap-cm", type=float, default=0.8, help="Endpunkte verschmelzen")
+    ap.add_argument("--snap-mode", choices=["ends", "all"], default="ends",
+                    help="ends: only free vessel ends join other vessels (default); "
+                         "all: old behaviour, crossing vessels may be fused")
     ap.add_argument("--min-len-cm", type=float, default=0.5)
     ap.add_argument("--heart-xyz-mm", type=float, nargs=3, default=None,
                     help="Herzmittelpunkt in BP3D-mm; sonst aus Herz-Mesh")
@@ -374,7 +404,7 @@ def main():
         report.append(row + [status if len(segments) > n_before else "uebersprungen: Segmente zu kurz"])
 
     n_raw = len(segments)
-    segments = snap_endpoints(segments, args.snap_cm)
+    segments = snap_endpoints(segments, args.snap_cm, args.snap_mode)
     # Nach dem Verschmelzen können Segmente die Länge 0 haben -> entfernen
     segments = [s for s in segments if np.linalg.norm(s["end"] - s["start"]) > 1e-6]
     print(f"Verschmelzen: {n_raw} -> {len(segments)} Segmente ({n_raw - len(segments)} Laenge 0 entfernt)")
