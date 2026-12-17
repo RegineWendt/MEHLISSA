@@ -10,6 +10,8 @@
  * A plausible closed circulation passes exactly one capillary bed per half
  * circuit. Half circuits without Kind-2 passage point to short circuits
  * (arteriovenous shortcuts) in the model.
+ * Optionally every entry into selected vessels is written as an event
+ * (particle, vessel, time), e.g. for bolus arrival curves.
  */
 #ifndef CLASS_FLOWTRACKER_
 #define CLASS_FLOWTRACKER_
@@ -32,6 +34,10 @@ public:
                        const std::vector<int> &heartVessels);
 
     static bool IsEnabled() { return enabled; }
+
+    // Writes every entry into one of the given vessels to eventFile.
+    static void EnableEvents(const std::string &eventFile,
+                             const std::vector<int> &vessels);
 
     // A particle enters a vessel at simulation time t (s).
     static void Enter(int particleID, int vesselID, bool isKind2, double t);
@@ -56,6 +62,8 @@ private:
     static std::map<int, double> firstEntry; // time of the first entry
     static std::ofstream halfCircuits;
     static std::string entriesPath;
+    static std::set<int> eventVessels;
+    static std::ofstream events;
 };
 
 } // namespace bloodcircuit

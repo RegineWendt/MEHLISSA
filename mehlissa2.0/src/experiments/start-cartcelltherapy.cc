@@ -42,6 +42,7 @@ int main(int argc, char *argv[]) {
         bool isDeterministic;
         int parallel;
         unsigned int seed;
+        bool legacySkip;
         string simFile;
         string gwFile;
         string networkFile;
@@ -79,7 +80,10 @@ int main(int argc, char *argv[]) {
                 "seed",
                 po::value<unsigned int>(&seed)->default_value(5489),
                 "random seed for deterministic runs (5489 = previous "
-                "behaviour)")("parallel",
+                "behaviour)")(
+                "legacySkip",
+                po::value<bool>(&legacySkip)->default_value(false),
+                "reproduce the original skip after a vessel transfer")("parallel",
                                    po::value<int>(&parallel)->default_value(1),
                                    "parallel")(
                 "simFile",
@@ -104,6 +108,7 @@ int main(int argc, char *argv[]) {
         po::notify(vm);
 
         BloodCircuit::SetRandomSeed(seed);
+        BloodVessel::legacySkipAfterTransfer = legacySkip;
         BloodCircuit::SetVasculature(networkFile, transitionsFile,
                                      fingerprintFile);
         shared_ptr<BloodCircuit> circuit = BloodCircuit::CancerSimulation(

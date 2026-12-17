@@ -1,0 +1,77 @@
+{
+ "v_A": 18.556798569610613,
+ "v_V": 4.582325295486493,
+ "c_A": null,
+ "c_V": null,
+ "beta": 1.0,
+ "heart_time": 2.250753600535912,
+ "heart_segments_per_circulation": 1.9499999999999844,
+ "pulmonary_explicit_s": 3.71636012022479,
+ "groups": {
+  "chest and back": {
+   "T_target": 34.87429694615002,
+   "k": null,
+   "flow_per_circulation": 0.15293480000034196,
+   "n": 1
+  },
+  "head": {
+   "T_target": 10.518636595954353,
+   "k": null,
+   "flow_per_circulation": 0.15163139999969,
+   "n": 1
+  },
+  "intestine": {
+   "T_target": 23.16400580551524,
+   "k": null,
+   "flow_per_circulation": 0.1520000000000273,
+   "n": 1
+  },
+  "kidneys": {
+   "T_target": 5.2051106582341315,
+   "k": null,
+   "flow_per_circulation": 0.18334999999980545,
+   "n": 1
+  },
+  "liver": {
+   "T_target": 19.12405020063178,
+   "k": null,
+   "flow_per_circulation": 0.0617500000000208,
+   "n": 1
+  },
+  "lung": {
+   "T_target": 1.4041043209943318,
+   "k": null,
+   "flow_per_circulation": 1.0000000000000266,
+   "n": 1
+  },
+  "pelvis": {
+   "T_target": 42.90924075628636,
+   "k": null,
+   "flow_per_circulation": 0.05120500000003321,
+   "n": 2
+  },
+  "somatic": {
+   "T_target": 43.24902045372856,
+   "k": null,
+   "flow_per_circulation": 0.16862879999994088,
+   "n": 14
+  },
+  "spleen": {
+   "T_target": 22.757619738751814,
+   "k": null,
+   "flow_per_circulation": 0.02850000000002176,
+   "n": 1
+  }
+ },
+ "compartments_s": {
+  "art": 2.925979680696664,
+  "pulm": 3.71636012022479,
+  "ven": 8.777939042089985,
+  "organs": 22.72343549902623,
+  "lung": 1.404104320994369,
+  "heart": 4.388969521044993
+ },
+ "total_s": 43.93678818407703,
+ "stream_factor": 0.9161904761904762,
+ "heart_time_config": 2.0621190130624263
+}

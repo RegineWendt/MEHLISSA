@@ -65,6 +65,10 @@ TISSUE = {"fat": (5, 5), "brain": (12, 1.2), "stomach/oesophagus": (1, 1),
 # intestine 2.6-10.9 s, kidney 2.2-9 s
 MONAHAN = {"brain": 8.35, "small intestine": 6.75, "large intestine": 6.75,
            "kidneys": 5.6}
+# MEHLISSA streams (BloodVessel.h, stream_definition): 1 x 100 %,
+# 8 x 99 %, 12 x 86 % of the base velocity; particles are spread
+# uniformly over the streams. The random +-0-10 % per step averages out.
+STREAM_FACTOR = (100 + 8 * 99 + 12 * 86) / (21 * 100)
 SOMATIC = ["fat", "skeletal muscle", "skeleton", "skin", "lymph nodes",
            "other"]
 
@@ -159,25 +163,49 @@ class Graph:
 
 def calibrate(g, heart, left, systemic_art, systemic_ven, pulm_art,
               pulm_ven, groups, T, weights=None, t_floor=0.5,
-              t_floor_lung=0.75, lung_group="lung"):
+              t_floor_lung=0.75, lung_group="lung", diam=None, beta=1.0,
+              knee=None):
     """Returns times per vessel and a report. groups: Kind-2 id -> group;
-    weights: id -> S_v (diameter part), None = same time in a group."""
+    weights: id -> S_v (diameter part), None = same time in a group.
+    diam: id -> diameter (cm) of the explicit vessels; None = one velocity
+    per vessel type. With diameters the velocity in a compartment is
+    v = c * d**beta (Murray: beta = gamma - 2), c such that the compartment
+    keeps its ICRP time; v_A / v_V in the report are then the flow-weighted
+    mean velocities (sum pi L / T).
+    knee: (d_A, d_V) -> v = c * min(1, d / d_k)**beta: constant velocity
+    above the knee diameter, Murray scaling below it."""
     pi = {v: g.pi[v] / g.pi[left] for v in g.pi}       # per circulation
     lsum = lambda vs: sum(pi[v] * g.length[v] for v in vs)
     v_A = lsum(systemic_art) / T_ART
     v_V = lsum(systemic_ven) / T_VEN
     times = {}
-    for v in systemic_art | pulm_art:
-        times[v] = g.length[v] / v_A
-    for v in systemic_ven | pulm_ven:
-        times[v] = g.length[v] / v_V
+    c_A = c_V = None
+    if diam is None:
+        for v in systemic_art | pulm_art:
+            times[v] = g.length[v] / v_A
+        for v in systemic_ven | pulm_ven:
+            times[v] = g.length[v] / v_V
+    else:
+        d_kA, d_kV = knee if knee else (None, None)
+        shape = lambda d, dk: (d ** beta if dk is None
+                               else min(1.0, d / dk) ** beta)
+        wsum = lambda vs, dk: sum(pi[v] * g.length[v] / shape(diam[v], dk)
+                                  for v in vs)
+        c_A = wsum(systemic_art, d_kA) / T_ART
+        c_V = wsum(systemic_ven, d_kV) / T_VEN
+        for v in systemic_art | pulm_art:
+            times[v] = g.length[v] / (c_A * shape(diam[v], d_kA))
+        for v in systemic_ven | pulm_ven:
+            times[v] = g.length[v] / (c_V * shape(diam[v], d_kV))
     n_heart = sum(pi[v] for v in heart)
     heart_time = T_HEART / n_heart
     pulm_explicit = sum(pi[v] * times[v] for v in pulm_art | pulm_ven)
     T = dict(T)
     T[lung_group] = (T_PULM - pulm_explicit) / sum(
         pi[v] for v, gg in groups.items() if gg == lung_group)
-    report = {"v_A": v_A, "v_V": v_V, "heart_time": heart_time,
+    report = {"v_A": v_A, "v_V": v_V, "c_A": c_A, "c_V": c_V, "beta": beta,
+              "knee": knee,
+              "heart_time": heart_time,
               "heart_segments_per_circulation": n_heart,
               "pulmonary_explicit_s": pulm_explicit, "groups": {}}
     by_group = defaultdict(list)
@@ -248,20 +276,41 @@ def bp3d(a):
         else:
             groups[v] = first[v]
     T = group_times(targets)
-    # diameter weights with the model velocities (two passes: v_A, v_V first)
+    beta = a.gamma - 2.0 if a.beta is None else a.beta
+    diam = knee = None
+    if a.velocity in ("diameter", "knee"):
+        diam = {v: float(meta[v]["diameter_cm"]) for v in explicit}
+    if a.velocity == "knee":
+        # knee where the plateau velocity of the uniform calibration meets
+        # the Murray line through the capillary anchor (v_cap at d_cap)
+        _, r_u = calibrate(g, heart, a.left, s_art, s_ven, p_art, p_ven,
+                           groups, T)
+        knee = tuple(a.d_c * (r_u[k] / a.v_cap) ** (1.0 / beta)
+                     for k in ("v_A", "v_V"))
+    # diameter weights with the model velocities (two passes: velocities
+    # first). The missing tree below a transition continues the velocity
+    # law of the explicit vessels: v0 = velocity at the entry/exit diameter.
     _, rep0 = calibrate(g, heart, a.left, s_art, s_ven, p_art, p_ven,
-                        groups, T)
+                        groups, T, diam=diam, beta=beta, knee=knee)
+    if diam is None:
+        speed = lambda k, d: rep0["v_A"] if k == 0 else rep0["v_V"]
+    elif knee is None:
+        speed = lambda k, d: (rep0["c_A"] if k == 0 else rep0["c_V"]) \
+            * d ** beta
+    else:
+        speed = lambda k, d: (rep0["c_A"] if k == 0 else rep0["c_V"]) \
+            * min(1.0, d / knee[0 if k == 0 else 1]) ** beta
     geo = k2.kind2_geometry(g.kinds, g.starts, g.ends, meta)
-    speed = {0: rep0["v_A"], 1: rep0["v_V"]}
     w = {}
     for v in groups:
         d_in, d_out = k2.entry_exit(geo[v])
-        w[v] = (k2.side_time(d_in, speed[geo[v]["k_in"]], a.gamma, a.alpha,
-                             1.0, a.d_c)
-                + k2.side_time(d_out, speed[geo[v]["k_out"]], a.gamma,
-                               a.alpha, 1.0, a.d_c))
+        w[v] = (k2.side_time(d_in, speed(geo[v]["k_in"], d_in), a.gamma,
+                             a.alpha, 1.0, a.d_c)
+                + k2.side_time(d_out, speed(geo[v]["k_out"], d_out),
+                               a.gamma, a.alpha, 1.0, a.d_c))
     times, rep = calibrate(g, heart, a.left, s_art, s_ven, p_art, p_ven,
-                           groups, T, weights=w)
+                           groups, T, weights=w, diam=diam, beta=beta,
+                           knee=knee)
     return times, rep
 
 
@@ -311,21 +360,53 @@ def main(argv=None):
                     help="monahan: sensitivity run, organ transit of brain, "
                          "kidneys and intestine set to the midpoints of the "
                          "CEUS ranges of Monahan et al. 2024")
+    ap.add_argument("--velocity", choices=["uniform", "diameter", "knee"],
+                    default="uniform",
+                    help="BP3D only: one velocity per compartment (uniform),"
+                         " v = c * d^beta within each compartment (diameter),"
+                         " or constant above a knee diameter and c * d^beta "
+                         "below it (knee)")
+    ap.add_argument("--v-cap", type=float, default=0.15,
+                    help="capillary velocity (cm/s) at --d-c for the knee "
+                         "(1-2 mm/s, Butti et al. 1975)")
+    ap.add_argument("--beta", type=float,
+                    help="velocity exponent (default gamma - 2, Murray)")
+    ap.add_argument("--stream-factor", type=float, default=STREAM_FACTOR,
+                    help="mean velocity factor of the MEHLISSA streams; all "
+                         "times are multiplied by it so that the particles "
+                         "(not the base velocity) meet the ICRP times; "
+                         "1 = no correction")
     a = ap.parse_args(argv)
     if a.variant == "monahan":
         # volume share that gives the measured mean transit time
         for tissue, t in MONAHAN.items():
             q = TISSUE[tissue][0]
             TISSUE[tissue] = (q, q * t / T_TOTAL)
+    if a.model == "old95" and a.velocity != "uniform":
+        ap.error("the 95-vessel model has no diameters")
     times, rep = bp3d(a) if a.model == "bp3d" else old95(a)
-    note = (f"variant {a.variant}, model {a.model}, transitions {os.path.basename(a.transitions)}"
-            f", gamma {a.gamma}, alpha {a.alpha}; heartTransitTime "
-            f"{rep['heart_time']:.4g}")
+    # The base velocity in MEHLISSA is L / t; the particles move with the
+    # velocity factor of their stream (mean f). Times f * t make the
+    # particles need t on average.
+    f = a.stream_factor
+    times = {v: t * f for v, t in times.items()}
+    rep["stream_factor"] = f
+    rep["heart_time_config"] = rep["heart_time"] * f
+    note = (f"variant {a.variant}, model {a.model}, transitions "
+            f"{os.path.basename(a.transitions)}, gamma {a.gamma}, alpha "
+            f"{a.alpha}, velocity {a.velocity}"
+            + (f" (beta {rep['beta']:.3g})" if a.velocity != "uniform"
+               else "")
+            + (f", knee {rep['knee'][0]:.3g}/{rep['knee'][1]:.3g} cm"
+               if rep.get("knee") else "")
+            + f", stream factor {f:.4f}; heartTransitTime "
+            f"{rep['heart_time_config']:.4g}")
     write_times(times, a.output, note)
     if a.report:
         json.dump(rep, open(a.report, "w"), indent=1)
-    print(f"v_A {rep['v_A']:.2f} cm/s, v_V {rep['v_V']:.2f} cm/s, heart "
-          f"{rep['heart_time']:.3f} s/segment, total {rep['total_s']:.2f} s "
+    print(f"v_A {rep['v_A']:.2f} cm/s, v_V {rep['v_V']:.2f} cm/s (mean), "
+          f"heart {rep['heart_time']:.3f} s/segment (config "
+          f"{rep['heart_time_config']:.3f}), total {rep['total_s']:.2f} s "
           f"(target {T_TOTAL:.2f})")
     for c, t in sorted(rep["compartments_s"].items()):
         print(f"  {c:7s} {t:6.2f} s")

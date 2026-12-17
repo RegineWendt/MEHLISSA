@@ -11,7 +11,7 @@ PARTICLES=${4:-1000}
 DURATION=${5:-1800}
 CFG=$(cd "$(dirname "$0")/../configs" && pwd)
 mkdir -p "$OUT"
-# MODELS and EXTRA (further Mehlissa options, e.g. "--fixSkip 1") can be
+# MODELS and EXTRA (further Mehlissa options, e.g. "--legacySkip 1") can be
 # set in the environment.
 EXTRA=${EXTRA:-}
 MODELS=${MODELS:-"old95 bp3d_hybrid_d3 bp3d_hybrid_d2"}

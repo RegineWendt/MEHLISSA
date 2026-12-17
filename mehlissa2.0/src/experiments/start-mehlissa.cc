@@ -49,11 +49,12 @@ int main(int argc, char *argv[]) {
         double simStep;
         int parallel;
         unsigned int seed;
-        bool fixSkip;
+        bool legacySkip;
         string simFile;
         string gwFile;
         string configFile;
         string flowLogPrefix;
+        string flowLogEvents;
         int leftHeart;
         int rightHeart;
         string heartVessels;
@@ -86,10 +87,12 @@ int main(int argc, char *argv[]) {
                 "isDeterministic",
                 po::value<bool>(&isDeterministic)->default_value(true),
                 "isDeterministic")(
-                "fixSkip",
-                po::value<bool>(&fixSkip)->default_value(false),
-                "move every particle each time step (fixes the original "
-                "skip after a vessel transfer; changes results)")(
+                "legacySkip",
+                po::value<bool>(&legacySkip)->default_value(false),
+                "reproduce the original bug: after a vessel transfer the "
+                "next particle of the stream is not moved in that time step "
+                "(only for reproducing results of earlier MEHLISSA 2.0 "
+                "versions)")(
                 "seed",
                 po::value<unsigned int>(&seed)->default_value(5489),
                 "random seed for deterministic runs (5489 = previous "
@@ -130,6 +133,10 @@ int main(int argc, char *argv[]) {
                 po::value<string>(&flowLogPrefix)->default_value(""),
                 "prefix for plausibility logs (<prefix>_halfcircuits.csv, "
                 "<prefix>_entries.csv); empty = off")(
+                "flowLogEvents",
+                po::value<string>(&flowLogEvents)->default_value(""),
+                "comma-separated vessel IDs: every entry into them is "
+                "written to <prefix>_events.csv (needs flowLog)")(
                 "leftHeart", po::value<int>(&leftHeart)->default_value(2),
                 "left heart pump vessel (end of the pulmonary circuit)")(
                 "rightHeart", po::value<int>(&rightHeart)->default_value(58),
@@ -166,8 +173,20 @@ int main(int argc, char *argv[]) {
                 flowLogPrefix + "_halfcircuits.csv",
                 flowLogPrefix + "_entries.csv", leftHeart, rightHeart,
                 heartIDs);
+        if (!flowLogEvents.empty()) {
+            if (flowLogPrefix.empty())
+                throw runtime_error("flowLogEvents needs flowLog");
+            vector<int> ids;
+            std::stringstream ss(flowLogEvents);
+            string id;
+            while (std::getline(ss, id, ','))
+                if (!id.empty())
+                    ids.push_back(std::stoi(id));
+            bloodcircuit::FlowTracker::EnableEvents(
+                flowLogPrefix + "_events.csv", ids);
+        }
 
-        BloodVessel::legacySkipAfterTransfer = !fixSkip;
+        BloodVessel::legacySkipAfterTransfer = legacySkip;
         BloodCircuit::SetRandomSeed(seed);
         BloodCircuit::SetVasculature(networkFile, transitionsFile,
                                      fingerprintFile);

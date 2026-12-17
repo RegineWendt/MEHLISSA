@@ -38,7 +38,7 @@ BloodVessel::BloodVessel() {
 
 BloodVessel::~BloodVessel() {}
 
-bool BloodVessel::legacySkipAfterTransfer = true;
+bool BloodVessel::legacySkipAfterTransfer = false;
 
 void BloodVessel::SetPrinter(shared_ptr<Printer> printer) {
     this->printer = printer;

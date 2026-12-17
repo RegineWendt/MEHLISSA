@@ -1,0 +1,66 @@
+== bp3d_hybrid_d3: 10 runs, 5630 vessels, 116.8 m
+  full_median           35.000 ± 0.000
+  full_mean             39.986 ± 0.122
+  systemic_median       24.000 ± 0.000
+  pulmonary_median      11.000 ± 0.000
+  two_beds_share         0.267 ± 0.003
+  coverage_vessels       0.828 ± 0.006
+  coverage_length        0.831 ± 0.006
+  runtime_s              9.432 ± 1.121
+  half circuits without capillary bed: 0
+  region share (systemic, first bed): head/neck 15.9±0.2, kidneys 21.2±0.3, abdominal organs 36.7±0.3, arms 10.6±0.2, pelvis/legs 13.9±0.1, trunk wall/heart 1.7±0.1
+== bp3d_icrp_vd: 10 runs, 5630 vessels, 116.8 m
+  full_median           54.800 ± 0.422
+  full_mean             48.368 ± 0.176
+  systemic_median       48.000 ± 0.000
+  pulmonary_median       7.000 ± 0.000
+  two_beds_share         0.184 ± 0.002
+  coverage_vessels       0.876 ± 0.005
+  coverage_length        0.881 ± 0.006
+  runtime_s             11.450 ± 2.125
+  half circuits without capillary bed: 0
+  region share (systemic, first bed): head/neck 16.1±0.2, kidneys 19.6±0.1, abdominal organs 25.0±0.2, arms 4.5±0.1, pelvis/legs 18.6±0.3, trunk wall/heart 16.1±0.1
+== bp3d_icrp_vk: 10 runs, 5630 vessels, 116.8 m
+  full_median           48.200 ± 0.632
+  full_mean             48.356 ± 0.155
+  systemic_median       41.200 ± 0.632
+  pulmonary_median       7.000 ± 0.000
+  two_beds_share         0.184 ± 0.002
+  coverage_vessels       0.874 ± 0.006
+  coverage_length        0.878 ± 0.007
+  runtime_s              9.231 ± 1.700
+  half circuits without capillary bed: 0
+  region share (systemic, first bed): head/neck 16.2±0.2, kidneys 19.5±0.2, abdominal organs 25.0±0.3, arms 4.5±0.1, pelvis/legs 18.7±0.1, trunk wall/heart 16.1±0.2
+== bp3d_icrp_vu: 10 runs, 5630 vessels, 116.8 m
+  full_median           48.200 ± 0.422
+  full_mean             48.364 ± 0.140
+  systemic_median       41.200 ± 0.422
+  pulmonary_median       7.000 ± 0.000
+  two_beds_share         0.184 ± 0.002
+  coverage_vessels       0.878 ± 0.004
+  coverage_length        0.881 ± 0.005
+  runtime_s             10.857 ± 1.958
+  half circuits without capillary bed: 0
+  region share (systemic, first bed): head/neck 16.1±0.1, kidneys 19.6±0.2, abdominal organs 25.0±0.3, arms 4.6±0.1, pelvis/legs 18.7±0.2, trunk wall/heart 16.1±0.1
+== old95: 10 runs, 95 vessels, 12.8 m
+  full_median           34.000 ± 0.471
+  full_mean             35.917 ± 0.120
+  systemic_median       22.900 ± 0.316
+  pulmonary_median      10.900 ± 0.316
+  two_beds_share         0.000 ± 0.000
+  coverage_vessels       0.989 ± 0.000
+  coverage_length        0.977 ± 0.000
+  runtime_s              0.712 ± 0.007
+  half circuits without capillary bed: 0
+  region share (systemic, first bed): head/neck 15.8±0.2, kidneys 21.1±0.3, abdominal organs 37.0±0.2, arms 10.5±0.1, pelvis/legs 13.9±0.2, trunk wall/heart 1.7±0.0
+== old95_icrp: 10 runs, 95 vessels, 12.8 m
+  full_median           42.200 ± 0.422
+  full_mean             45.645 ± 0.054
+  systemic_median       35.200 ± 0.422
+  pulmonary_median       7.000 ± 0.000
+  two_beds_share         0.000 ± 0.000
+  coverage_vessels       0.989 ± 0.000
+  coverage_length        0.977 ± 0.000
+  runtime_s              0.669 ± 0.012
+  half circuits without capillary bed: 0
+  region share (systemic, first bed): head/neck 16.1±0.2, kidneys 19.6±0.2, abdominal organs 25.5±0.2, arms 4.5±0.1, pelvis/legs 18.3±0.1, trunk wall/heart 16.1±0.2

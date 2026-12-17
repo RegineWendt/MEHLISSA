@@ -12,6 +12,17 @@ std::map<int, long> FlowTracker::entries;
 std::map<int, double> FlowTracker::firstEntry;
 std::ofstream FlowTracker::halfCircuits;
 std::string FlowTracker::entriesPath;
+std::set<int> FlowTracker::eventVessels;
+std::ofstream FlowTracker::events;
+
+void FlowTracker::EnableEvents(const std::string &eventFile,
+                               const std::vector<int> &vessels) {
+    events.open(eventFile, std::ios::out | std::ios::trunc);
+    if (!events.good())
+        throw std::runtime_error("cannot write " + eventFile);
+    events << "particle,vessel,t\n";
+    eventVessels = std::set<int>(vessels.begin(), vessels.end());
+}
 
 void FlowTracker::Enable(const std::string &halfCircuitFile,
                          const std::string &entriesFile, int leftHeartVessel,
@@ -35,6 +46,8 @@ void FlowTracker::Enter(int particleID, int vesselID, bool isKind2,
         return;
     if (entries[vesselID]++ == 0)
         firstEntry[vesselID] = t;
+    if (eventVessels.count(vesselID))
+        events << particleID << "," << vesselID << "," << t << "\n";
     ParticleState &s = particles[particleID];
     if (vesselID == leftHeart || vesselID == rightHeart) {
         // a half circuit ends at the other pump; the first pump entry of a
@@ -62,6 +75,8 @@ void FlowTracker::Finish() {
     if (!enabled)
         return;
     halfCircuits.close();
+    if (events.is_open())
+        events.close();
     std::ofstream out(entriesPath, std::ios::out | std::ios::trunc);
     out << "vessel,entries,first_entry\n";
     for (auto &[id, n] : entries)

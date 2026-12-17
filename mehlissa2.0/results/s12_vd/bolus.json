@@ -1,0 +1,224 @@
+{
+ "uniform v": {
+  "R internal carotid a.": {
+   "particles": 5000,
+   "first_pass_share": 0.0874,
+   "appearance_s": 2.0,
+   "peak_s": 2,
+   "first_pass_median_s": 2.0,
+   "first_pass_p10_s": 2.0,
+   "first_pass_p90_s": 28.0
+  },
+  "R renal a.": {
+   "particles": 5000,
+   "first_pass_share": 0.118,
+   "appearance_s": 2.0,
+   "peak_s": 3,
+   "first_pass_median_s": 3.0,
+   "first_pass_p10_s": 2.0,
+   "first_pass_p90_s": 28.0
+  },
+  "L femoral a.": {
+   "particles": 5000,
+   "first_pass_share": 0.0886,
+   "appearance_s": 3.0,
+   "peak_s": 4,
+   "first_pass_median_s": 4.0,
+   "first_pass_p10_s": 4.0,
+   "first_pass_p90_s": 29.0
+  },
+  "L dorsalis pedis a.": {
+   "particles": 5000,
+   "first_pass_share": 0.001,
+   "appearance_s": 7.0,
+   "peak_s": 7,
+   "first_pass_median_s": 9.0,
+   "first_pass_p10_s": 7.0,
+   "first_pass_p90_s": 28.0
+  },
+  "R internal jugular v.": {
+   "particles": 5000,
+   "first_pass_share": 0.111,
+   "appearance_s": 4.0,
+   "peak_s": 13,
+   "first_pass_median_s": 14.0,
+   "first_pass_p10_s": 10.0,
+   "first_pass_p90_s": 35.0
+  },
+  "R renal v.": {
+   "particles": 5000,
+   "first_pass_share": 0.113,
+   "appearance_s": 6.0,
+   "peak_s": 8,
+   "first_pass_median_s": 9.0,
+   "first_pass_p10_s": 7.0,
+   "first_pass_p90_s": 34.0
+  },
+  "portal v. (trunk)": {
+   "particles": 5000,
+   "first_pass_share": 0.1368,
+   "appearance_s": 19.0,
+   "peak_s": 28,
+   "first_pass_median_s": 28.0,
+   "first_pass_p10_s": 23.0,
+   "first_pass_p90_s": 39.0
+  },
+  "L femoral v.": {
+   "particles": 5000,
+   "first_pass_share": 0.0092,
+   "appearance_s": 15.0,
+   "peak_s": 24,
+   "first_pass_median_s": 27.0,
+   "first_pass_p10_s": 22.0,
+   "first_pass_p90_s": 36.0
+  }
+ },
+ "v \u221d d (Murray)": {
+  "R internal carotid a.": {
+   "particles": 5000,
+   "first_pass_share": 0.089,
+   "appearance_s": 2.0,
+   "peak_s": 2,
+   "first_pass_median_s": 2.0,
+   "first_pass_p10_s": 2.0,
+   "first_pass_p90_s": 29.0
+  },
+  "R renal a.": {
+   "particles": 5000,
+   "first_pass_share": 0.1178,
+   "appearance_s": 1.0,
+   "peak_s": 1,
+   "first_pass_median_s": 1.0,
+   "first_pass_p10_s": 1.0,
+   "first_pass_p90_s": 29.0
+  },
+  "L femoral a.": {
+   "particles": 5000,
+   "first_pass_share": 0.091,
+   "appearance_s": 2.0,
+   "peak_s": 2,
+   "first_pass_median_s": 2.0,
+   "first_pass_p10_s": 2.0,
+   "first_pass_p90_s": 31.0
+  },
+  "L dorsalis pedis a.": {
+   "particles": 5000,
+   "first_pass_share": 0.0012,
+   "appearance_s": 6.0,
+   "peak_s": 6,
+   "first_pass_median_s": 6.0,
+   "first_pass_p10_s": 6.0,
+   "first_pass_p90_s": 40.0
+  },
+  "R internal jugular v.": {
+   "particles": 5000,
+   "first_pass_share": 0.0926,
+   "appearance_s": 6.0,
+   "peak_s": 18,
+   "first_pass_median_s": 19.0,
+   "first_pass_p10_s": 15.0,
+   "first_pass_p90_s": 35.0
+  },
+  "R renal v.": {
+   "particles": 5000,
+   "first_pass_share": 0.111,
+   "appearance_s": 7.0,
+   "peak_s": 11,
+   "first_pass_median_s": 11.0,
+   "first_pass_p10_s": 8.0,
+   "first_pass_p90_s": 34.0
+  },
+  "portal v. (trunk)": {
+   "particles": 5000,
+   "first_pass_share": 0.11,
+   "appearance_s": 23.0,
+   "peak_s": 27,
+   "first_pass_median_s": 27.0,
+   "first_pass_p10_s": 23.0,
+   "first_pass_p90_s": 30.0
+  },
+  "L femoral v.": {
+   "particles": 5000,
+   "first_pass_share": 0.0004,
+   "appearance_s": 39.0,
+   "peak_s": 39,
+   "first_pass_median_s": 40.0,
+   "first_pass_p10_s": 39.0,
+   "first_pass_p90_s": 40.0
+  }
+ },
+ "v(d) with knee": {
+  "R internal carotid a.": {
+   "particles": 5000,
+   "first_pass_share": 0.0834,
+   "appearance_s": 2.0,
+   "peak_s": 2,
+   "first_pass_median_s": 2.0,
+   "first_pass_p10_s": 2.0,
+   "first_pass_p90_s": 28.0
+  },
+  "R renal a.": {
+   "particles": 5000,
+   "first_pass_share": 0.1328,
+   "appearance_s": 2.0,
+   "peak_s": 3,
+   "first_pass_median_s": 3.0,
+   "first_pass_p10_s": 2.0,
+   "first_pass_p90_s": 28.0
+  },
+  "L femoral a.": {
+   "particles": 5000,
+   "first_pass_share": 0.0938,
+   "appearance_s": 3.0,
+   "peak_s": 4,
+   "first_pass_median_s": 4.0,
+   "first_pass_p10_s": 4.0,
+   "first_pass_p90_s": 30.0
+  },
+  "L dorsalis pedis a.": {
+   "particles": 5000,
+   "first_pass_share": 0.0024,
+   "appearance_s": 8.0,
+   "peak_s": 8,
+   "first_pass_median_s": 24.0,
+   "first_pass_p10_s": 8.0,
+   "first_pass_p90_s": 31.0
+  },
+  "R internal jugular v.": {
+   "particles": 5000,
+   "first_pass_share": 0.1064,
+   "appearance_s": 4.0,
+   "peak_s": 13,
+   "first_pass_median_s": 14.0,
+   "first_pass_p10_s": 10.0,
+   "first_pass_p90_s": 35.0
+  },
+  "R renal v.": {
+   "particles": 5000,
+   "first_pass_share": 0.1246,
+   "appearance_s": 6.0,
+   "peak_s": 8,
+   "first_pass_median_s": 10.0,
+   "first_pass_p10_s": 7.0,
+   "first_pass_p90_s": 35.0
+  },
+  "portal v. (trunk)": {
+   "particles": 5000,
+   "first_pass_share": 0.1398,
+   "appearance_s": 19.0,
+   "peak_s": 28,
+   "first_pass_median_s": 28.0,
+   "first_pass_p10_s": 23.0,
+   "first_pass_p90_s": 39.0
+  },
+  "L femoral v.": {
+   "particles": 5000,
+   "first_pass_share": 0.011,
+   "appearance_s": 19.0,
+   "peak_s": 28,
+   "first_pass_median_s": 28.0,
+   "first_pass_p10_s": 22.0,
+   "first_pass_p90_s": 36.0
+  }
+ }
+}
