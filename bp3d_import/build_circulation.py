@@ -388,6 +388,10 @@ GAP_FILLS = [
     # (textbook anatomy); the fill stands for the jugular bulb and the upper IJV.
     {"child": "right sigmoid sinus", "parent": "right internal jugular vein",
      "child_end": "lowest", "parent_at": "highest_end"},
+    # left dural sinuses: mirror images of the right ones (BP3D median plane
+    # x = 0 mm, the rule BP3D uses for its own *M files), see brain_veins_lr
+    {"child": "left sigmoid sinus", "parent": "left internal jugular vein",
+     "child_end": "lowest", "parent_at": "highest_end"},
     # Internal pudendal artery is missing in BP3D. The dorsal artery of the penis is
     # a terminal branch of the internal pudendal artery, which arises from the
     # anterior division of the internal iliac artery (textbook anatomy). The fill
