@@ -11,12 +11,16 @@ PARTICLES=${4:-1000}
 DURATION=${5:-1800}
 CFG=$(cd "$(dirname "$0")/../configs" && pwd)
 mkdir -p "$OUT"
-MODELS="old95 bp3d_hybrid_d3 bp3d_hybrid_d2"
+# MODELS and EXTRA (further Mehlissa options, e.g. "--fixSkip 1") can be
+# set in the environment.
+EXTRA=${EXTRA:-}
+MODELS=${MODELS:-"old95 bp3d_hybrid_d3 bp3d_hybrid_d2"}
 {
     echo "date: $(date -u +%FT%TZ)"
     echo "commit: $(git -C "$CFG" rev-parse HEAD)"
     echo "seeds: 1..$SEEDS, particles: $PARTICLES, duration: $DURATION s"
     echo "models: $MODELS"
+    echo "extra options: $EXTRA"
 } > "$OUT/manifest.txt"
 jobs=()
 for m in $MODELS; do
@@ -29,7 +33,7 @@ printf '%s\n' "${jobs[@]}" | xargs -P "$(nproc)" -L 1 bash -c '
     start=$(date +%s.%N)
     "'"$BIN"'/Mehlissa" --config "'"$CFG"'/transport_$m.cfg" --seed "$s" \
         --numOfParticles '"$PARTICLES"' --simulationDuration '"$DURATION"' \
-        --simFile none --gwFile /dev/null --flowLog "'"$OUT"'/${m}_s$s" \
+        --simFile none --gwFile /dev/null --flowLog "'"$OUT"'/${m}_s$s" '"$EXTRA"' \
         > "'"$OUT"'/${m}_s$s.log" 2>&1
     end=$(date +%s.%N)
     echo "$m,$s,$(echo "$end - $start" | bc)" >> "'"$OUT"'/runtime.csv"

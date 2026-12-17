@@ -49,6 +49,7 @@ int main(int argc, char *argv[]) {
         double simStep;
         int parallel;
         unsigned int seed;
+        bool fixSkip;
         string simFile;
         string gwFile;
         string configFile;
@@ -84,6 +85,10 @@ int main(int argc, char *argv[]) {
                 "isDeterministic",
                 po::value<bool>(&isDeterministic)->default_value(true),
                 "isDeterministic")(
+                "fixSkip",
+                po::value<bool>(&fixSkip)->default_value(false),
+                "move every particle each time step (fixes the original "
+                "skip after a vessel transfer; changes results)")(
                 "seed",
                 po::value<unsigned int>(&seed)->default_value(5489),
                 "random seed for deterministic runs (5489 = previous "
@@ -156,6 +161,7 @@ int main(int argc, char *argv[]) {
                 flowLogPrefix + "_entries.csv", leftHeart, rightHeart,
                 heartIDs);
 
+        BloodVessel::legacySkipAfterTransfer = !fixSkip;
         BloodCircuit::SetRandomSeed(seed);
         BloodCircuit::SetVasculature(networkFile, transitionsFile,
                                      fingerprintFile);

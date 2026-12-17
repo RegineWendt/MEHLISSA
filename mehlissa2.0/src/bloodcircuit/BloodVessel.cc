@@ -38,6 +38,8 @@ BloodVessel::BloodVessel() {
 
 BloodVessel::~BloodVessel() {}
 
+bool BloodVessel::legacySkipAfterTransfer = true;
+
 void BloodVessel::SetPrinter(shared_ptr<Printer> printer) {
     this->printer = printer;
 }
@@ -255,6 +257,11 @@ void BloodVessel::TranslatePosition(double dt) {
                                  Randomizer::GetRandomBoolean(), dt)) {
                     reachedEndMap[i].push_back(nb);
                     m_bloodstreams[i]->RemoveParticle(nb);
+                    // The removal shifts the next particle to index j. The
+                    // original code skipped it for this time step, which
+                    // slows particles down in crowded streams.
+                    if (!legacySkipAfterTransfer)
+                        j -= 1;
                 }
             }
         }

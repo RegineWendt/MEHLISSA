@@ -215,6 +215,13 @@ private:
 
 public:
     /**
+     * true reproduces the original movement loop, which skips the particle
+     * after one that has left the vessel in the same time step (see
+     * TranslatePosition). Default true keeps the published results.
+     */
+    static bool legacySkipAfterTransfer;
+
+    /**
      * Setting the default values:
      * dt=1.0, number of streams=3, changing stream set to true, velocity and
      * current stream is zero. x-, y- and z-direction are empty.
