@@ -30,9 +30,26 @@ what its receiving vein drains. Since only ratios enter p_k, a diameter error
 common to all branches of a node (BP3D meshes are thinner than literature
 values) cancels out; a non-uniform error does not.
 
+HYBRID MODE (--region-targets FILE): the share of the systemic flow that
+reaches the first capillary bed of each body region (head/neck, kidneys,
+abdominal organs, arms, pelvis/legs, trunk wall/heart) is set to given target
+values, e.g. those of the old 95-vessel model; within a region the d^n rule
+decides. Method: with the d^n probabilities, D_v[r] is the probability that
+a particle in systemic artery v reaches its first capillary bed in region r
+(absorbing chain), f_v the stationary flow and F_r the total flow into
+region r. The target flow through v is
+    f*_v = f_v * sum_r D_v[r] * T_r / F_r,
+which conserves flow at every node because each region-specific flow
+f_v D_v[r] is conserved. At every branching systemic artery the
+probabilities become p*_k = f*_k / sum_j f*_j. All other nodes keep d^n.
+
 Usage:
     python3 make_transitions.py model/vessels_closed.csv \
         model/vessels_closed_meta.csv -n 3 -o model/vessels_closed_transitions_d3.csv
+    python3 make_transitions.py model/vessels_closed.csv \
+        model/vessels_closed_meta.csv -n 3 \
+        --region-targets model/region_targets_old95.csv \
+        -o model/vessels_closed_transitions_hybrid_d3.csv
 """
 import argparse
 import csv
@@ -72,6 +89,27 @@ def successors(starts, ends):
     return {vid: by_start.get(ends[vid], []) for vid in starts}
 
 
+def read_kinds(vessel_csv):
+    return {int(r[0]): int(r[1]) for r in csv.reader(open(vessel_csv))
+            if r and r[0].strip()}
+
+
+def region_shares(succ, prob, kinds, meta, pi):
+    """Share of systemic first-bed flow per region group."""
+    out = defaultdict(float)
+    for v in succ:
+        if kinds[v] != 0 or meta[v].get("circuit") != "systemic":
+            continue
+        for w, p in zip(succ[v], prob[v]):
+            m = meta[w]
+            if m.get("origin") == "capillary":
+                g = REGION_GROUPS.get(m.get("label", "").split(":")[-1].strip())
+                if g:
+                    out[g] += pi[v] * p
+    total = sum(out.values())
+    return {g: x / total for g, x in out.items()}
+
+
 def fill_kind2_diameters(starts, ends, diameters):
     """Diameter for segments without one, see ASSUMPTION in the module doc."""
     by_start, by_end = defaultdict(list), defaultdict(list)
@@ -108,6 +146,117 @@ def transitions(succ, diameters, exponent):
     return out
 
 
+# BP3D capillary regions (last part of the meta label) -> region groups of
+# the old model. Lung and portal->liver beds are not first systemic beds.
+REGION_GROUPS = {
+    "head/neck": "head/neck",
+    "kidney L": "kidneys", "kidney R": "kidneys",
+    "liver": "abdominal organs", "stomach": "abdominal organs",
+    "spleen": "abdominal organs", "intestine": "abdominal organs",
+    "pancreas": "abdominal organs",
+    "upper arm L": "arms", "upper arm R": "arms", "forearm L": "arms",
+    "forearm R": "arms", "hand L": "arms", "hand R": "arms",
+    "pelvis": "pelvis/legs", "thigh/knee L": "pelvis/legs",
+    "thigh/knee R": "pelvis/legs", "lower leg L": "pelvis/legs",
+    "lower leg R": "pelvis/legs", "foot L": "pelvis/legs",
+    "foot R": "pelvis/legs",
+    "thorax wall": "trunk wall/heart", "abdominal wall": "trunk wall/heart",
+    "heart wall": "trunk wall/heart",
+}
+
+
+def read_targets(path):
+    targets = {}
+    for line in open(path):
+        line = line.strip()
+        if not line or line.startswith("#") or line.startswith("group,"):
+            continue
+        group, share = line.rsplit(",", 1)
+        targets[group] = float(share)
+    total = sum(targets.values())
+    return {g: v / total for g, v in targets.items()}
+
+
+def stationary(succ, prob, iterations=20000):
+    """Stationary distribution of the jump chain (power iteration)."""
+    ids = sorted(succ)
+    pi = dict.fromkeys(ids, 1.0 / len(ids))
+    for _ in range(iterations):
+        new = dict.fromkeys(ids, 0.0)
+        for v in ids:
+            for w, p in zip(succ[v], prob[v]):
+                new[w] += pi[v] * p
+        delta = sum(abs(new[v] - pi[v]) for v in ids)
+        pi = {v: 0.5 * (pi[v] + new[v]) for v in ids}
+        if delta < 1e-13:
+            break
+    return pi
+
+
+def hybrid(succ, prob, kinds, meta, targets, iterations=5000):
+    """Rescale branch probabilities in the systemic arteries, see doc."""
+    groups = sorted(targets)
+    arterial = {v for v in succ if kinds[v] == 0
+                and meta[v].get("circuit") == "systemic"}
+
+    def bed_group(v):
+        m = meta[v]
+        if m.get("origin") != "capillary":
+            return None
+        return REGION_GROUPS.get(m.get("label", "").split(":")[-1].strip())
+
+    # D[v][g]: probability to reach the first capillary bed in group g
+    D = {v: dict.fromkeys(groups, 0.0) for v in arterial}
+    for _ in range(iterations):
+        change = 0.0
+        for v in arterial:
+            new = dict.fromkeys(groups, 0.0)
+            for w, p in zip(succ[v], prob[v]):
+                if w in arterial:
+                    for g in groups:
+                        new[g] += p * D[w][g]
+                else:
+                    g = bed_group(w)
+                    if g in new:
+                        new[g] += p
+            change += sum(abs(new[g] - D[v][g]) for g in groups)
+            D[v] = new
+        if change < 1e-12:
+            break
+    pi = stationary(succ, prob)
+    # flow into each group's first beds
+    F = dict.fromkeys(groups, 0.0)
+    for v in arterial:
+        for w, p in zip(succ[v], prob[v]):
+            g = None if w in arterial else bed_group(w)
+            if g in F:
+                F[g] += pi[v] * p
+    missing = [g for g in groups if F[g] <= 0]
+    if missing:
+        raise ValueError(f"no capillary bed reachable for {missing}")
+    total = sum(F.values())
+    scale = {g: targets[g] / (F[g] / total) for g in groups}
+
+    def target_flow(v, w, p):
+        # flow on edge v->w under d^n, split by destination region and
+        # rescaled per region
+        if w in arterial:
+            return pi[v] * p * sum(D[w][g] * scale[g] for g in groups)
+        g = bed_group(w)
+        return pi[v] * p * (scale[g] if g in scale else 1.0)
+
+    new_prob = dict(prob)
+    for v in arterial:
+        if len(succ[v]) < 2:
+            continue
+        flows = [target_flow(v, w, p) for w, p in zip(succ[v], prob[v])]
+        tot = sum(flows)
+        if tot > 0:
+            new_prob[v] = [f / tot for f in flows]
+    before = {g: F[g] / total for g in groups}
+    return new_prob, before
+
+
 def write(rows, path):
     with open(path, "w", newline="") as f:
         f.write("from_id,to_id,probability\n")
@@ -122,6 +271,8 @@ def main(argv=None):
     ap.add_argument("-n", "--exponent", type=float, default=3.0,
                     help="3 = Murray's law (default), 2 = cross-section")
     ap.add_argument("-o", "--output", required=True)
+    ap.add_argument("--region-targets",
+                    help="CSV group,share_percent: hybrid mode (see doc)")
     args = ap.parse_args(argv)
 
     starts, ends, _, diameters = read_model(args.vessels, args.meta)
@@ -131,6 +282,23 @@ def main(argv=None):
         sys.exit(f"{len(dead)} vessels without following vessel: {dead[:10]}")
     filled = fill_kind2_diameters(starts, ends, diameters)
     rows = transitions(succ, filled, args.exponent)
+    if args.region_targets:
+        kinds = read_kinds(args.vessels)
+        meta = {int(r["ID"]): r for r in csv.DictReader(open(args.meta))}
+        prob = {v: [1.0] + [0.0] * (len(n) - 1) for v, n in succ.items()}
+        for vid, to, p in rows:
+            prob[vid][succ[vid].index(to)] = p
+        targets = read_targets(args.region_targets)
+        prob, before = hybrid(succ, prob, kinds, meta, targets)
+        rows = [(v, w, p) for v in sorted(succ) if len(succ[v]) > 1
+                for w, p in zip(succ[v], prob[v])]
+        after_pi = stationary(succ, prob)
+        print("region shares of systemic first-bed flow, d^n -> hybrid "
+              "(target):")
+        check = region_shares(succ, prob, kinds, meta, after_pi)
+        for g in sorted(targets):
+            print(f"  {g:18s} {100 * before[g]:5.1f} % -> "
+                  f"{100 * check.get(g, 0):5.1f} % ({100 * targets[g]:.1f} %)")
     write(rows, args.output)
     n_branch = sum(1 for n in succ.values() if len(n) > 1)
     n_filled = sum(1 for v in diameters if diameters[v] is None)

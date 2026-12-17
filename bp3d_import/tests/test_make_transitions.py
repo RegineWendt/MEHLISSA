@@ -50,3 +50,30 @@ def test_file_sums_to_one(tmp_path):
     lines = out.read_text().splitlines()
     assert lines[0] == "from_id,to_id,probability"
     assert abs(sum(float(x.split(",")[2]) for x in lines[1:]) - 1) < 1e-9
+
+
+def test_hybrid_reaches_region_targets(tmp_path):
+    # aorta 1 -> {2 (head), 3 (kidney)} -> capillaries 4, 5 -> vein 6 -> 1
+    vessels = [(1, 0, (0, 0, 0), (1, 0, 0)),
+               (2, 0, (1, 0, 0), (2, 1, 0)),
+               (3, 0, (1, 0, 0), (2, -1, 0)),
+               (4, 2, (2, 1, 0), (3, 0, 0)),
+               (5, 2, (2, -1, 0), (3, 0, 0)),
+               (6, 1, (3, 0, 0), (0, 0, 0))]
+    v = tmp_path / "v.csv"
+    v.write_text("".join(f"{i},{k},{a},{b},{c},{d},{e},{f},0,\n"
+                         for i, k, (a, b, c), (d, e, f) in vessels))
+    m = tmp_path / "m.csv"
+    m.write_text("ID,origin,circuit,diameter_cm,label\n"
+                 "1,bp3d,systemic,1.0,\n2,bp3d,systemic,0.5,\n"
+                 "3,bp3d,systemic,0.25,\n"
+                 "4,capillary,capillary,,capillary transition: head/neck\n"
+                 "5,capillary,capillary,,capillary transition: kidney L\n"
+                 "6,bp3d,systemic,1.0,\n")
+    t = tmp_path / "targets.csv"
+    t.write_text("group,share_percent\nhead/neck,25\nkidneys,75\n")
+    out = tmp_path / "t.csv"
+    mt.main([str(v), str(m), "--region-targets", str(t), "-o", str(out)])
+    p = {int(x.split(",")[1]): float(x.split(",")[2])
+         for x in out.read_text().splitlines()[1:]}
+    assert abs(p[2] - 0.25) < 1e-9 and abs(p[3] - 0.75) < 1e-9

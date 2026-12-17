@@ -1,0 +1,18 @@
+# Share of systemic flow entering the first capillary bed of each region in
+# the old 95-vessel model (mehlissa2.0/data/95_vasculature.csv with
+# 95_transitions.csv), from the stationary distribution of its transitions
+# (mehlissa2.0/tools/flow_report.py). Old organs per group:
+#   head/neck: 9 Head | kidneys: 40 Kidneys
+#   abdominal organs: 30 Spleen, 36 Liver, 39 Intestine
+#   arms: 11, 15, 17, 21, 23, 27, 29, 33 (shoulders, upper arms, elbow, forearm, hands)
+#   pelvis/legs: 47, 49, 51, 52, 54, 56, 59, 60 (pelvis and genitals, hips, knees, feet)
+#   trunk wall/heart: 24 Chest and back
+# BP3D capillary regions (meta label) per group: see REGION_GROUPS in
+# make_transitions.py.
+group,share_percent
+head/neck,15.790
+kidneys,21.054
+abdominal organs,36.838
+arms,10.527
+pelvis/legs,14.030
+trunk wall/heart,1.761
