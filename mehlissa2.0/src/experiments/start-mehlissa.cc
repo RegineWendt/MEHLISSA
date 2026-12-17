@@ -19,7 +19,9 @@
 
 #include "../bloodcircuit/BloodCircuit.h"
 #include "Simulator.h"
+#include <fstream>
 #include <iostream>
+#include <sstream>
 // #include "../libs/boost_1_82_0/boost/program_options.hpp"
 #include <boost/program_options.hpp>
 
@@ -48,6 +50,10 @@ int main(int argc, char *argv[]) {
         int parallel;
         string simFile;
         string gwFile;
+        string configFile;
+        string heartVessels;
+        double heartTransitTime;
+        double kind2TransitTime;
 
         po::options_description desc("Allowed options");
         desc.add_options()
@@ -77,7 +83,7 @@ int main(int argc, char *argv[]) {
                                    po::value<int>(&parallel)->default_value(1),
                                    "parallel")(
                 "simFile",
-                po::value<string>(&simFile)->default_value("csvnano.csv"),
+                po::value<string>(&simFile)->default_value("csvNano.csv"),
                 "simFile")(
                 "gwFile",
                 po::value<string>(&gwFile)->default_value("gwDetect.csv"),
@@ -92,10 +98,42 @@ int main(int argc, char *argv[]) {
                 "fingerprintFile",
                 po::value<string>(&fingerprintFile)
                     ->default_value("../data/95_fingerprints.csv"),
-                "fingerprintFile");
+                "fingerprintFile")(
+                "heartVessels",
+                po::value<string>(&heartVessels)->default_value("2,58"),
+                "comma-separated IDs of heart vessels")(
+                "heartTransitTime",
+                po::value<double>(&heartTransitTime)->default_value(0.8),
+                "time to cross one heart vessel in s")(
+                "kind2TransitTime",
+                po::value<double>(&kind2TransitTime)->default_value(4.0),
+                "time to cross a Kind-2 segment (organ/capillary) in s")(
+                "config",
+                po::value<string>(&configFile)->default_value(""),
+                "file with option=value lines; command line wins");
         po::variables_map vm;
         po::store(po::parse_command_line(argc, argv, desc), vm);
+        // optional config file; values given on the command line win
+        string cfg = vm["config"].as<string>();
+        if (!cfg.empty()) {
+            std::ifstream cfgStream{cfg};
+            if (!cfgStream.good())
+                throw runtime_error("cannot read config file " + cfg);
+            po::store(po::parse_config_file(cfgStream, desc), vm);
+        }
         po::notify(vm);
+
+        vector<int> heartIDs;
+        {
+            std::stringstream ids(heartVessels);
+            string id;
+            while (std::getline(ids, id, ','))
+                if (!id.empty())
+                    heartIDs.push_back(std::stoi(id));
+        }
+        BloodCircuit::SetTransitTimes(kind2TransitTime, heartIDs,
+                                      heartTransitTime);
+        BloodCircuit::SetOutputFiles(simFile, gwFile);
 
         BloodCircuit::SetVasculature(networkFile, transitionsFile,
                                      fingerprintFile);

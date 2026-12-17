@@ -195,7 +195,6 @@ private:
     /**
      * \returns the Type of the BloodVessel.
      */
-    BloodVesselType GetBloodVesselType();
 
     /**
      * \returns the Angle of the BloodVessel.
@@ -242,6 +241,12 @@ public:
      * \param value the traffic velocity m/s at entrance.
      */
     void InitBloodstreamLengthAngleAndVelocity(double velocity);
+
+    /// Sets the base velocity so that the vessel is crossed in the given
+    /// time (used for Kind-2 segments and the heart).
+    void SetTransitTime(double seconds);
+
+    BloodVesselType GetBloodVesselType();
 
     /**
      * \param streamID: ID of Stream

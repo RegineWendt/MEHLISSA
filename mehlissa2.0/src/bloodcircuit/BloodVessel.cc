@@ -502,10 +502,6 @@ void BloodVessel::InitBloodstreamLengthAngleAndVelocity(double velocity) {
                 maxLength = stream_definition[i][2];
         }
         double offset = m_vesselWidth / 2.0 / maxLength;
-        // change velocity for the heart
-        if (m_bloodvesselID == 2 || m_bloodvesselID == 58)
-            m_basevelocity = 5; // duration of one cardiac cycle 0.8 seconds and
-                                // 4 cm distance.
         // Set velocity and the stream offset perpendicular to the axis
         Position n1, n2;
         CalcStreamBasis(n1, n2);
@@ -518,6 +514,17 @@ void BloodVessel::InitBloodstreamLengthAngleAndVelocity(double velocity) {
                                                   o1 * n1.z + o2 * n2.z));
         }
     }
+}
+
+void BloodVessel::SetTransitTime(double seconds) {
+    if (seconds <= 0)
+        throw runtime_error("Transit time of vessel " +
+                            to_string(m_bloodvesselID) + " must be > 0");
+    // Mean velocity that crosses the vessel in the given time; the streams
+    // keep their relative velocity factors (86-100 %).
+    m_basevelocity = m_bloodvesselLength / seconds;
+    for (int i = 0; i < m_numberOfStreams; i++)
+        m_bloodstreams[i]->SetVelocity(m_basevelocity);
 }
 
 void BloodVessel::CheckRelease(list<shared_ptr<Particle>> nbToCheck) {

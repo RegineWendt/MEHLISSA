@@ -29,11 +29,17 @@ namespace bloodcircuit {
 string BloodCircuit::vasculatureFile;
 string BloodCircuit::transitionsFile;
 string BloodCircuit::fingerprintFile;
+double BloodCircuit::kind2TransitTime = 4.0;
+string BloodCircuit::simOutputFile = "csvNano.csv";
+string BloodCircuit::gwOutputFile = "gwDetect.csv";
+vector<int> BloodCircuit::heartVessels = {2, 58};
+double BloodCircuit::heartTransitTime = 0.8;
 
 BloodCircuit::BloodCircuit(shared_ptr<Printer> printer) {
     m_bloodvessels = map<int, shared_ptr<BloodVessel>>();
     this->printer = printer;
     ReadInBloodCircuit(vasculatureFile);
+    ApplyTransitTimes();
     ConnectBloodVessels();
     SetTransitionProbabilities();
     SetFingerprintTimes();
@@ -49,6 +55,7 @@ BloodCircuit::BloodCircuit(unsigned int numberOfCancerCells,
     m_bloodvessels = map<int, shared_ptr<BloodVessel>>();
     this->printer = printer;
     ReadInBloodCircuit(vasculatureFile);
+    ApplyTransitTimes();
     ConnectBloodVessels();
     SetTransitionProbabilities();
     SetFingerprintTimes();
@@ -76,6 +83,7 @@ BloodCircuit::BloodCircuit(unsigned int numberOfParticles,
     m_bloodvessels = map<int, shared_ptr<BloodVessel>>();
     this->printer = printer;
     ReadInBloodCircuit(vasculatureFile);
+    ApplyTransitTimes();
     ConnectBloodVessels();
     SetTransitionProbabilities();
     cout << "load CSV - transitions" << endl;
@@ -96,10 +104,12 @@ shared_ptr<BloodCircuit> BloodCircuit::BeginSimulation(
     unsigned int numOfLocators, unsigned int particleMode,
     bool isDeterministic) {
     Randomizer::InitRandomizer(isDeterministic);
-    shared_ptr<Printer> printNano = make_shared<Printer>(particleMode);
-    // Create the bloodcircuit
+    shared_ptr<Printer> printNano =
+        make_shared<Printer>(particleMode, simOutputFile, gwOutputFile);
+    // Create the bloodcircuit (the number of locators was passed as the
+    // number of collectors before)
     shared_ptr<BloodCircuit> circuit = make_shared<BloodCircuit>(
-        numOfParticles, numOfCollectors, numOfCollectors, injectionVessel,
+        numOfParticles, numOfCollectors, numOfLocators, injectionVessel,
         printNano, particleMode);
     // Get the map of the bloodcircuit
     map<int, shared_ptr<BloodVessel>> circuitMap = circuit->GetBloodCircuit();
@@ -176,6 +186,11 @@ void BloodCircuit::InjectParticles(int numberOfParticles,
         throw runtime_error("Number of Nanocollectors too high");
     if (numberOfNanolocators > numberOfParticles)
         throw runtime_error("Number of Nanolocators too high");
+    if ((numberOfNanocollectors > 0 || numberOfNanolocators > 0) &&
+        m_fingerprint_organs.empty())
+        throw runtime_error("Nanocollectors/-locators need target organs from "
+                            "a fingerprint file (" +
+                            fingerprintFile + ")");
 
     cout << "Starting first injections" << endl;
     int nanobotGroupSize = 1;
@@ -450,6 +465,27 @@ void BloodCircuit::ReadInBloodCircuit(string fileName) {
                                 to_string(i));
     cout << "bloodcircuit loaded from " << fileName << " ("
          << m_bloodvessels.size() << " vessels)" << endl;
+}
+
+void BloodCircuit::ApplyTransitTimes() {
+    // Kind-2 segments (organs, capillary transitions) are crossed in a fixed
+    // time, independent of their geometric length. In the 95-vessel model
+    // every organ is 4 cm long, so 4 s equals the former 1 cm/s.
+    unsigned int kind2 = 0;
+    for (auto &[id, vessel] : m_bloodvessels)
+        if (vessel->GetBloodVesselType() == ORGAN) {
+            vessel->SetTransitTime(kind2TransitTime);
+            kind2++;
+        }
+    for (int id : heartVessels) {
+        if (!m_bloodvessels.count(id))
+            throw runtime_error("heart vessel " + to_string(id) +
+                                " does not exist");
+        m_bloodvessels[id]->SetTransitTime(heartTransitTime);
+    }
+    cout << "transit times: " << kind2 << " Kind-2 segments "
+         << kind2TransitTime << " s, " << heartVessels.size()
+         << " heart vessels " << heartTransitTime << " s" << endl;
 }
 
 void BloodCircuit::AddVesselData(int id, BloodVesselType type, Position start,

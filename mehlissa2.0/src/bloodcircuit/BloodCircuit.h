@@ -76,6 +76,9 @@ private:
     // creates vessel objects from array
     void InitialiseBloodVessels(int vesseldata[][8], unsigned int count);
 
+    // Kind-2 segments and heart vessels: velocity from transit time
+    void ApplyTransitTimes();
+
     // creates connections between bloodvessels
     void ConnectBloodVessels();
 
@@ -144,6 +147,28 @@ public:
     static string vasculatureFile;
     static string transitionsFile;
     static string fingerprintFile;
+
+    // Transit times (s). Defaults reproduce the 95-vessel model: organs are
+    // 4 cm long at 1 cm/s (4 s), the heart vessels 2 and 58 are 4 cm long at
+    // 5 cm/s (0.8 s, one cardiac cycle).
+    static double kind2TransitTime;
+
+    // output files of BeginSimulation (formerly fixed to csvNano.csv)
+    static string simOutputFile;
+    static string gwOutputFile;
+    static void SetOutputFiles(string sim, string gw) {
+        simOutputFile = sim;
+        gwOutputFile = gw;
+    }
+    static vector<int> heartVessels;
+    static double heartTransitTime;
+
+    static void SetTransitTimes(double kind2Time, vector<int> heart,
+                                double heartTime) {
+        kind2TransitTime = kind2Time;
+        heartVessels = heart;
+        heartTransitTime = heartTime;
+    }
 
     /// The constructor setting up the BloodCircuit.
     BloodCircuit(unsigned int numberOfParticles,
