@@ -1,0 +1,5 @@
+date: 2026-12-17T16:27:44Z
+commit: 05bdd0e36024bb329cff5a0314054e0b10e9fa33
+seeds: 1..10, particles: 1000, duration: 1800 s
+models: old95 old95_icrpT old95_monahanT bp3d_icrpT_d3 bp3d_icrpT_d2 bp3d_icrpT_g27 bp3d_icrpT_a2 bp3d_monahanT_d3
+extra options: --fixSkip 1

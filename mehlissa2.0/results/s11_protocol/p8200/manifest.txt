@@ -1,0 +1,5 @@
+date: 2026-12-17T16:29:52Z
+commit: 05bdd0e36024bb329cff5a0314054e0b10e9fa33
+seeds: 1..10, particles: 8200, duration: 1800 s
+models: bp3d_icrpT_d3
+extra options: --fixSkip 1
