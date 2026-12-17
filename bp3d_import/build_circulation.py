@@ -464,11 +464,13 @@ GAP_FILLS = [
     # (LCFA) arises from the deep femoral artery in 76.1 % of limbs (Tomaszewski et
     # al., Folia Morphol 76(2):157-167, 2017); the fill joins the LCFA to the
     # nearest point of the femoral artery and thereby stands for the proximal deep
-    # femoral artery and the LCFA origin.
+    # femoral artery and the LCFA origin. The fill starts at the LCFA end next to
+    # the femoral artery (its origin); its highest point is the lateral end of
+    # the vessel, which made the LCFA run back towards the thigh's midline.
     {"child": "left lateral circumflex femoral artery", "parent": "left femoral artery",
-     "child_end": "highest", "parent_at": "closest_point"},
+     "child_end": "closest_to_parent", "parent_at": "closest_point"},
     {"child": "right lateral circumflex femoral artery", "parent": "right femoral artery",
-     "child_end": "highest", "parent_at": "closest_point"},
+     "child_end": "closest_to_parent", "parent_at": "closest_point"},
     # Dural sinuses come from the Anatomography 4.3i download (same coordinate
     # system); the internal jugular vein of the 4.0 set ends in the neck. The
     # sigmoid sinus continues as the internal jugular vein at the jugular foramen

@@ -62,22 +62,22 @@
       "systemic artery": 1,
       "systemic vein": 1
     },
-    "open_ends": 776,
+    "open_ends": 778,
     "length_m": {
       "heart organ": 0.31,
       "portal vein": 4.5,
       "pulmonary artery": 4.42,
       "pulmonary vein": 3.87,
-      "systemic artery": 44.01,
+      "systemic artery": 43.89,
       "systemic vein": 47.65
     },
-    "length_total_m": 104.76
+    "length_total_m": 104.64
   },
   "step4": {
-    "segments": 5628,
-    "nodes": 4449,
+    "segments": 5626,
+    "nodes": 4447,
     "components": 1,
-    "largest_component_nodes": 4449,
+    "largest_component_nodes": 4447,
     "components_per_group": {
       "heart organ": 2,
       "portal vein": 1,
@@ -93,10 +93,10 @@
       "portal vein": 4.5,
       "pulmonary artery": 4.42,
       "pulmonary vein": 3.87,
-      "systemic artery": 44.01,
+      "systemic artery": 43.89,
       "systemic vein": 47.65
     },
-    "length_total_m": 116.88
+    "length_total_m": 116.75
   },
   "transitions_by_region": {
     "abdominal wall": {
@@ -168,8 +168,8 @@
       "length_cm": 3.3
     },
     "pelvis": {
-      "n": 46,
-      "length_cm": 107.9
+      "n": 48,
+      "length_cm": 109.7
     },
     "spleen": {
       "n": 15,
@@ -180,12 +180,12 @@
       "length_cm": 0.7
     },
     "thigh/knee L": {
-      "n": 20,
-      "length_cm": 33.0
+      "n": 19,
+      "length_cm": 31.1
     },
     "thigh/knee R": {
-      "n": 21,
-      "length_cm": 34.1
+      "n": 20,
+      "length_cm": 33.5
     },
     "thorax wall": {
       "n": 71,
@@ -809,21 +809,21 @@
           "fill": {
             "child": "left lateral circumflex femoral artery",
             "parent": "left femoral artery",
-            "child_end": "highest",
+            "child_end": "closest_to_parent",
             "parent_at": "closest_point"
           },
           "status": "added",
-          "length_cm": 9.08
+          "length_cm": 3.0
         },
         {
           "fill": {
             "child": "right lateral circumflex femoral artery",
             "parent": "right femoral artery",
-            "child_end": "highest",
+            "child_end": "closest_to_parent",
             "parent_at": "closest_point"
           },
           "status": "added",
-          "length_cm": 9.12
+          "length_cm": 3.03
         },
         {
           "fill": {
@@ -881,7 +881,7 @@
     },
     {
       "step": "3-orient",
-      "flipped_vs_converter": 985,
+      "flipped_vs_converter": 986,
       "bp3d_segments": 3723,
       "unreached": 6,
       "ties": 0
@@ -900,11 +900,11 @@
     {
       "step": 4,
       "capillary_transitions": 932,
-      "companion": 71,
-      "nearest_point": 861,
-      "split_segments": 503,
-      "length_cm_total": 1218.2,
-      "length_cm_median": 1.04,
+      "companion": 73,
+      "nearest_point": 859,
+      "split_segments": 500,
+      "length_cm_total": 1217.5,
+      "length_cm_median": 1.03,
       "length_cm_p90": 2.74,
       "length_cm_max": 6.4
     },
@@ -931,10 +931,10 @@
     },
     {
       "step": "4-check",
-      "nodes": 4449,
-      "edges": 5628,
+      "nodes": 4447,
+      "edges": 5626,
       "strongly_connected_components": 1,
-      "largest_scc_nodes": 4449,
+      "largest_scc_nodes": 4447,
       "nodes_outside_largest_scc": 0
     }
   ]
