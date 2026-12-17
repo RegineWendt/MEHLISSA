@@ -3705,13 +3705,13 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label
 3704,2,capillary,capillary,,,,1.97,capillary transition: abdominal wall
 3705,2,capillary,capillary,,,,3.54,capillary transition: thorax wall
 3706,2,capillary,capillary,,,,2.68,capillary transition: thorax wall
-3707,2,capillary,capillary,,,,3.32,capillary transition: stomach
+3707,2,capillary,capillary,,,,2.01,capillary transition: abdominal wall
 3708,2,capillary,capillary,,,,1.44,capillary transition: thorax wall
 3709,2,capillary,capillary,,,,1.75,capillary transition: thorax wall
 3710,2,capillary,capillary,,,,2.23,capillary transition: thorax wall
 3711,2,capillary,capillary,,,,2.18,capillary transition: thorax wall
 3712,2,capillary,capillary,,,,3.97,capillary transition: abdominal wall
-3713,2,capillary,capillary,,,,3.59,capillary transition: stomach
+3713,2,capillary,capillary,,,,2.05,capillary transition: abdominal wall
 3714,2,capillary,capillary,,,,3.81,capillary transition: thorax wall
 3715,2,capillary,capillary,,,,2.1,capillary transition: thorax wall
 3716,2,capillary,capillary,,,,1.41,capillary transition: thorax wall
@@ -3756,7 +3756,7 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label
 3755,2,capillary,capillary,,,,1.65,capillary transition: thigh/knee L
 3756,2,capillary,capillary,,,,2.23,capillary transition: thigh/knee L
 3757,2,capillary,capillary,,,,3.54,capillary transition: foot L
-3758,2,capillary,capillary,,,,1.78,capillary transition: stomach
+3758,2,capillary,capillary,,,,1.78,capillary transition: abdominal wall
 3759,2,capillary,capillary,,,,0.74,capillary transition: thigh/knee L
 3760,2,capillary,capillary,,,,0.68,capillary transition: thigh/knee L
 3761,2,capillary,capillary,,,,1.34,capillary transition: thigh/knee R
@@ -3777,7 +3777,7 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label
 3776,2,capillary,capillary,,,,2.34,capillary transition: thigh/knee R
 3777,2,capillary,capillary,,,,0.46,capillary transition: foot R
 3778,2,capillary,capillary,,,,3.54,capillary transition: foot R
-3779,2,capillary,capillary,,,,1.85,capillary transition: stomach
+3779,2,capillary,capillary,,,,1.85,capillary transition: abdominal wall
 3780,2,capillary,capillary,,,,2.67,capillary transition: foot R
 3781,2,capillary,capillary,,,,0.73,capillary transition: thigh/knee R
 3782,2,capillary,capillary,,,,0.66,capillary transition: thigh/knee R
@@ -4189,8 +4189,8 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label
 4188,2,capillary,capillary,,,,0.63,capillary transition: stomach
 4189,2,capillary,capillary,,,,1.19,capillary transition: stomach
 4190,2,capillary,capillary,,,,5.45,capillary transition: abdominal wall
-4191,2,capillary,capillary,,,,1.64,capillary transition: stomach
-4192,2,capillary,capillary,,,,0.4,capillary transition: stomach
+4191,2,capillary,capillary,,,,0.4,capillary transition: abdominal wall
+4192,2,capillary,capillary,,,,0.4,capillary transition: abdominal wall
 4193,2,capillary,capillary,,,,6.33,capillary transition: pelvis
 4194,2,capillary,capillary,,,,0.84,capillary transition: thorax wall
 4195,2,capillary,capillary,,,,2.88,capillary transition: thorax wall
@@ -4202,7 +4202,7 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label
 4201,2,capillary,capillary,,,,1.24,capillary transition: pelvis
 4202,2,capillary,capillary,,,,4.08,capillary transition: pelvis
 4203,2,capillary,capillary,,,,3.23,capillary transition: pelvis
-4204,2,capillary,capillary,,,,7.02,capillary transition: stomach
+4204,2,capillary,capillary,,,,4.08,capillary transition: abdominal wall
 4205,2,capillary,capillary,,,,2.66,capillary transition: pelvis
 4206,2,capillary,capillary,,,,0.11,capillary transition: pelvis
 4207,2,capillary,capillary,,,,0.11,capillary transition: pelvis
@@ -4243,12 +4243,12 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label
 4242,2,capillary,capillary,,,,0.67,capillary transition: stomach
 4243,2,capillary,capillary,,,,1.29,capillary transition: stomach
 4244,2,capillary,capillary,,,,5.51,capillary transition: abdominal wall
-4245,2,capillary,capillary,,,,2.51,capillary transition: stomach
-4246,2,capillary,capillary,,,,0.4,capillary transition: stomach
+4245,2,capillary,capillary,,,,0.4,capillary transition: abdominal wall
+4246,2,capillary,capillary,,,,0.4,capillary transition: abdominal wall
 4247,2,capillary,capillary,,,,5.61,capillary transition: pelvis
 4248,2,capillary,capillary,,,,3.09,capillary transition: pelvis
 4249,2,capillary,capillary,,,,2.86,capillary transition: pelvis
-4250,2,capillary,capillary,,,,6.57,capillary transition: stomach
+4250,2,capillary,capillary,,,,4.07,capillary transition: abdominal wall
 4251,2,capillary,capillary,,,,2.19,capillary transition: pelvis
 4252,2,capillary,capillary,,,,0.11,capillary transition: pelvis
 4253,2,capillary,capillary,,,,0.11,capillary transition: pelvis

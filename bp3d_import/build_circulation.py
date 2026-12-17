@@ -643,7 +643,8 @@ REGION_BY_NAME = [
     ("heart wall", ("coronary", "cardiac vein", "coronary sinus")),
     ("kidney", ("renal", "suprarenal")),
     ("pancreas", ("pancrea",)),
-    ("stomach", ("gastric", "gastro")),
+    # leading space: "epigastric" (abdominal wall) must not match "gastric"
+    ("stomach", (" gastric", " gastro")),
     ("spleen", ("splenic",)),
     ("intestine", ("mesenteric", "colic", "ileal", "jejun", "appendicular", "rectal", "ileocolic")),
     ("liver", ("hepatic", "cystic", "hepatovenous")),
@@ -663,7 +664,7 @@ def region_of(node, names):
     if circ == "pulmonary":
         return "lung"
     for reg, keys in REGION_BY_NAME:
-        if any(k in n for n in names for k in keys):
+        if any(k in " " + n for n in names for k in keys):
             if circ == "portal" and reg in ("heart wall", "kidney"):
                 continue
             return reg + (side if reg in LATERAL else "")

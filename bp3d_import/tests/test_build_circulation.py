@@ -176,3 +176,11 @@ def test_mirror_files_are_parsed(tmp_path):
     names, _ = conv.parse_element_parts(str(p))
     assert "left internal carotid artery" in names["FJ1682M"]
     assert "left" not in names["FJ1682"]
+
+
+def test_epigastric_is_not_stomach():
+    from build_circulation import region_of
+    node = (0, "systemic", -3.5, -20.2, 5.0)
+    assert region_of(node, ["right inferior epigastric artery"]) != "stomach"
+    assert region_of(node, ["left gastric artery"]) == "stomach"
+    assert region_of(node, ["right gastroepiploic artery"]) == "stomach"
