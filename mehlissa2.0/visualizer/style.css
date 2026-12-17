@@ -187,3 +187,22 @@ input[type='file'] {
     transform: translateY(-2px);
 }
 /* Tooltip CSS Ende*/
+/* MEHLISSA: vessel model selector and legend */
+#modelselect {
+    max-width: 180px;
+}
+#legend {
+    margin-top: 4px;
+    font-size: 0.8em;
+}
+.legenditem {
+    display: block;
+    line-height: 1.3em;
+}
+.swatch {
+    display: inline-block;
+    width: 18px;
+    height: 4px;
+    margin: 0 6px 2px 0;
+    vertical-align: middle;
+}

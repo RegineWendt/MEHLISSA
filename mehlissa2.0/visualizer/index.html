@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>BloodVoyagerS Visualizer</title>
+		<title>MEHLISSA Visualizer (BVS-Vis)</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 		<meta name="author" content="Regine Wendt and Chris Deter">
@@ -31,7 +31,10 @@
 				gl_FragColor = vec4( vColor, 1.0 );
 			}
 		</script>
-		<script src="js/vasculature.js"></script>
+		<script src="models/groups.js"></script>
+		<script src="models/bvs94.js"></script>
+		<script src="models/old95.js"></script>
+		<script src="models/bp3d.js"></script>
 		<script src="js/view.js"></script>
 		<script src="js/datamodel.js"></script>
 		<script src="js/main.js"></script>
@@ -45,6 +48,14 @@
 					Nanobots: <span id="nanocount">0</span>
 				</div>
 				<div class="txtright"><a id="upload" class="button" href="#">Change File</a></div>
+			</div>
+			<div class="container">
+				<input type="file" id="modelinput" name="model" accept=".csv">
+				<label for="modelselect">Vessel model:</label>
+				<select id="modelselect"></select>
+				<a id="modelupload" class="button" href="#">Load CSV</a><br/>
+				<span id="modelinfo"></span>
+				<div id="legend"></div>
 			</div>
 			<div class="container txtcenter">
 				<label for="viewslider">Vasculature visibility:</label>

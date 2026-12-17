@@ -46,43 +46,69 @@ function ViewAnimation(scaling){
         return this.scene;
     };
 }
-// Class to process lines
+// Class to draw the vessel model as line segments
+// (MEHLISSA: models are exchangeable and coloured by vessel group)
 function ViewVasculature(viewAnimation){
-    this.line;
+    this.line = null;
     this.scale = 1;
     this.vertices = [];
+    this.colors = [];
+    this.model = null;
+    this.visibility = "4";
     this.setScale = function(scale){
         this.scale = scale;
     };
     // Adds a line into the view (used to build a vasculature)
-    this.addLine = function(x, y, z, x2, y2, z2) {
+    this.addLine = function(x, y, z, x2, y2, z2, color) {
         this.vertices.push( x* this.scale,  y* this.scale, z* this.scale);
         this.vertices.push(x2* this.scale,  y2* this.scale, z2* this.scale);
-
+        let c = color || new THREE.Color(0xffffff);
+        this.colors.push(c.r, c.g, c.b, c.r, c.g, c.b);
     };
-    // Build the vasculature
+    // Replaces the displayed model. model: object as written by
+    // tools/bvsvis_models.py (coords, groups); groups: BVSVIS_GROUPS
+    this.setModel = function(model, groups){
+        this.model = model;
+        this.vertices = [];
+        this.colors = [];
+        let palette = groups.map(function (g) {return new THREE.Color(g.color);});
+        for (let i = 0; i < model.count; i++) {
+            let c = model.coords;
+            let o = 6 * i;
+            this.addLine(c[o], c[o + 1], c[o + 2], c[o + 3], c[o + 4], c[o + 5],
+                palette[model.groups[i]]);
+        }
+        this.initVasculature();
+    };
+    // Build the vasculature (removes a previously shown model)
     this.initVasculature = function () {
+        if (this.line !== null) {
+            viewAnimation.getScene().remove(this.line);
+            this.line.geometry.dispose();
+            this.line.material.dispose();
+        }
         let geometry = new THREE.BufferGeometry();
         geometry.addAttribute( 'position', new THREE.Float32BufferAttribute( this.vertices, 3 ) );
+        geometry.addAttribute( 'color', new THREE.Float32BufferAttribute( this.colors, 3 ) );
         geometry.computeBoundingSphere();
-        let material = new THREE.LineBasicMaterial({color: 0xffffff, transparent: true, opacity: 1});
-        this.line = new THREE.LineSegments(geometry, material);
+        this.line = new THREE.LineSegments(geometry, this.makeMaterial(this.visibility));
         viewAnimation.getScene().add(this.line);
+    };
+    // 0 hidden, 1-4 coloured with increasing opacity, 5 all white
+    this.makeMaterial = function (visibility) {
+        let opacity = {"0": 0, "1": 0.25, "2": 0.5, "3": 0.75, "4": 1}[visibility];
+        if (opacity === undefined) {
+            return new THREE.LineBasicMaterial({color: 0xffffff, transparent: true, opacity: 1});
+        }
+        return new THREE.LineBasicMaterial({vertexColors: THREE.VertexColors, transparent: true,
+            opacity: opacity, visible: opacity > 0});
     };
     // Sets the visibility
     this.setVisibility = function (visibility){
-        if (visibility === "0"){
-            this.line.material = new THREE.LineBasicMaterial({color: 0xffffff, transparent: true, opacity: 0});
-        } else if (visibility === "4"){
-            this.line.material = new THREE.LineBasicMaterial({color: 0xffffff, transparent: true, opacity: 1});
-        } else if (visibility === "3"){
-            this.line.material = new THREE.LineBasicMaterial({color: 0xffffff, transparent: true, opacity: 0.75});
-        } else if (visibility === "2"){
-            this.line.material = new THREE.LineBasicMaterial({color: 0xffffff, transparent: true, opacity: 0.5});
-        } else if (visibility === "1"){
-            this.line.material = new THREE.LineBasicMaterial({color: 0xffffff, transparent: true, opacity: 0.25});
-        } else {
-            this.line.material = new THREE.LineBasicMaterial({color: 0x0000ff, transparent: true, opacity: 1});
+        this.visibility = visibility;
+        if (this.line !== null) {
+            this.line.material.dispose();
+            this.line.material = this.makeMaterial(visibility);
         }
     }
 }
