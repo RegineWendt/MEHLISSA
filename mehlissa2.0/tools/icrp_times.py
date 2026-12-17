@@ -61,6 +61,10 @@ TISSUE = {"fat": (5, 5), "brain": (12, 1.2), "stomach/oesophagus": (1, 1),
           "thyroid": (1.5, 0.06), "lymph nodes": (1.7, 0.2),
           "gonads": (0.05, 0.04), "urinary bladder": (0.06, 0.02),
           "other": (1.39, 1.92)}
+# Monahan et al. 2024 (CEUS, healthy, range midpoints): brain 4.2-12.5 s,
+# intestine 2.6-10.9 s, kidney 2.2-9 s
+MONAHAN = {"brain": 8.35, "small intestine": 6.75, "large intestine": 6.75,
+           "kidneys": 5.6}
 SOMATIC = ["fat", "skeletal muscle", "skeleton", "skin", "lymph nodes",
            "other"]
 
@@ -303,9 +307,18 @@ def main(argv=None):
     ap.add_argument("--gamma", type=float, default=3.0)
     ap.add_argument("--alpha", type=float, default=1.0)
     ap.add_argument("--d-c", type=float, default=0.001)
+    ap.add_argument("--variant", choices=["icrp", "monahan"], default="icrp",
+                    help="monahan: sensitivity run, organ transit of brain, "
+                         "kidneys and intestine set to the midpoints of the "
+                         "CEUS ranges of Monahan et al. 2024")
     a = ap.parse_args(argv)
+    if a.variant == "monahan":
+        # volume share that gives the measured mean transit time
+        for tissue, t in MONAHAN.items():
+            q = TISSUE[tissue][0]
+            TISSUE[tissue] = (q, q * t / T_TOTAL)
     times, rep = bp3d(a) if a.model == "bp3d" else old95(a)
-    note = (f"model {a.model}, transitions {os.path.basename(a.transitions)}"
+    note = (f"variant {a.variant}, model {a.model}, transitions {os.path.basename(a.transitions)}"
             f", gamma {a.gamma}, alpha {a.alpha}; heartTransitTime "
             f"{rep['heart_time']:.4g}")
     write_times(times, a.output, note)

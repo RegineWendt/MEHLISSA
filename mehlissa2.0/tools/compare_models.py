@@ -62,7 +62,7 @@ def vessel_lengths(network):
 
 
 def region_of(model, meta):
-    if model == "old95":
+    if model.startswith("old95"):
         return lambda v: OLD_GROUPS.get(v)
     import importlib.util
     spec = importlib.util.spec_from_file_location(
@@ -99,6 +99,7 @@ def analyse_run(prefix, left, right, lengths, region, duration):
              / total_len for t in times]
     return {
         "full_median": statistics.median(full),
+        "full_mean": statistics.mean(full),
         "systemic_median": statistics.median(float(r["duration"])
                                              for r in sys_h),
         "pulmonary_median": statistics.median(float(r["duration"])
@@ -117,7 +118,7 @@ def analyse_run(prefix, left, right, lengths, region, duration):
 def write_tables(summary, rundir):
     """Per-run metrics and coverage curves as CSV (small enough to commit;
     the raw flow logs are not)."""
-    keys = ["full_median", "systemic_median", "pulmonary_median",
+    keys = ["full_median", "full_mean", "systemic_median", "pulmonary_median",
             "two_beds_share", "no_bed", "coverage_vessels", "coverage_length"]
     with open(os.path.join(rundir, "per_run.csv"), "w", newline="") as f:
         w = csv.writer(f)
@@ -170,7 +171,8 @@ def main():
              "vessels": len(lengths),
              "vessel_length_m": sum(l for k, l in lengths.values()) / 100,
              "runtime_s": mean_sd(runtime[model])}
-        for key in ["full_median", "systemic_median", "pulmonary_median",
+        for key in ["full_median", "full_mean", "systemic_median",
+                    "pulmonary_median",
                     "two_beds_share", "coverage_vessels", "coverage_length"]:
             s[key] = mean_sd([r[key] for r in runs])
         s["no_bed_total"] = sum(r["no_bed"] for r in runs)
@@ -180,9 +182,9 @@ def main():
         summary[model] = s
         print(f"== {model}: {s['runs']} runs, {s['vessels']} vessels, "
               f"{s['vessel_length_m']:.1f} m")
-        for key in ["full_median", "systemic_median", "pulmonary_median",
-                    "two_beds_share", "coverage_vessels", "coverage_length",
-                    "runtime_s"]:
+        for key in ["full_median", "full_mean", "systemic_median",
+                    "pulmonary_median", "two_beds_share", "coverage_vessels",
+                    "coverage_length", "runtime_s"]:
             m, sd = s[key]
             print(f"  {key:18s} {m:9.3f} ± {sd:.3f}")
         print(f"  half circuits without capillary bed: {s['no_bed_total']}")
