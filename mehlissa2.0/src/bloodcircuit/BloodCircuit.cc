@@ -389,45 +389,67 @@ double BloodCircuit::GetSpeedClassOfBloodVesselType(BloodVesselType type) {
 }
 
 void BloodCircuit::ReadInBloodCircuit(string fileName) {
+    // Expected line format (unit cm, decimals allowed):
+    //   ID,Kind,x_start,y_start,z_start,x_end,y_end,z_end[,unused...]
+    // Kind: 0 = artery, 1 = vein, 2 = organ / capillary transition.
+    // Columns after the eighth are ignored. Empty lines are skipped.
+    // Any malformed line aborts loading with an error naming the line.
     cout << "Loading flow network from: " << fileName << endl;
     std::ifstream infile{fileName};
-    if (infile.good()) {
-        try {
-            std::vector<int> numbers;
-            numbers.resize(valuesPerLine);
-            std::string buffer;
-            std::string line;
-            int errorflag = 0;
-            // while (infile.good()) {
-            while (std::getline(infile, line)) {
-                // cout << line << endl;
-                std::stringstream lineStream(line);
-                for (auto &&elem : numbers) {
-                    if (std::getline(lineStream, buffer, ',')) {
-                        elem = std::stoi(buffer);
-                    } else {
-                        elem = 0;
-                        errorflag = 1;
-                    }
-                }
-                if (errorflag == 0) {
-                    if (numbers[1] < 3) {
-                        AddVesselData(
-                            numbers[0], (BloodVesselType)numbers[1],
-                            Position(numbers[2], numbers[3], numbers[4]),
-                            Position(numbers[5], numbers[6], numbers[7]));
-                    }
-                }
-            }
-            cout << "bloodcircuit loaded from " << fileName << endl;
-        } catch (const exception &e) {
-            cout << "Exception during bloodcircuit laoding procedure: "
-                 << e.what() << endl;
-        }
-    } else { // Old way of loading data
+    if (!infile.good())
         throw runtime_error("NO VALID CSV FILE FOUND! Please provide a valid "
-                            "'vasculatures.csv'");
+                            "'vasculatures.csv' (" +
+                            fileName + ")");
+    const unsigned int requiredValues = 8;
+    std::string line;
+    unsigned int lineNumber = 0;
+    while (std::getline(infile, line)) {
+        lineNumber++;
+        if (line.find_first_not_of(" \t\r,") == std::string::npos)
+            continue; // empty line
+        std::stringstream lineStream(line);
+        std::string buffer;
+        std::vector<double> numbers;
+        while (numbers.size() < requiredValues &&
+               std::getline(lineStream, buffer, ',')) {
+            size_t parsed = 0;
+            double value = 0;
+            try {
+                value = std::stod(buffer, &parsed);
+            } catch (const exception &) {
+                parsed = 0;
+            }
+            if (parsed == 0 ||
+                buffer.find_first_not_of(" \t\r", parsed) !=
+                    std::string::npos)
+                throw runtime_error(fileName + ":" + to_string(lineNumber) +
+                                    ": not a number: '" + buffer + "'");
+            numbers.push_back(value);
+        }
+        if (numbers.size() < requiredValues)
+            throw runtime_error(fileName + ":" + to_string(lineNumber) +
+                                ": expected at least 8 values, found " +
+                                to_string(numbers.size()));
+        int id = (int)numbers[0];
+        int kind = (int)numbers[1];
+        if (id != numbers[0] || kind != numbers[1] || kind < 0 || kind > 2)
+            throw runtime_error(fileName + ":" + to_string(lineNumber) +
+                                ": invalid ID or Kind");
+        if (m_bloodvessels.count(id))
+            throw runtime_error(fileName + ":" + to_string(lineNumber) +
+                                ": duplicate vessel ID " + to_string(id));
+        AddVesselData(id, (BloodVesselType)kind,
+                      Position(numbers[2], numbers[3], numbers[4]),
+                      Position(numbers[5], numbers[6], numbers[7]));
     }
+    // The simulator addresses vessels by ID 1..N.
+    for (unsigned int i = 1; i <= m_bloodvessels.size(); i++)
+        if (!m_bloodvessels.count(i))
+            throw runtime_error("Vessel IDs must be consecutive from 1, "
+                                "missing ID " +
+                                to_string(i));
+    cout << "bloodcircuit loaded from " << fileName << " ("
+         << m_bloodvessels.size() << " vessels)" << endl;
 }
 
 void BloodCircuit::AddVesselData(int id, BloodVesselType type, Position start,

@@ -54,8 +54,6 @@ namespace bloodcircuit {
  */
 class BloodCircuit {
 private:
-    unsigned int valuesPerLine = 9;
-
     unsigned int injectionVesselID = 1;
 
     // A map of m_bloodvesselId to BloodVessel.
