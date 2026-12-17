@@ -92,7 +92,7 @@ int main(int argc, char *argv[]) {
                 "transitionsFile")(
                 "fingerprintFile",
                 po::value<string>(&fingerprintFile)
-                    ->default_value("../data/95_fingerprint.csv"),
+                    ->default_value("../data/95_fingerprints.csv"),
                 "fingerprintFile");
         po::variables_map vm;
         po::store(po::parse_command_line(argc, argv, desc), vm);

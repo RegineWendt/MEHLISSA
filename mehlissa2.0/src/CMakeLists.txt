@@ -33,9 +33,23 @@ add_executable(MehlissaCancer
     experiments/start-cartcelltherapy.cc
 )
 
+add_executable(Mehlissa
+    experiments/start-mehlissa.cc
+)
+
 include_directories(${Boost_INCLUDE_DIRS})
 target_link_libraries(MehlissaCancer PRIVATE MehlissaLib 
                       ${Boost_LIBRARIES})
 
+target_link_libraries(Mehlissa PRIVATE MehlissaLib
+                      ${Boost_LIBRARIES})
+
 set_property(TARGET MehlissaLib PROPERTY CXX_STANDARD 23)
 set_property(TARGET MehlissaCancer PROPERTY CXX_STANDARD 23)
+set_property(TARGET Mehlissa PROPERTY CXX_STANDARD 23)
+
+# Regression test: old 95-vessel model against stored reference outputs.
+enable_testing()
+add_test(NAME regression_95_v1
+         COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/../tests/regression/run_regression.sh
+                 $<TARGET_FILE_DIR:Mehlissa> v1)

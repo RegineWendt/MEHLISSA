@@ -45,14 +45,9 @@ int main(int argc, char *argv[]) {
         string transitionsFile;
         string fingerprintFile;
         double simStep;
-        int injectionVessel;
-        bool isDeterministic;
         int parallel;
         string simFile;
         string gwFile;
-        string networkFile;
-        string transitionsFile;
-        string fingerprintFile;
 
         po::options_description desc("Allowed options");
         desc.add_options()
@@ -96,7 +91,7 @@ int main(int argc, char *argv[]) {
                 "transitionsFile")(
                 "fingerprintFile",
                 po::value<string>(&fingerprintFile)
-                    ->default_value("../data/95_fingerprint.csv"),
+                    ->default_value("../data/95_fingerprints.csv"),
                 "fingerprintFile");
         po::variables_map vm;
         po::store(po::parse_command_line(argc, argv, desc), vm);
