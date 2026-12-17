@@ -28,8 +28,8 @@
     "length_total_m": 102.51
   },
   "step2": {
-    "segments": 4030,
-    "nodes": 3797,
+    "segments": 4032,
+    "nodes": 3798,
     "components": 17,
     "largest_component_nodes": 1271,
     "components_per_group": {
@@ -44,16 +44,16 @@
       "portal vein": 4.5,
       "pulmonary artery": 4.5,
       "pulmonary vein": 3.87,
-      "systemic artery": 43.32,
+      "systemic artery": 43.33,
       "systemic vein": 47.48
     },
-    "length_total_m": 103.65
+    "length_total_m": 103.66
   },
   "step3": {
-    "segments": 4078,
-    "nodes": 3822,
+    "segments": 4080,
+    "nodes": 3823,
     "components": 3,
-    "largest_component_nodes": 1851,
+    "largest_component_nodes": 1852,
     "components_per_group": {
       "heart organ": 2,
       "portal vein": 1,
@@ -68,16 +68,16 @@
       "portal vein": 4.5,
       "pulmonary artery": 4.42,
       "pulmonary vein": 3.87,
-      "systemic artery": 43.89,
+      "systemic artery": 43.9,
       "systemic vein": 47.65
     },
-    "length_total_m": 104.64
+    "length_total_m": 104.65
   },
   "step4": {
-    "segments": 5626,
-    "nodes": 4447,
+    "segments": 5630,
+    "nodes": 4449,
     "components": 1,
-    "largest_component_nodes": 4447,
+    "largest_component_nodes": 4449,
     "components_per_group": {
       "heart organ": 2,
       "portal vein": 1,
@@ -93,10 +93,10 @@
       "portal vein": 4.5,
       "pulmonary artery": 4.42,
       "pulmonary vein": 3.87,
-      "systemic artery": 43.89,
+      "systemic artery": 43.9,
       "systemic vein": 47.65
     },
-    "length_total_m": 116.75
+    "length_total_m": 116.77
   },
   "transitions_by_region": {
     "abdominal wall": {
@@ -168,8 +168,8 @@
       "length_cm": 3.3
     },
     "pelvis": {
-      "n": 48,
-      "length_cm": 109.7
+      "n": 49,
+      "length_cm": 110.0
     },
     "spleen": {
       "n": 15,
@@ -762,6 +762,17 @@
       ]
     },
     {
+      "step": "2c-continuations",
+      "max_cm": 3.0,
+      "joined": [
+        {
+          "pair": "left external iliac artery -> left femoral artery",
+          "status": "added",
+          "length_cm": 1.02
+        }
+      ]
+    },
+    {
       "step": 3,
       "island_links": 3,
       "gap_fills": [
@@ -881,8 +892,8 @@
     },
     {
       "step": "3-orient",
-      "flipped_vs_converter": 986,
-      "bp3d_segments": 3723,
+      "flipped_vs_converter": 987,
+      "bp3d_segments": 3724,
       "unreached": 6,
       "ties": 0
     },
@@ -899,13 +910,13 @@
     },
     {
       "step": 4,
-      "capillary_transitions": 932,
-      "companion": 73,
+      "capillary_transitions": 933,
+      "companion": 74,
       "nearest_point": 859,
-      "split_segments": 500,
-      "length_cm_total": 1217.5,
+      "split_segments": 501,
+      "length_cm_total": 1217.9,
       "length_cm_median": 1.03,
-      "length_cm_p90": 2.74,
+      "length_cm_p90": 2.73,
       "length_cm_max": 6.4
     },
     {
@@ -931,10 +942,10 @@
     },
     {
       "step": "4-check",
-      "nodes": 4447,
-      "edges": 5626,
+      "nodes": 4449,
+      "edges": 5630,
       "strongly_connected_components": 1,
-      "largest_scc_nodes": 4447,
+      "largest_scc_nodes": 4449,
       "nodes_outside_largest_scc": 0
     }
   ]

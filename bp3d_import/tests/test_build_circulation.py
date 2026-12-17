@@ -281,3 +281,16 @@ def test_vein_fill_is_routed_lateral_of_artery_fill():
     assert len(new) > 2 and info["rerouted_lateral"]
     assert max(p[0] for p in new[1:-1]) > 0.7    # goes around on the left (+x) side
     assert info["min_distance_to_artery_cm"] >= 0.75 * 0.85
+
+
+def test_continuation_joins_unconnected_named_vessels():
+    names = {"FJi": ["left external iliac artery"], "FJf": ["left femoral artery"]}
+    iliac = seg(1, bc.ARTERY, [0, 0, 0], [0, -5, 0], "FJi")
+    femoral = seg(2, bc.ARTERY, [0.5, -6, 0], [0.5, -20, 0], "FJf")   # 1.1 cm away, not connected
+    m = bc.step2c_continuations(bc.Model(segments=[iliac, femoral]), names)
+    joined = [s for s in m.segments if getattr(s, "label", "").startswith("continuation")]
+    assert len(joined) == 1
+    assert m.log[-1]["joined"][0]["pair"] == "left external iliac artery -> left femoral artery"
+    # already connected: nothing added
+    m2 = bc.step2c_continuations(m, names)
+    assert len(m2.segments) == len(m.segments)

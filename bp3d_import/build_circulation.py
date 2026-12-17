@@ -614,6 +614,57 @@ def _route_lateral(pts, segments, gf, diameter_cm, n=81):
                  "min_distance_to_artery_cm": round(d2, 2), "required_cm": round(sep, 2)}
 
 
+# Named vessels that continue into each other (textbook anatomy: the external
+# iliac artery becomes the femoral artery at the inguinal ligament, etc.).
+# If the data do not connect them within CONTINUATION_MAX_CM along the vessels,
+# the end of the distal vessel closest to the proximal one is joined to it.
+# Found by the simulation check: the left femoral artery was only fed through
+# the inferior epigastric artery, the left external iliac artery ran into the
+# superficial epigastric artery.
+CONTINUATIONS = [
+    ("external iliac artery", "femoral artery"), ("femoral artery", "popliteal artery"),
+    ("common iliac artery", "external iliac artery"), ("common iliac artery", "internal iliac artery"),
+    ("subclavian artery", "axillary artery"), ("axillary artery", "brachial artery"),
+    ("popliteal artery", "anterior tibial artery"), ("popliteal artery", "posterior tibial artery"),
+    ("brachial artery", "radial artery"), ("brachial artery", "ulnar artery"),
+    ("femoral vein", "external iliac vein"), ("popliteal vein", "femoral vein"),
+    ("external iliac vein", "common iliac vein"), ("internal iliac vein", "common iliac vein"),
+    ("axillary vein", "subclavian vein"), ("subclavian vein", "brachiocephalic vein"),
+    ("internal jugular vein", "brachiocephalic vein"), ("great saphenous vein", "femoral vein"),
+]
+CONTINUATION_MAX_CM = 3.0
+
+
+def step2c_continuations(model, element_names, max_cm=CONTINUATION_MAX_CM):
+    """Make sure every pair in CONTINUATIONS (left and right) is connected."""
+    segs = list(model.segments)
+    out = []
+    for a, b in CONTINUATIONS:
+        for side in ("left ", "right "):
+            fa = _files_named(segs, element_names, side + a)
+            fb = _files_named(segs, element_names, side + b)
+            if not fa or not fb:
+                continue
+            g = to_graph(segs)
+            na = {k for t in segs if t.bp3d_file in fa for k in seg_keys(t)}
+            nb = {k for t in segs if t.bp3d_file in fb for k in seg_keys(t)}
+            dist = nx.multi_source_dijkstra_path_length(g, na, cutoff=max_cm, weight="length")
+            if any(k in dist for k in nb):
+                continue
+            # the distal/draining vessel is joined to the closest point of the other
+            fill = {"child": side + b, "parent": side + a,
+                    "child_end": "closest_to_parent", "parent_at": "closest_point"}
+            res = add_gap_fills(segs, element_names, [fill])
+            for t in segs:
+                if getattr(t, "label", "") == f"gap fill: {side + a} -> {side + b}":
+                    t.label = f"continuation: {side + a} -> {side + b}"
+            out.append({"pair": f"{side + a} -> {side + b}", **{k: v for k, v in res[0].items() if k != "fill"}})
+    m = Model(segments=segs, removed=model.removed, log=list(model.log))
+    m.bridges = getattr(model, "bridges", [])
+    m.log.append({"step": "2c-continuations", "max_cm": max_cm, "joined": out})
+    return m
+
+
 def _closest_end(segments, files, kind=None, open_only=True, g=None):
     """End node of the given files that is closest to the origin (heart)."""
     best = None
@@ -1195,7 +1246,7 @@ def main():
               "shared_artery_vein_nodes": shared_av_nodes(segs)}
     m = step1_clean(segs, names, args.set_meshes == "keep")
     after = metrics(m.segments)
-    m2 = step2b_lumen_joins(step2_close_gaps(m, args.gap_cm))
+    m2 = step2c_continuations(step2b_lumen_joins(step2_close_gaps(m, args.gap_cm)), names)
     m3 = step3_heart_and_direction(m2, names, args.gap_cm)
     m3 = remove_unreached(orient(m3, names), names)
     s3 = metrics(m3.segments)
