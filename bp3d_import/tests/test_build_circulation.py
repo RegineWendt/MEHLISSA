@@ -222,3 +222,15 @@ def test_skeleton_splits_t_shaped_tube_into_branches():
     assert 100 < total < 135  # 80 + 40 mm, minus the overlap inside the trunk
     for _, r in lines:
         assert 2.0 < r < 4.0
+
+
+def test_lumen_join_connects_end_inside_parent_lumen():
+    # parent artery along y, branch whose end lies 0.3 cm beside it (radius 0.5)
+    # and that is already connected to the parent elsewhere (same component)
+    P = bc.Segment(1, bc.ARTERY, np.array([0., 0, 0]), np.array([0., 10, 0]), "FJP", 1.0)
+    C1 = bc.Segment(2, bc.ARTERY, np.array([0.3, 5, 0]), np.array([4., 5, 0]), "FJC", 0.2)
+    C2 = bc.Segment(3, bc.ARTERY, np.array([4., 5, 0]), np.array([0., 10, 0]), "FJD", 0.2)
+    m = bc.step2b_lumen_joins(bc.Model(segments=[P, C1, C2]))
+    assert m.log[-1]["lumen_joins"] == 1
+    j = m.log[-1]["joins"][0]
+    assert (j["from_file"], j["to_file"]) == ("FJC", "FJP")

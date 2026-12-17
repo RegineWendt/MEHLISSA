@@ -216,8 +216,17 @@ def circuit_of(kind, names):
     return "systemic"
 
 
+# Meshes that duplicate other meshes of the same vessel (same lumen). Keeping
+# both creates parallel paths; branches then attach to one copy only.
+REDUNDANT_FILES = {
+    # 'descending aorta' covers the same lumen as 'descending thoracic aorta'
+    # (FJ1931) + 'abdominal aorta' (FJ1932), which carry the specific names.
+    "FJ3427": "duplicate of FJ1931 + FJ1932 (descending thoracic + abdominal aorta)",
+}
+
+
 def step1_clean(segments, element_names):
-    """Separate node sets per kind and circuit, drop exact duplicates and set meshes."""
+    """Separate node sets per kind and circuit, drop exact duplicates, redundant and set meshes."""
     for s in segments:
         s.circuit = circuit_of(s.kind, element_names.get(s.bp3d_file, []))
     model = Model(segments=[])
@@ -229,6 +238,9 @@ def step1_clean(segments, element_names):
     for s in segments:
         if s.bp3d_file in set_files:
             removed["set_mesh"].append(s)
+            continue
+        if s.bp3d_file in REDUNDANT_FILES:
+            removed["redundant_mesh"].append(s)
             continue
         a, b = node_key(s, s.start), node_key(s, s.end)
         if a == b:
@@ -354,6 +366,77 @@ def step2_close_gaps(model, tol_cm=1.5, end_tol_cm=0.1, any_node_max_nodes=0):
     return out
 
 
+def step2b_lumen_joins(model, min_radius_cm=0.15, end_tol_cm=0.1):
+    """Join vessel ends that lie inside the lumen of another vessel of the same group.
+
+    A vessel whose end point lies within the radius of another vessel's centre
+    line branches from (or drains into) that vessel. Step 2 only bridges gaps
+    between different components, so such ends stay unconnected when both
+    vessels already belong to one component through some other route (e.g.
+    the left coronary artery trunk ending inside the ascending aorta). The end
+    is joined to the closest point of that vessel unless the two are already
+    connected near this point (graph distance <= 2 * radius + gap + 1 cm).
+    """
+    segs = list(model.segments)
+    joins = []
+    files = defaultdict(list)
+    for i, s in enumerate(segs):
+        if s.origin == "bp3d" and s.bp3d_file:
+            files[s.bp3d_file].append(i)
+    cand = []
+    for f, ix in files.items():
+        cnt = defaultdict(int)
+        for i in ix:
+            cnt[node_key(segs[i], segs[i].start)] += 1
+            cnt[node_key(segs[i], segs[i].end)] += 1
+        for k, c in cnt.items():
+            if c == 1:
+                cand.append((f, k))
+    for f, k in cand:
+        g = to_graph(segs)
+        p = np.array(k[2:], float)
+        idx = [j for j, t in enumerate(segs) if t.origin == "bp3d" and t.bp3d_file and t.bp3d_file != f
+               and t.kind == k[0] and t.circuit == k[1]]
+        if not idx:
+            continue
+        A = np.array([segs[j].start for j in idx]); B = np.array([segs[j].end for j in idx])
+        r = np.array([max(segs[j].diameter_cm / 2 if np.isfinite(segs[j].diameter_cm) else 0, min_radius_cm)
+                      for j in idx])
+        d, t, q = _closest_on_segments(p, A, B)
+        m = int(np.argmin(d - r))
+        if d[m] >= r[m]:
+            continue
+        j = idx[m]
+        tgt = segs[j]
+        ka, kb = node_key(tgt, tgt.start), node_key(tgt, tgt.end)
+        cutoff = 2 * r[m] + d[m] + 1.0
+        dist = nx.single_source_dijkstra_path_length(g, k, cutoff=cutoff, weight="length")
+        if ka in dist or kb in dist:
+            continue          # already connected locally
+        qq, seglen = q[m], tgt.length
+        if t[m] * seglen <= end_tol_cm:
+            qq = tgt.start.copy()
+        elif (1 - t[m]) * seglen <= end_tol_cm:
+            qq = tgt.end.copy()
+        else:
+            segs[j] = Segment(tgt.sid, tgt.kind, tgt.start.copy(), qq.copy(), tgt.bp3d_file,
+                              tgt.diameter_cm, tgt.origin, tgt.circuit)
+            segs.append(Segment(tgt.sid, tgt.kind, qq.copy(), tgt.end.copy(), tgt.bp3d_file,
+                                tgt.diameter_cm, tgt.origin, tgt.circuit))
+        src_d = next(segs[i].diameter_cm for i in files[f])
+        if np.linalg.norm(qq - p) * 1.0 >= 10 ** -COORD_DECIMALS:
+            br = Segment(0, k[0], p.copy(), np.array(qq, float), "", src_d, "bridge", k[1])
+            br.label = f"lumen join: {f} -> {tgt.bp3d_file}"
+            segs.append(br)
+        joins.append({"from_file": f, "to_file": tgt.bp3d_file, "length_cm": round(float(d[m]), 2),
+                      "target_radius_cm": round(float(r[m]), 2)})
+    out = Model(segments=segs, removed=model.removed, log=list(model.log))
+    out.bridges = getattr(model, "bridges", [])
+    out.log.append({"step": "2b", "lumen_joins": len(joins),
+                    "length_cm": round(sum(x["length_cm"] for x in joins), 1), "joins": joins})
+    return out
+
+
 # ------------------------------------------------- step 3: heart, direction
 
 # Vessel segments that are missing in BP3D but whose course is anatomically
@@ -402,13 +485,8 @@ GAP_FILLS = [
      "child_end": "highest", "parent_at": "lowest_end"},
     {"child": "right dorsal artery of penis", "parent": "right internal iliac artery",
      "child_end": "highest", "parent_at": "lowest_end"},
-    # The left gastric vein ends in the hepatic portal vein (textbook anatomy,
-    # Gray's Anatomy; variant: splenic vein). In BP3D its end meets the right
-    # gastric and a pancreaticoduodenal vein 0.5 cm beside the portal trunk but
-    # is not joined to it; the fill joins this confluence to the nearest point of
-    # the portal trunk.
-    {"child": "left gastric vein", "parent": "hepatic portal vein",
-     "child_end": "closest_to_parent", "parent_at": "closest_point"},
+    # (left gastric vein -> portal trunk: handled generally by step2b_lumen_joins,
+    # its end lies 1 mm beside the trunk inside the lumen)
 ]
 
 # Heart: BP3D concept names of the vessels that open into the heart.
@@ -922,6 +1000,29 @@ def check_closed(model):
 
 # ------------------------------------------------------------------ output
 
+def final_cleanup(model, decimals=2):
+    """Drop segments that are zero-length after rounding and exact duplicates
+    (same rounded start and end and kind). Neither changes the topology."""
+    seen, keep, dropped = set(), [], {"zero_length": 0, "duplicate": 0}
+    for s in model.segments:
+        a = tuple(np.round(s.start, decimals)); b = tuple(np.round(s.end, decimals))
+        if s.keys is None and a == b:
+            dropped["zero_length"] += 1
+            continue
+        k = (s.kind, a, b)
+        if k in seen:
+            dropped["duplicate"] += 1
+            continue
+        seen.add(k)
+        keep.append(s)
+    out = Model(segments=keep, removed=model.removed, log=list(model.log))
+    for attr in ("transitions", "bridges"):
+        if hasattr(model, attr):
+            setattr(out, attr, getattr(model, attr))
+    out.log.append({"step": "final-cleanup", **dropped})
+    return out
+
+
 def write_bvs_csv(segments, path, decimals=2):
     """Write the model in the format of mehlissa2.0/data/95_vasculature.csv:
     ID,Kind,x_start,y_start,z_start,x_end,y_end,z_end,0,   (cm, trailing comma)
@@ -979,7 +1080,7 @@ def main():
               "shared_artery_vein_nodes": shared_av_nodes(segs)}
     m = step1_clean(segs, names)
     after = metrics(m.segments)
-    m2 = step2_close_gaps(m, args.gap_cm)
+    m2 = step2b_lumen_joins(step2_close_gaps(m, args.gap_cm))
     m3 = step3_heart_and_direction(m2, names, args.gap_cm)
     m3 = remove_unreached(orient(m3, names), names)
     s3 = metrics(m3.segments)
@@ -989,6 +1090,7 @@ def main():
     else:
         m4 = step4_local_transitions(m3, names)
         detail = {"transitions_by_region": m4.transitions}
+    m4 = final_cleanup(m4)
     check_closed(m4)
     out = {"input": before, "step1": after, "step2": metrics(m2.segments),
            "step3": s3, "step4": metrics(m4.segments), **detail, "log": m4.log}
