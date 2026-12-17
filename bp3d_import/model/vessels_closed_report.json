@@ -1,35 +1,35 @@
 {
   "input": {
-    "segments": 3322,
-    "nodes_without_kind_separation": 3220,
-    "components_without_kind_separation": 193,
+    "segments": 3534,
+    "nodes_without_kind_separation": 3396,
+    "components_without_kind_separation": 194,
     "shared_artery_vein_nodes": 0
   },
   "step1": {
-    "segments": 2979,
-    "nodes": 3027,
-    "components": 191,
+    "segments": 3172,
+    "nodes": 3200,
+    "components": 192,
     "largest_component_nodes": 439,
     "components_per_group": {
       "portal vein": 6,
       "pulmonary artery": 31,
       "pulmonary vein": 35,
-      "systemic artery": 53,
+      "systemic artery": 54,
       "systemic vein": 66
     },
-    "open_ends": 831,
+    "open_ends": 878,
     "length_m": {
       "portal vein": 4.65,
       "pulmonary artery": 4.52,
       "pulmonary vein": 3.84,
-      "systemic artery": 37.03,
+      "systemic artery": 40.8,
       "systemic vein": 37.02
     },
-    "length_total_m": 87.05
+    "length_total_m": 90.83
   },
   "step2": {
-    "segments": 3304,
-    "nodes": 3176,
+    "segments": 3498,
+    "nodes": 3349,
     "components": 15,
     "largest_component_nodes": 1118,
     "components_per_group": {
@@ -39,21 +39,21 @@
       "systemic artery": 4,
       "systemic vein": 3
     },
-    "open_ends": 653,
+    "open_ends": 699,
     "length_m": {
       "portal vein": 4.66,
       "pulmonary artery": 4.62,
       "pulmonary vein": 3.93,
-      "systemic artery": 37.26,
+      "systemic artery": 41.04,
       "systemic vein": 37.28
     },
-    "length_total_m": 87.76
+    "length_total_m": 91.53
   },
   "step3": {
-    "segments": 3320,
-    "nodes": 3174,
+    "segments": 3516,
+    "nodes": 3347,
     "components": 3,
-    "largest_component_nodes": 1529,
+    "largest_component_nodes": 1702,
     "components_per_group": {
       "heart organ": 2,
       "portal vein": 1,
@@ -62,22 +62,22 @@
       "systemic artery": 1,
       "systemic vein": 1
     },
-    "open_ends": 636,
+    "open_ends": 679,
     "length_m": {
       "heart organ": 0.3,
       "portal vein": 4.66,
       "pulmonary artery": 4.54,
       "pulmonary vein": 3.93,
-      "systemic artery": 37.85,
+      "systemic artery": 41.74,
       "systemic vein": 37.19
     },
-    "length_total_m": 88.48
+    "length_total_m": 92.38
   },
   "step4": {
-    "segments": 4016,
-    "nodes": 3174,
+    "segments": 4260,
+    "nodes": 3347,
     "components": 1,
-    "largest_component_nodes": 3174,
+    "largest_component_nodes": 3347,
     "components_per_group": {
       "heart organ": 2,
       "portal vein": 1,
@@ -88,15 +88,15 @@
     },
     "open_ends": 0,
     "length_m": {
-      "capillary organ": 10.9,
+      "capillary organ": 12.58,
       "heart organ": 0.3,
       "portal vein": 4.66,
       "pulmonary artery": 4.54,
       "pulmonary vein": 3.93,
-      "systemic artery": 37.85,
+      "systemic artery": 41.74,
       "systemic vein": 37.19
     },
-    "length_total_m": 99.38
+    "length_total_m": 104.96
   },
   "transitions_by_region": {
     "abdominal wall": {
@@ -128,8 +128,8 @@
       "length_cm": 12.0
     },
     "head/neck": {
-      "n": 83,
-      "length_cm": 156.0
+      "n": 131,
+      "length_cm": 323.8
     },
     "heart wall": {
       "n": 48,
@@ -197,6 +197,7 @@
       "step": 1,
       "set_files": [
         "FJ1719",
+        "FJ1719M",
         "FJ1985",
         "FJ1994",
         "FJ2091",
@@ -215,19 +216,19 @@
         "FJ3431"
       ],
       "removed": {
-        "duplicate": 131,
-        "set_mesh": 212
+        "duplicate": 145,
+        "set_mesh": 217
       }
     },
     {
       "step": 2,
       "tol_cm": 1.5,
-      "links": 176,
+      "links": 177,
       "bridge_segments": 158,
-      "moved_ends": 18,
-      "split_segments": 167,
-      "to_segment_interior": 167,
-      "bridge_length_cm": 71.4
+      "moved_ends": 19,
+      "split_segments": 168,
+      "to_segment_interior": 168,
+      "bridge_length_cm": 71.7
     },
     {
       "step": 3,
@@ -245,6 +246,16 @@
         },
         {
           "fill": {
+            "child": "left internal carotid artery",
+            "parent": "left common carotid artery",
+            "child_end": "lowest",
+            "parent_at": "highest_end"
+          },
+          "status": "added",
+          "length_cm": 6.49
+        },
+        {
+          "fill": {
             "child": "right vertebral artery",
             "parent": "right subclavian artery",
             "child_end": "lowest",
@@ -252,6 +263,16 @@
           },
           "status": "added",
           "length_cm": 5.59
+        },
+        {
+          "fill": {
+            "child": "left vertebral artery",
+            "parent": "left subclavian artery",
+            "child_end": "lowest",
+            "parent_at": "closest_point"
+          },
+          "status": "added",
+          "length_cm": 5.42
         },
         {
           "fill": {
@@ -309,8 +330,8 @@
     },
     {
       "step": "3-orient",
-      "flipped_vs_converter": 922,
-      "bp3d_segments": 3150,
+      "flipped_vs_converter": 969,
+      "bp3d_segments": 3344,
       "unreached": 6,
       "ties": 0
     },
@@ -326,19 +347,19 @@
     },
     {
       "step": 4,
-      "capillary_transitions": 696,
-      "length_cm_total": 1090.1,
-      "length_cm_median": 1.33,
-      "length_cm_p90": 2.9,
+      "capillary_transitions": 744,
+      "length_cm_total": 1258.0,
+      "length_cm_median": 1.42,
+      "length_cm_p90": 3.39,
       "length_cm_max": 8.6,
       "skipped_ends": []
     },
     {
       "step": "4-check",
-      "nodes": 3174,
-      "edges": 3938,
+      "nodes": 3347,
+      "edges": 4182,
       "strongly_connected_components": 1,
-      "largest_scc_nodes": 3174,
+      "largest_scc_nodes": 3347,
       "nodes_outside_largest_scc": 0
     }
   ]

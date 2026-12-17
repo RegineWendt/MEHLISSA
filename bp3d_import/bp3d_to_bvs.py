@@ -44,7 +44,7 @@ def parse_parts_list(path):
     names = {}
     with open(path, encoding="utf-8", errors="ignore") as f:
         for line in f:
-            m = re.search(r"\b(FJ\d+|BP\d+)\b", line)
+            m = re.search(r"\b(FJ\d+M?|BP\d+)\b", line)
             if m:
                 names[m.group(1)] = line.strip().lower()
     return names
@@ -56,12 +56,12 @@ def parse_element_parts(path):
     names, compounds = {}, {}
     with open(path, encoding="utf-8", errors="ignore") as f:
         for line in f:
-            m = re.search(r"\b(FJ\d+)\b", line)
+            m = re.search(r"\b(FJ\d+M?)\b", line)
             if not m:
                 continue
             cols = [c.strip() for c in line.rstrip("\n").split("\t")]
             cname = next((c.lower() for c in cols
-                          if re.search(r"[a-zA-Z]{3}", c) and not re.fullmatch(r"(FMA|FJ|BP)\d+", c)), "")
+                          if re.search(r"[a-zA-Z]{3}", c) and not re.fullmatch(r"(FMA|FJ|BP)\d+M?", c)), "")
             fid = m.group(1)
             names[fid] = names.get(fid, "") + " | " + cname
             compounds.setdefault(cname, []).append(fid)

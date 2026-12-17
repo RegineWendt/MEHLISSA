@@ -163,3 +163,16 @@ def test_local_transitions_close_the_circulation():
     m = bc.step4_local_transitions(m, names)
     assert all(s.kind == bc.ORGAN for s in m.segments if s.origin == "capillary")
     assert bc.check_closed(m)["strongly_connected_components"] == 1
+
+
+def test_mirror_files_are_parsed(tmp_path):
+    # Left-side mirror meshes are named FJ....M; they must not be dropped.
+    import importlib, types
+    sys.modules.setdefault("trimesh", types.ModuleType("trimesh"))
+    conv = importlib.import_module("bp3d_to_bvs")
+    p = tmp_path / "ep.txt"
+    p.write_text("concept id\tname\telement file id\nFMA4062\tleft internal carotid artery\tFJ1682M\n"
+                 "FMA4061\tright internal carotid artery\tFJ1682\n")
+    names, _ = conv.parse_element_parts(str(p))
+    assert "left internal carotid artery" in names["FJ1682M"]
+    assert "left" not in names["FJ1682"]

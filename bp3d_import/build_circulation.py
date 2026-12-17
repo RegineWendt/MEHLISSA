@@ -364,8 +364,14 @@ GAP_FILLS = [
     # cervical part of the right internal carotid artery
     {"child": "right internal carotid artery", "parent": "right common carotid artery",
      "child_end": "lowest", "parent_at": "highest_end"},
-    # V1/V2 segment of the right vertebral artery, origin from the subclavian artery
+    # left side: in BP3D 4.0 the left head arteries are mirror files (FJ....M).
+    # Left common carotid artery arises from the aortic arch; ICA as on the right.
+    {"child": "left internal carotid artery", "parent": "left common carotid artery",
+     "child_end": "lowest", "parent_at": "highest_end"},
+    # V1/V2 segment of the vertebral artery, origin from the subclavian artery
     {"child": "right vertebral artery", "parent": "right subclavian artery",
+     "child_end": "lowest", "parent_at": "closest_point"},
+    {"child": "left vertebral artery", "parent": "left subclavian artery",
      "child_end": "lowest", "parent_at": "closest_point"},
     # Deep femoral artery is missing in BP3D. The lateral circumflex femoral artery
     # (LCFA) arises from the deep femoral artery in 76.1 % of limbs (Tomaszewski et
