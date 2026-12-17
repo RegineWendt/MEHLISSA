@@ -110,7 +110,32 @@ def analyse_run(prefix, left, right, lengths, region, duration):
         "coverage_vessels": cov_n[-1], "coverage_length": cov_l[-1],
         "coverage_curve_vessels": cov_n, "coverage_curve_length": cov_l,
         "times": times, "full": full,
+        "seed": int(re.search(r"_s(\d+)$", prefix).group(1)),
     }
+
+
+def write_tables(summary, rundir):
+    """Per-run metrics and coverage curves as CSV (small enough to commit;
+    the raw flow logs are not)."""
+    keys = ["full_median", "systemic_median", "pulmonary_median",
+            "two_beds_share", "no_bed", "coverage_vessels", "coverage_length"]
+    with open(os.path.join(rundir, "per_run.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["model", "seed"] + keys + [f"share_{g}" for g in GROUPS])
+        for m, s in sorted(summary.items()):
+            for seed, r in enumerate(s["_runs"], 1):
+                w.writerow([m, r["seed"]] + [r[k] for k in keys]
+                           + [r["region_share"][g] for g in GROUPS])
+    with open(os.path.join(rundir, "coverage_curves.csv"), "w",
+              newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["model", "seed", "time_s", "coverage_vessels",
+                    "coverage_length"])
+        for m, s in sorted(summary.items()):
+            for r in s["_runs"]:
+                for t, cn, cl in zip(r["times"], r["coverage_curve_vessels"],
+                                     r["coverage_curve_length"]):
+                    w.writerow([m, r["seed"], t, cn, cl])
 
 
 def mean_sd(values):
@@ -168,6 +193,7 @@ def main():
            for m, s in summary.items()}
     json.dump(out, open(os.path.join(args.rundir, "summary.json"), "w"),
               indent=1)
+    write_tables(summary, args.rundir)
     if args.figure:
         figure(summary, args.figure)
 
