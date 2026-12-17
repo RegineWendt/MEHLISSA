@@ -91,13 +91,14 @@ private:
                                         // succesfully
 
     // Connections
-    shared_ptr<BloodVessel> m_nextBloodVessel1;
-    shared_ptr<BloodVessel> m_nextBloodVessel2;
+    // Following vessels in the order they were connected (ascending ID).
+    vector<shared_ptr<BloodVessel>> m_nextBloodVessels;
     std::map<int, list<shared_ptr<Particle>>> reachedEndMap;
 
     // Transition probabilities for connections
-    double m_transitionto1; // probability blood flows to first vessel
-    double m_transitionto2; // probability blood flows to second vessel
+    // Probability that a particle continues into m_nextBloodVessels[k].
+    // Default: 1 for the first following vessel, 0 for all others.
+    vector<double> m_transitions;
                             // (if exists)
 
     // Stream settings
@@ -303,12 +304,17 @@ public:
     /**
      * \param value the following BloodVessel.
      */
-    void SetNextBloodVessel1(shared_ptr<BloodVessel> value);
+    void AddNextBloodVessel(shared_ptr<BloodVessel> value);
 
+    /// Following vessels in connection order.
+    const vector<shared_ptr<BloodVessel>> &GetNextBloodVessels();
+
+    /// Chooses the following vessel for a uniform draw in [0, 100000).
     /**
-     * \param value the following BloodVessel.
+     * The draw is compared with the cumulative transition probabilities,
+     * which reproduces the original two-branch rule exactly.
      */
-    void SetNextBloodVessel2(shared_ptr<BloodVessel> value);
+    shared_ptr<BloodVessel> ChooseNextBloodVessel(int draw);
 
     /**
      * \param value transition probability to choose the following BloodVessel.
@@ -319,6 +325,12 @@ public:
      * \param value transition probability to choose the following BloodVessel.
      */
     void SetTransition2(double value);
+
+    /// Sets the probability for the k-th following vessel (0-based).
+    void SetTransition(unsigned int k, double value);
+
+    /// Transition probabilities in connection order.
+    const vector<double> &GetTransitions();
 
     /**
      * Fingerprint functionality

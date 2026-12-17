@@ -28,8 +28,6 @@ BloodVessel::BloodVessel() {
     initStreams();
     m_changeStreamSet = true;
     m_basevelocity = 0;
-    m_transitionto1 = 1;
-    m_transitionto2 = 0;
     m_hasActiveFingerprintMessage = false;
     m_isGatewayVessel = false;
     injection.m_injectionTime = -1;
@@ -353,37 +351,20 @@ void BloodVessel::PerformTransferStep() {
 void BloodVessel::TransferStep(list<shared_ptr<Particle>> reachedEnd,
                                int stream) {
     list<shared_ptr<Particle>> reachedEndAgain;
-
-    int onetwo = -1;
     for (const shared_ptr<Particle> &botToTranspose : reachedEnd) {
-        onetwo = Randomizer::GetRandomValue(0, 100000);
-        // to v2
-        if (m_nextBloodVessel2 != 0 && (onetwo >= m_transitionto1 * 100000)) {
-            // fits next vessel?
-            if (transposeParticle(botToTranspose, shared_from_this(),
-                                  m_nextBloodVessel2, stream)) {
-                reachedEndAgain.push_back(botToTranspose);
-                m_nextBloodVessel2->TransferStep(reachedEndAgain, stream);
-                reachedEndAgain.clear();
-            } else {
-                m_nextBloodVessel2->m_bloodstreams[stream]->AddParticle(
-                    botToTranspose);
-            }
-        }
-        // to v1
-        else if (m_nextBloodVessel2 == 0 || onetwo < m_transitionto1 * 100000) {
-            // fits next vessel?
-            if (transposeParticle(botToTranspose, shared_from_this(),
-                                  m_nextBloodVessel1, stream)) {
-                reachedEndAgain.push_back(botToTranspose);
-                m_nextBloodVessel1->TransferStep(reachedEndAgain, stream);
-                reachedEndAgain.clear();
-            } else {
-                m_nextBloodVessel1->m_bloodstreams[stream]->AddParticle(
-                    botToTranspose);
-            }
+        // One draw per particle, also without a branch, as in the original
+        // code (keeps the random sequence of the 95-vessel model unchanged).
+        // The draw is truncated to an integer like before.
+        int draw = Randomizer::GetRandomValue(0, 100000);
+        shared_ptr<BloodVessel> next = ChooseNextBloodVessel(draw);
+        // does the particle move beyond the end of the next vessel?
+        if (transposeParticle(botToTranspose, shared_from_this(), next,
+                              stream)) {
+            reachedEndAgain.push_back(botToTranspose);
+            next->TransferStep(reachedEndAgain, stream);
+            reachedEndAgain.clear();
         } else {
-            cout << "ERROR! Did not transpose particle correctly" << endl;
+            next->m_bloodstreams[stream]->AddParticle(botToTranspose);
         }
     }
 }
@@ -634,17 +615,46 @@ void BloodVessel::SetBloodVesselType(BloodVesselType value) {
     m_bloodvesselType = value;
 }
 
-void BloodVessel::SetNextBloodVessel1(shared_ptr<BloodVessel> value) {
-    m_nextBloodVessel1 = value;
+void BloodVessel::AddNextBloodVessel(shared_ptr<BloodVessel> value) {
+    m_nextBloodVessels.push_back(value);
+    m_transitions.push_back(m_transitions.empty() ? 1.0 : 0.0);
 }
 
-void BloodVessel::SetNextBloodVessel2(shared_ptr<BloodVessel> value) {
-    m_nextBloodVessel2 = value;
+const vector<shared_ptr<BloodVessel>> &BloodVessel::GetNextBloodVessels() {
+    return m_nextBloodVessels;
 }
 
-void BloodVessel::SetTransition1(double value) { m_transitionto1 = value; }
+void BloodVessel::SetTransition(unsigned int k, double value) {
+    if (k >= m_transitions.size())
+        throw runtime_error("Vessel " + to_string(m_bloodvesselID) +
+                            " has no following vessel number " +
+                            to_string(k + 1));
+    m_transitions[k] = value;
+}
 
-void BloodVessel::SetTransition2(double value) { m_transitionto2 = value; }
+const vector<double> &BloodVessel::GetTransitions() { return m_transitions; }
+
+// Legacy two-column transitions file: the second value only matters if the
+// vessel actually has a second following vessel.
+void BloodVessel::SetTransition1(double value) { SetTransition(0, value); }
+
+void BloodVessel::SetTransition2(double value) {
+    if (m_transitions.size() > 1)
+        SetTransition(1, value);
+}
+
+shared_ptr<BloodVessel> BloodVessel::ChooseNextBloodVessel(int draw) {
+    // Original rule for two vessels: second vessel if draw >= p1 * 100000.
+    // Generalised: first k with draw < (p_1 + ... + p_k) * 100000, the last
+    // vessel takes the remainder.
+    double cumulative = 0;
+    for (size_t k = 0; k + 1 < m_nextBloodVessels.size(); k++) {
+        cumulative += m_transitions[k];
+        if (draw < cumulative * 100000)
+            return m_nextBloodVessels[k];
+    }
+    return m_nextBloodVessels.back();
+}
 void BloodVessel::SetFingerprintFormationTime(double value) {
     m_fingerprintFormationTime = value;
 }

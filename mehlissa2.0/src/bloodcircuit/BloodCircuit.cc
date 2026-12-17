@@ -482,30 +482,44 @@ void BloodCircuit::InitialiseBloodVessels(int vesseldata[][8],
 }
 
 void BloodCircuit::ConnectBloodVessels() {
+    // Vessel j follows vessel i if the start point of j equals the end point
+    // of i exactly. The CSV files are written with fixed decimals, so equal
+    // text gives equal doubles. Following vessels are added in ascending ID
+    // order, which keeps the order the transitions file refers to.
     unsigned int count = m_bloodvessels.size();
-    cout << count << endl;
-    // Set Connections between bloodvessels if they have the same start/end
-    // coordinates
-    cout << "connecting";
-    for (unsigned int i = 1; i < count + 1; i++) {
-        unsigned int counter = 0;
-        Position origin = m_bloodvessels[i]->GetStartPositionBloodVessel();
-        Position end = m_bloodvessels[i]->GetStopPositionBloodVessel();
-        // Make sure that inititally all BloodVessels have no Fingerprint
+    cout << "connecting " << count << " vessels";
+    map<tuple<double, double, double>, vector<unsigned int>> startsAt;
+    for (unsigned int j = 1; j <= count; j++) {
+        Position s = m_bloodvessels[j]->GetStartPositionBloodVessel();
+        startsAt[make_tuple(s.x, s.y, s.z)].push_back(j);
+    }
+    vector<unsigned int> deadEnds;
+    unsigned int branching = 0;
+    for (unsigned int i = 1; i <= count; i++) {
+        // Make sure that initially all BloodVessels have no Fingerprint
         // Formation Times
         m_bloodvessels[i]->SetFingerprintFormationTime(0);
-        for (unsigned int j = 1; j < count + 1; j++) {
-            Position start = m_bloodvessels[j]->GetStartPositionBloodVessel();
-            if (end.x == start.x && end.y == start.y && end.z == start.z) {
-                counter++;
-                if (counter == 1)
-                    m_bloodvessels[i]->SetNextBloodVessel1(m_bloodvessels[j]);
-                else
-                    m_bloodvessels[i]->SetNextBloodVessel2(m_bloodvessels[j]);
-            }
+        Position e = m_bloodvessels[i]->GetStopPositionBloodVessel();
+        auto found = startsAt.find(make_tuple(e.x, e.y, e.z));
+        if (found == startsAt.end()) {
+            deadEnds.push_back(i);
+            continue;
         }
+        for (unsigned int j : found->second)
+            m_bloodvessels[i]->AddNextBloodVessel(m_bloodvessels[j]);
+        if (found->second.size() > 1)
+            branching++;
     }
-    cout << " ... done" << endl;
+    cout << " ... done (" << branching << " branching vessels)" << endl;
+    if (!deadEnds.empty()) {
+        string ids;
+        for (size_t k = 0; k < deadEnds.size() && k < 20; k++)
+            ids += " " + to_string(deadEnds[k]);
+        throw runtime_error(to_string(deadEnds.size()) +
+                            " vessel(s) without following vessel, the "
+                            "circulation must be closed. IDs:" +
+                            ids + (deadEnds.size() > 20 ? " ..." : ""));
+    }
 }
 
 void BloodCircuit::SetTransitionProbabilities() {
