@@ -184,3 +184,12 @@ def test_epigastric_is_not_stomach():
     assert region_of(node, ["right inferior epigastric artery"]) != "stomach"
     assert region_of(node, ["left gastric artery"]) == "stomach"
     assert region_of(node, ["right gastroepiploic artery"]) == "stomach"
+
+
+def test_organ_rules_liver_and_heart():
+    from export_organs_all import organ_of
+    assert organ_of("Hepatovenous segment IV")[0] == "liver"
+    assert organ_of("caudate lobe of liver")[0] == "liver"
+    assert organ_of("wall of left atrium")[0] == "heart"
+    assert organ_of("proximal part of jejunum")[0] == "jejunum"
+    assert organ_of("right hepatic vein")[0] is None
