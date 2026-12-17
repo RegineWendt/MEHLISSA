@@ -17,6 +17,19 @@ $(document).ready(function () {
         viewAnimation.updateData = function(){datamodel.updateData(datamodel);};
         // Load Vasculature
         setUpVasculature();
+        // a "# bvsvis" header in a particle file can name the vessel model
+        datamodel.onModelRequest = function (key) {
+            if (BVSVIS_MODELS[key]) {
+                showModel(key);
+            } else {
+                document.querySelector('#modelwarn').innerHTML =
+                    "Particle file expects vessel model '" + key + "', which is not loaded.";
+            }
+        };
+        // particle colours (raw files)
+        document.getElementById('colorselect').addEventListener('change', function () {
+            datamodel.setColorMode(this.value);
+        });
         // Preload default file
         preloadFileIfAvailable();
         // Set Up GUI Elements
@@ -92,6 +105,7 @@ $(document).ready(function () {
     function showModel(key){
         let model = BVSVIS_MODELS[key];
         viewVasculature.setModel(model, BVSVIS_GROUPS);
+        datamodel.setModel(model, BVSVIS_GROUPS);
         document.getElementById('modelselect').value = key;
         document.querySelector('#modelinfo').innerHTML = model.count + " vessels";
         let used = {};

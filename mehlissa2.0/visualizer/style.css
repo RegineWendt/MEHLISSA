@@ -206,3 +206,10 @@ input[type='file'] {
     margin: 0 6px 2px 0;
     vertical-align: middle;
 }
+#modelwarn {
+    color: #a00000;
+    font-size: 0.8em;
+}
+#colors {
+    display: none;
+}

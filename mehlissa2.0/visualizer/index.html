@@ -18,7 +18,7 @@
 			void main() {
 				vColor = vertColor;
 				vec4 mvPosition = modelViewMatrix * vec4( position, 1.0 );
-				gl_PointSize = 4.0;
+				gl_PointSize = 6.0;
 				// gl_PointSize = scale * ( 300.0 / - mvPosition.z );
 				gl_Position = projectionMatrix * mvPosition;
 			}
@@ -26,9 +26,10 @@
 		<script type="x-shader/x-fragment" id="fragmentshader">
 			varying vec3 vColor;
 			void main() {
-				gl_FragColor = vec4( vColor, 1.0 );
-				if ( length( gl_PointCoord - vec2( 0.5, 0.5 ) ) > 0.475 ) discard;
-				gl_FragColor = vec4( vColor, 1.0 );
+				float r = length( gl_PointCoord - vec2( 0.5, 0.5 ) );
+				if ( r > 0.475 ) discard;
+				// dark rim: particles stay visible on lines of the same colour
+				gl_FragColor = vec4( r > 0.3 ? vColor * 0.35 : vColor, 1.0 );
 			}
 		</script>
 		<script src="models/groups.js"></script>
@@ -56,11 +57,13 @@
 				<a id="modelupload" class="button" href="#">Load CSV</a><br/>
 				<span id="modelinfo"></span>
 				<div id="legend"></div>
+				<div id="modelwarn"></div>
 			</div>
 			<div class="container txtcenter">
 				<label for="viewslider">Vasculature visibility:</label>
 				<input type="range" min="0" max="5" class="slider" id="viewslider"><br/>
-				Step: <span id="step">0</span>/<span id="maxstep">0</span><span id="load">*</span><br/>
+				Step: <span id="step">0</span>/<span id="maxstep">0</span><span id="load">*</span>
+				<span id="simtime"></span><br/>
 				<img id="back" class="stepper" src="img/arrow-left-bold-circle.png" alt="left" width="32" height="32" />
 				<span class="tooltip" data-tooltip="You can step manually or input a specific step in here">
 					<input id="cstep" type="text" name="step" value="0" size="5" placeholder="1"/>
@@ -68,6 +71,14 @@
 				<img id="next" class="stepper" src="img/arrow-right-bold-circle.png" alt="left" width="32" height="32" /><br/>
 				<label for="speedslider">Animation Speed:</label>
 				<input type="range" min="0" max="15" class="slider" id="speedslider">
+			</div>
+			<div id="colors" class="container txtcenter">
+				<label for="colorselect">Particle colour:</label>
+				<select id="colorselect">
+					<option value="group">vessel group (model)</option>
+					<option value="zsign">artery/vein by z (BVS)</option>
+					<option value="single">single colour</option>
+				</select>
 			</div>
 			<div id="scale" class="container txtcenter">
 				<div id="heatmaptext" style=""></div>
