@@ -343,6 +343,11 @@ void BloodVessel::TransferStep(list<shared_ptr<Particle>> reachedEnd,
         // The draw is truncated to an integer like before.
         int draw = Randomizer::GetRandomValue(0, 100000);
         shared_ptr<BloodVessel> next = ChooseNextBloodVessel(draw);
+        if (FlowTracker::IsEnabled())
+            FlowTracker::Enter(botToTranspose->GetParticleID(),
+                               next->GetbloodvesselID(),
+                               next->GetBloodVesselType() == ORGAN,
+                               GlobalTimer::NowInSeconds());
         // does the particle move beyond the end of the next vessel?
         if (transposeParticle(botToTranspose, shared_from_this(), next,
                               stream)) {

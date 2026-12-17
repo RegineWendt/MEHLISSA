@@ -52,6 +52,9 @@ int main(int argc, char *argv[]) {
         string simFile;
         string gwFile;
         string configFile;
+        string flowLogPrefix;
+        int leftHeart;
+        int rightHeart;
         string heartVessels;
         double heartTransitTime;
         double kind2TransitTime;
@@ -113,6 +116,14 @@ int main(int argc, char *argv[]) {
                 "kind2TransitTime",
                 po::value<double>(&kind2TransitTime)->default_value(4.0),
                 "time to cross a Kind-2 segment (organ/capillary) in s")(
+                "flowLog",
+                po::value<string>(&flowLogPrefix)->default_value(""),
+                "prefix for plausibility logs (<prefix>_halfcircuits.csv, "
+                "<prefix>_entries.csv); empty = off")(
+                "leftHeart", po::value<int>(&leftHeart)->default_value(2),
+                "left heart pump vessel (end of the pulmonary circuit)")(
+                "rightHeart", po::value<int>(&rightHeart)->default_value(58),
+                "right heart pump vessel (end of the systemic circuit)")(
                 "config",
                 po::value<string>(&configFile)->default_value(""),
                 "file with option=value lines; command line wins");
@@ -139,6 +150,11 @@ int main(int argc, char *argv[]) {
         BloodCircuit::SetTransitTimes(kind2TransitTime, heartIDs,
                                       heartTransitTime);
         BloodCircuit::SetOutputFiles(simFile, gwFile);
+        if (!flowLogPrefix.empty())
+            bloodcircuit::FlowTracker::Enable(
+                flowLogPrefix + "_halfcircuits.csv",
+                flowLogPrefix + "_entries.csv", leftHeart, rightHeart,
+                heartIDs);
 
         BloodCircuit::SetRandomSeed(seed);
         BloodCircuit::SetVasculature(networkFile, transitionsFile,
@@ -151,6 +167,7 @@ int main(int argc, char *argv[]) {
         start = clock();
         simulator.Simulate(simulationDuration);
         finish = clock();
+        bloodcircuit::FlowTracker::Finish();
         cout << "Time total: " << simulationDuration << "s " << endl;
         cout << numOfParticles << " Particle, " << numOfLocators
              << " Nanolocators, " << numOfCollectors << " Nanocollectors, "

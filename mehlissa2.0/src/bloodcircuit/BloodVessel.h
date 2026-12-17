@@ -34,6 +34,7 @@
 #include "../utils/RandomStream.h"
 #include "../utils/Randomizer.h"
 #include "Bloodstream.h"
+#include "FlowTracker.h"
 #include <map>
 #include <math.h>
 #include <memory>
