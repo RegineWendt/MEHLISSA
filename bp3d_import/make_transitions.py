@@ -287,6 +287,12 @@ def main(argv=None):
     ap.add_argument("-o", "--output", required=True)
     ap.add_argument("--region-targets",
                     help="CSV group,share_percent: hybrid mode (see doc)")
+    ap.add_argument("--side-diameter", choices=["end-median", "min"],
+                    default="end-median",
+                    help="capillary transitions that leave the side of a "
+                         "continuing artery: median diameter of the end "
+                         "transitions of the region (default) or "
+                         "min(feeding, receiving) (before 18.12.2026)")
     ap.add_argument("--groups",
                     help="CSV id,group of the first systemic capillary beds "
                          "(default: region groups from the meta label)")
@@ -298,6 +304,12 @@ def main(argv=None):
     if dead:
         sys.exit(f"{len(dead)} vessels without following vessel: {dead[:10]}")
     filled = fill_kind2_diameters(starts, ends, diameters)
+    import make_kind2_times as k2
+    k2.SIDE_RULE = args.side_diameter
+    side = k2.side_diameters(read_kinds(args.vessels), starts, ends,
+                             {int(r["ID"]): r for r in
+                              csv.DictReader(open(args.meta))})
+    filled.update(side)
     rows = transitions(succ, filled, args.exponent)
     if args.region_targets:
         kinds = read_kinds(args.vessels)
@@ -327,6 +339,7 @@ def main(argv=None):
     n_filled = sum(1 for v in diameters if diameters[v] is None)
     print(f"{len(starts)} vessels, {n_branch} branching, {len(rows)} lines, "
           f"exponent {args.exponent:g}, {n_filled} Kind-2 diameters filled "
+          f"({len(side)} side transitions: {args.side_diameter}) "
           f"-> {args.output}")
 
 

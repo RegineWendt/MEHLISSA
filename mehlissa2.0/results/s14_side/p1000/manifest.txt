@@ -1,0 +1,5 @@
+date: 2026-12-18T09:12:03Z
+commit: 3e3ef52c6a032f99cc4f0997e8f5fc5f772874ad
+seeds: 1..10, particles: 1000, duration: 1800 s
+models: bp3d_icrp_vk bp3d_icrp_vu bp3d_icrp_vd bp3d_hybrid_d3 old95 old95_icrp (old95 runs from s13, model unchanged)
+extra options: 
