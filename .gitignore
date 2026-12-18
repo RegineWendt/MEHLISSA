@@ -43,3 +43,14 @@ mehlissa2.0/src/cmake_install.cmake
 mehlissa2.0/src/CMakeCache.txt
 
 __pycache__/
+
+# macOS / editors
+.DS_Store
+
+# local working data (BodyParts3D OBJ files, raw simulation output), never committed
+bp3d_test/
+*.tgz
+*.part_*
+mehlissa2.0/src/CTestTestfile.cmake
+mehlissa2.0/run/
+mehlissa2.0/build/
