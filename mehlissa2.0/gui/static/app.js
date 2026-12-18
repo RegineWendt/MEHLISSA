@@ -70,7 +70,57 @@ function setOverride(name, v) {
   summary();
 }
 
+function vesselLabel(id) {
+  const v = S.vessels && S.vessels.byId[id];
+  return v ? `${id}: ${v[1] || "(no name)"}` : String(id);
+}
+
+// Injection vessel: strategic sites by name, or any vessel searched by name/ID
+function injField(o) {
+  const sel = el("select", {id: "injsel", onchange: e => {
+    const v = e.target.value;
+    $("injsearch").hidden = v !== "other";
+    if (v === "other") { $("injsearch").value = ""; $("injsearch").focus(); }
+    else if (v === "config") setOverride(o.name, baseValue(o.name));
+    else setOverride(o.name, v.split(":")[1]);
+  }});
+  const search = el("input", {id: "injsearch", type: "text", list: "vessellist", hidden: true,
+    placeholder: "type a name or ID, e.g. saphenous", onchange: e => {
+      const m = e.target.value.match(/^\s*(\d+)/);
+      if (m && S.vessels.byId[m[1]]) setOverride(o.name, m[1]);
+    }});
+  return el("div", {class: "fld", "data-name": o.name, style: "grid-column:1/-1", title: o.help || o.name},
+    el("label", {for: "injsel"}, "Injection site"), sel, search, el("datalist", {id: "vessellist"}),
+    el("div", {class: "def"}, el("span", {class: "src"}),
+      el("button", {type: "button", class: "reset", onclick: () => { delete S.overrides[o.name]; refreshField(o.name); summary(); }}, "reset")));
+}
+
+function fillInjection() {
+  const t = S.vessels, sel = $("injsel");
+  if (!t || !sel) return;
+  const cfgId = String(baseValue("injectionVessel"));
+  const opts = [];
+  if (!t.sites.some(x => String(x.id) === cfgId))
+    opts.push(el("option", {value: "config"}, `Config value: ${vesselLabel(cfgId)}`));
+  opts.push(...t.sites.map(x => el("option", {value: `${x.key}:${x.id}`}, `${x.label}  \u2013  ${x.id}: ${x.name}`)));
+  opts.push(el("option", {value: "other"}, "Other vessel (search by name or ID) \u2026"));
+  sel.replaceChildren(...opts);
+  $("vessellist").replaceChildren(...t.vessels.map(v => el("option", {value: `${v[0]} \u2013 ${v[1]} (${["artery", "vein", "organ/capillary"][v[2]] || v[2]})`})));
+  refreshField("injectionVessel");
+}
+
+async function loadVessels() {
+  const file = S.cfg.file;
+  const t = await api("/api/vessels?config=" + encodeURIComponent(file));
+  if (S.cfg.file !== file) return;
+  t.byId = Object.fromEntries(t.vessels.map(v => [String(v[0]), v]));
+  S.vessels = t;
+  fillInjection();
+  summary();
+}
+
 function field(o) {
+  if (o.name === "injectionVessel") return injField(o);
   const id = "opt_" + o.name;
   let input;
   if (o.type === "bool") {
@@ -92,7 +142,16 @@ function refreshField(name) {
   const w = document.querySelector(`.fld[data-name="${name}"]`);
   if (!w) return;
   const o = S.known[name], v = value(name), changed = name in S.overrides;
-  if (o.type === "bool") {
+  if (name === "injectionVessel") {
+    const sel = $("injsel");
+    if (S.vessels && sel.options.length) {
+      const site = S.vessels.sites.find(x => String(x.id) === String(v));
+      if (site) { sel.value = `${site.key}:${site.id}`; $("injsearch").hidden = true; }
+      else if (!changed) { sel.value = "config"; $("injsearch").hidden = true; }
+      else { sel.value = "other"; $("injsearch").hidden = false;
+        if (document.activeElement !== $("injsearch")) $("injsearch").value = vesselLabel(v); }
+    }
+  } else if (o.type === "bool") {
     w.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", (b.textContent === "Yes") === (v === "1")));
   } else {
     const inp = w.querySelector("input");
@@ -100,7 +159,8 @@ function refreshField(name) {
   }
   w.classList.toggle("changed", changed);
   const from = S.cfg && name in S.cfg.values ? "config" : "simulator default";
-  w.querySelector(".src").textContent = changed ? `changed (${from}: ${baseValue(name) || "empty"})` : `from ${from}`;
+  const shown = name === "injectionVessel" ? vesselLabel(baseValue(name)) : baseValue(name);
+  w.querySelector(".src").textContent = changed ? `changed (${from}: ${shown || "empty"})` : `from ${from}`;
   w.querySelector(".reset").hidden = !changed;
 }
 
@@ -157,8 +217,10 @@ function selectConfig(file) {
   dl.replaceChildren(...Object.entries(S.cfg.values).flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
   for (const k of Object.keys(S.overrides)) if (!KEEP_ON_SWITCH.has(k)) delete S.overrides[k];
   for (const k of Object.keys(S.overrides)) if (S.overrides[k] === baseValue(k)) delete S.overrides[k];
+  S.vessels = null;
   S.options.forEach(o => refreshField(o.name));
   summary();
+  loadVessels().catch(e => { $("cfgdesc").textContent += " (vessel names: " + e.message + ")"; });
 }
 
 function summary() {
@@ -167,6 +229,7 @@ function summary() {
   const dur = +value("simulationDuration"), n = +value("numOfParticles");
   const rows = [["Config", S.cfg.file], ["Model files", S.cfg.visModel || "custom"],
     ["Duration", dur + " s"], ["Particles", n.toLocaleString("en")],
+    ["Injection", vesselLabel(value("injectionVessel"))],
     ["Seeds", seeds ? (seeds.length > 3 ? `${seeds.length} (${seeds[0]}\u2013${seeds[seeds.length - 1]})` : seeds.join(", ")) : "invalid"],
     ["Changed options", Object.keys(S.overrides).length || "none"],
     ["Positions saved", $("positions").checked ? "yes" : "no"]];

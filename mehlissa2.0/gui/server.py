@@ -162,6 +162,106 @@ def list_configs():
     return out
 
 
+# ---------------------------------------------------------------- vessels
+
+BP3D_MODEL = os.path.join(REPO, "bp3d_import", "model")
+_vessel_cache = {}
+
+
+def short_name(names):
+    """Most specific readable name of a BP3D mesh: a name with side
+    (left/right) if there is one, otherwise the first name."""
+    alts = [n.strip() for n in names.split("|") if n.strip()]
+    side = [a for a in alts if a.startswith(("left ", "right "))]
+    if side:
+        # the OBJ headers cut long names: "left median cubit" ->
+        # "left median cubital vein" if the generic name is present
+        word, rest = side[0].split(" ", 1)
+        full = [a for a in alts if a.startswith(rest) and len(a) > len(rest)]
+        return f"{word} {full[0]}" if full else side[0]
+    return (alts or [""])[0]
+
+
+def read_network(path):
+    """{id: (kind, start, end)} of a vessel CSV."""
+    out = {}
+    for row in csv.reader(open(path)):
+        if row and row[0].strip():
+            out[int(row[0])] = (int(row[1]),
+                                tuple(round(float(x), 4) for x in row[2:5]),
+                                tuple(round(float(x), 4) for x in row[5:8]))
+    return out
+
+
+def vessel_table(values):
+    """Names of all vessels of a config's network and the injection sites
+    resolved to vessel IDs. Cached per network file."""
+    net = os.path.normpath(os.path.join(
+        WORKDIR, values.get("networkFile", "../data/95_vasculature.csv")))
+    if net in _vessel_cache:
+        return _vessel_cache[net]
+    network = read_network(net)
+    model = vis_model(values)
+    names, files = {}, {}
+    if model == "old95":
+        names = {int(r["ID"]): r["Name"] for r in csv.DictReader(open(
+            os.path.join(ROOT, "data", "95_names.csv")))}
+    elif model == "bp3d":
+        fnames = {r["bp3d_file"]: r["names"] for r in csv.DictReader(open(
+            os.path.join(BP3D_MODEL, "bp3d_file_names.csv")))}
+        for r in csv.DictReader(open(os.path.join(
+                BP3D_MODEL, "vessels_closed_meta.csv"))):
+            vid = int(r["ID"])
+            if r["bp3d_file"] in fnames:
+                files[vid] = fnames[r["bp3d_file"]]
+                names[vid] = short_name(fnames[r["bp3d_file"]])
+            else:
+                names[vid] = r["label"] or r["origin"]
+    vessels = [[vid, names.get(vid, ""), network[vid][0]]
+               for vid in sorted(network)]
+    sites = []
+    spec = json.load(open(os.path.join(HERE, "injection_sites.json")))
+    for site in spec["sites"]:
+        vid = None
+        if model == "old95":
+            vid = site.get("old95")
+        elif model == "bp3d":
+            vid = upstream_segment(network, files, site["bp3d"], site["kind"])
+        if vid is not None and vid in network:
+            sites.append({"key": site["key"], "label": site["label"],
+                          "id": vid, "name": names.get(vid, "")})
+    _vessel_cache[net] = {"model": model, "vessels": vessels, "sites": sites}
+    return _vessel_cache[net]
+
+
+def upstream_segment(network, files, match, kind):
+    """Most upstream segment (in flow direction) of all segments whose mesh
+    carries every name in match['names'] (and a name starting with
+    match['side'] if given). Upstream = longest chain of following
+    segments within the selection."""
+    def ok(names):
+        alts = [a.strip() for a in names.split("|")]
+        return (all(n in alts for n in match["names"])
+                and (not match.get("side") or any(
+                    a.startswith(match["side"] + " ") for a in alts)))
+    sel = {v for v, n in files.items()
+           if ok(n) and network[v][0] == kind}
+    if not sel:
+        return None
+    by_start = {}
+    for v in sel:
+        by_start.setdefault(network[v][1], []).append(v)
+    depth = {}
+
+    def chain(v, seen=()):
+        if v in depth:
+            return depth[v]
+        nxt = [w for w in by_start.get(network[v][2], []) if w not in seen]
+        depth[v] = 1 + max((chain(w, seen + (v,)) for w in nxt), default=0)
+        return depth[v]
+    return max(sorted(sel), key=chain)
+
+
 # ---------------------------------------------------------------- helpers
 
 
@@ -620,6 +720,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(st.options)
             if path == "/api/configs":
                 return self.send_json(list_configs())
+            if path == "/api/vessels":
+                name = os.path.basename(q.get("config", [""])[0])
+                values, _ = read_cfg(os.path.join(CONFIGS, name))
+                return self.send_json(vessel_table(values))
             if path.startswith("/api/configs/"):
                 name = os.path.basename(path[len("/api/configs/"):])
                 return self.send_file(os.path.join(CONFIGS, name))

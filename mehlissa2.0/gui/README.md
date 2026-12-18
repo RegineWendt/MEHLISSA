@@ -26,6 +26,16 @@ library only; the server listens on 127.0.0.1 only.
   `src/experiments/start-mehlissa.cc` at start-up, so new simulator options
   appear automatically (under "Model parameters"). The command line of the
   first seed is shown for copying into scripts.
+* **Injection site**: eleven strategic sites (aorta ascendens, arm veins
+  left/right, right internal jugular and subclavian vein, femoral veins,
+  left common carotid artery, hepatic artery, portal vein, inferior vena
+  cava) are listed by name for both models (`gui/injection_sites.json`), or
+  any vessel can be searched by name or ID. In the BP3D model a site is
+  resolved by the mesh names (`bp3d_import/model/bp3d_file_names.csv`,
+  written by `bp3d_import/make_vessel_names.py`) to the most upstream
+  segment of the mesh, so it survives a rebuild of the model; names of the
+  95-vessel model are in `data/95_names.csv` (Table 1 of the model
+  overview; vessel 95 has no name there).
 * **Runs & Results**: every run gets its own folder `gui_runs/<id>/` with
   `manifest.json` (config, changed options, seeds, all command lines, git
   commit and whether the working tree had changes, times, exit codes), the

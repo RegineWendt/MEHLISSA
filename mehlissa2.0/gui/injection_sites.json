@@ -1,0 +1,27 @@
+{
+ "_comment": "Strategic injection sites for the MEHLISSA GUI. old95: vessel ID in the 95-vessel model (names in data/95_names.csv). bp3d: names that a BodyParts3D mesh must carry (bp3d_import/model/bp3d_file_names.csv); 'side' requires a name starting with 'left'/'right'. The GUI injects into the most upstream segment of the matching meshes (in flow direction), so a venous site is the peripheral end of the vein.",
+ "sites": [
+  {"key": "aorta", "label": "Aorta ascendens (intra-arterial, behind the left heart)", "kind": 0,
+   "old95": 1, "bp3d": {"names": ["ascending aorta"]}},
+  {"key": "arm_left", "label": "Left arm vein (cubital fossa, standard i.v.)", "kind": 1,
+   "old95": 64, "bp3d": {"names": ["median cubital vein"], "side": "left"}},
+  {"key": "arm_right", "label": "Right arm vein (cubital fossa, standard i.v.)", "kind": 1,
+   "old95": 65, "bp3d": {"names": ["median cubital vein"], "side": "right"}},
+  {"key": "jugular_right", "label": "Right internal jugular vein (central venous catheter)", "kind": 1,
+   "old95": 83, "bp3d": {"names": ["right internal jugular vein"]}},
+  {"key": "subclavian_right", "label": "Right subclavian vein (central venous catheter)", "kind": 1,
+   "old95": 82, "bp3d": {"names": ["right subclavian vein"]}},
+  {"key": "femoral_vein_left", "label": "Left femoral vein (groin)", "kind": 1,
+   "old95": 66, "bp3d": {"names": ["left femoral vein"]}},
+  {"key": "femoral_vein_right", "label": "Right femoral vein (groin)", "kind": 1,
+   "old95": 67, "bp3d": {"names": ["right femoral vein"]}},
+  {"key": "carotid_left", "label": "Left common carotid artery (intra-arterial, head)", "kind": 0,
+   "old95": 7, "bp3d": {"names": ["left common carotid artery"]}},
+  {"key": "hepatic_artery", "label": "Hepatic artery (intra-arterial, liver; TACE-like)", "kind": 0,
+   "old95": 32, "bp3d": {"names": ["common hepatic artery"]}},
+  {"key": "portal_vein", "label": "Portal vein (intraportal, liver)", "kind": 1,
+   "old95": 84, "bp3d": {"names": ["trunk of portal vein"]}},
+  {"key": "ivc", "label": "Inferior vena cava", "kind": 1,
+   "old95": 91, "bp3d": {"names": ["inferior vena cava"]}}
+ ]
+}

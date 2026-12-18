@@ -1,0 +1,96 @@
+ID,Name
+1,Aorta ascendens
+2,Left heart
+3,Truncus brachiocephalica
+4,Arcus aorta 1
+5,A subclavia (d)
+6,A carotis communis (d)
+7,A carotis communis (s)
+8,Arcus aorta 2
+9,Head
+10,A axillaris (d)
+11,Right shoulder
+12,A subclavia (s)
+13,Aorta thoratica
+14,A brachialis (d)
+15,Right upper arm
+16,A axillaris (s)
+17,Left shoulder
+18,A intercostales posteriores
+19,Aorta abdominalis 1
+20,A radialis ulnaris (d)
+21,Right ellbow
+22,A brachialis (s)
+23,Left upper arm
+24,Chest and back
+25,A splenica
+26,Aorta abdominalis 2
+27,Right hand
+28,A radialis ulnaris (s)
+29,Left forearm
+30,Spleen
+31,Aorta abdominalis 3
+32,A hepatica communis
+33,Left hand
+34,Aorta abdominalis 4
+35,A mesenterica
+36,Liver
+37,A renalis
+38,A iliaca communis
+39,Intestine
+40,Kidneys
+41,A iliaca communis (s)
+42,A iliaca communis (d)
+43,A iliaca interna (s)
+44,A iliaca externa (s)
+45,A iliaca interna (d)
+46,A iliaca externa (d)
+47,Left pelvis and genitals
+48,A femoris (s)
+49,Left hip
+50,A femoris (d)
+51,Right pelvis and genitals
+52,Right hip
+53,A popiltea tibialis (s)
+54,Left knee
+55,A popiltea tibialis (d)
+56,Right knee
+57,Truncus pulmonalis
+58,Right heart
+59,Left foot
+60,Right foot
+61,Lung
+62,V popiltea tibialis (s)
+63,V popiltea tibialis (d)
+64,V basilica cephalica (s)
+65,V basilica cephalica (d)
+66,V femoris (s)
+67,V femoris (d)
+68,V brachialis (s)
+69,V brachialis (d)
+70,V iliaca interna (s)
+71,V iliaca externa (s)
+72,V iliaca interna (d)
+73,V iliaca externa (d)
+74,V axillaris (s)
+75,V axillaris (d)
+76,V Splenica
+77,V mesenterica
+78,V iliaca communis (s)
+79,V iliaca communis (d)
+80,V subclavia (s)
+81,V jugularis interna (s)
+82,V subclavia (d)
+83,V jugularis interna (d)
+84,V portae hepatis
+85,V iliaca communis
+86,V renalis
+87,V azygos
+88,V brachiocephalica (s)
+89,V brachiocephalica (d)
+90,V hepatica communis
+91,V cava inferior 1
+92,V cava superior
+93,V cava inferior 2
+94,V pulmonalis
+95,"(vessel 95, added in the update to 95 vessels; no name in Table 1)"
