@@ -69,7 +69,7 @@ kidney 5.0-5.7 s (CEUS 2.2-9.0), lung CEUS 7.35 s (2.6-9.5), lung MRI mode
 contrast transit, different definitions).
 
 ## Changes since the protocol run S11 (for the methods)
-1. Skip fix default (particle after a vessel transfer was skipped in BVS 2.0).
+1. Skip fix default (particle after a vessel transfer was skipped in MEHLISSA 2.0; the ns-3 version of BloodVoyagerS is not affected).
 2. Stream factor correction 1/0.916 in the ICRP calibration.
 3. Velocity law with knee (plateau from ICRP section times, capillary anchor
    1.5 mm/s at 10 um, Butti 1975).
