@@ -42,6 +42,11 @@ def site_vessels():
 
 
 FIRST_PASS = 40
+# organ transit read off the bolus: venous minus arterial first-pass peak
+TRANSIT = [("brain (R ICA -> R IJV)", "R internal carotid a.",
+            "R internal jugular v."),
+           ("kidney (R renal a. -> v.)", "R renal a.", "R renal v."),
+           ("leg (L femoral a. -> v.)", "L femoral a.", "L femoral v.")]
 
 
 def arrivals(events_csv, sites):
@@ -120,9 +125,17 @@ def main():
                       f"{r['appearance_s']:4.0f}  peak {r['peak_s']:4.0f}  "
                       f"median {r['first_pass_median_s']:4.0f}  P10-P90 "
                       f"{r['first_pass_p10_s']:.0f}-{r['first_pass_p90_s']:.0f}")
+    transit = {n: {name: res[v]["peak_s"] - res[art]["peak_s"]
+                   for name, art, v in TRANSIT}
+               for n, res in result.items()}
+    json.dump(transit, open(a.output + "_transit.json", "w"), indent=1)
+    for n, tr in transit.items():
+        print(f"{n:22s} organ transit (venous minus arterial peak): "
+              + ", ".join(f"{k} {x:.0f} s" for k, x in tr.items()))
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    dot_plot(result, [n for n, _ in a.run], a.colors, a.output + "_dots")
     fig, axs = plt.subplots(2, 4, figsize=(15, 6.4), sharex=True)
     for ax, (s, _) in zip(axs.flat, SITES):
         for i, (n, _) in enumerate(a.run):
@@ -147,6 +160,40 @@ def main():
     fig.tight_layout()
     for ext in ["png", "pdf", "svg"]:
         fig.savefig(f"{a.output}.{ext}", dpi=150)
+
+
+def dot_plot(result, names, colors, prefix):
+    """One row per site and variant: appearance (first arrival, open
+    circle) and peak of the first pass (filled dot). Easier to read than
+    the arrival curves; quantiles of the first-pass window would include
+    recirculating particles and are left out."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    k = len(names)
+    for j, (s, _) in enumerate(SITES):
+        for i, n in enumerate(names):
+            r = result[n][s]
+            y = j + (i - (k - 1) / 2) * 0.24
+            c = colors[i] if i < len(colors) else None
+            a0, pk = r["appearance_s"], r["peak_s"]
+            if pk == pk:  # not nan
+                ax.plot([a0, pk], [y, y], color=c, lw=1.2, alpha=0.6)
+                ax.plot(pk, y, "o", color=c, ms=5,
+                        label=n if j == 0 else None)
+            ax.plot(a0, y, "o", mfc="white", mec=c, ms=4.5)
+    ax.plot([], [], "o", mfc="white", mec="#555555", ms=4.5,
+            label="first arrival")
+    ax.set_yticks(range(len(SITES)))
+    ax.set_yticklabels([s for s, _ in SITES], fontsize=8)
+    ax.invert_yaxis()
+    ax.set_xlabel("time after bolus injection in the aorta ascendens [s] "
+                  "(filled: peak of first pass)")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="x", color="#dddddd", lw=0.6)
+    ax.legend(fontsize=8, frameon=False, loc="upper right")
+    fig.tight_layout()
+    for ext in ["png", "pdf", "svg"]:
+        fig.savefig(f"{prefix}.{ext}", dpi=150)
 
 
 if __name__ == "__main__":
