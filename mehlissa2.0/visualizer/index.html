@@ -51,6 +51,15 @@
 				<div class="txtright"><a id="upload" class="button" href="#">Change File</a></div>
 			</div>
 			<div class="container">
+				<label for="exampleselect">Example run:</label>
+				<select id="exampleselect">
+					<option value="">choose &hellip;</option>
+					<option value="examples/bp3d_1000p_120s.csv">BodyParts3D model, 1000 particles, 120 s</option>
+					<option value="examples/old95_1000p_120s.csv">Old 95-vessel model, 1000 particles, 120 s</option>
+				</select>
+				<span id="examplehint"></span>
+			</div>
+			<div class="container">
 				<input type="file" id="modelinput" name="model" accept=".csv">
 				<label for="modelselect">Vessel model:</label>
 				<select id="modelselect"></select>
