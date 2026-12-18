@@ -20,7 +20,7 @@ start. A particle file written by `tools/bvsvis_export.py` selects it by itself.
 
 `examples/` holds one run per model with the final transport parameters
 (ICRP 89 protocol, results/s13_gapfill): 1000 particles, 120 s, seed 1,
-injection into the aorta ascendens, skip fix on (default).
+injection into the aorta ascendens, skip fix on, stream offsets scaled to the diameter (BP3D) and random stream after capillary beds (defaults since S16).
 
 | file | config | model |
 |---|---|---|

@@ -43,6 +43,8 @@ int main(int argc, char *argv[]) {
         int parallel;
         unsigned int seed;
         bool legacySkip;
+        bool legacyStreams;
+        string diameterFile;
         string simFile;
         string gwFile;
         string networkFile;
@@ -81,6 +83,14 @@ int main(int argc, char *argv[]) {
                 po::value<unsigned int>(&seed)->default_value(5489),
                 "random seed for deterministic runs (5489 = previous "
                 "behaviour)")(
+                "legacyStreams",
+                po::value<bool>(&legacyStreams)->default_value(false),
+                "keep the stream when leaving a Kind-2 segment (BVS) instead "
+                "of a random stream")(
+                "diameterFile",
+                po::value<string>(&diameterFile)->default_value(""),
+                "CSV id,diameter_cm: stream offsets scaled to the vessel "
+                "diameter (default: fixed 0.25 cm grid as in BVS)")(
                 "legacySkip",
                 po::value<bool>(&legacySkip)->default_value(false),
                 "reproduce the original skip after a vessel transfer")("parallel",
@@ -109,6 +119,8 @@ int main(int argc, char *argv[]) {
 
         BloodCircuit::SetRandomSeed(seed);
         BloodVessel::legacySkipAfterTransfer = legacySkip;
+        BloodVessel::legacyStreams = legacyStreams;
+        BloodCircuit::SetDiameterFile(diameterFile);
         BloodCircuit::SetVasculature(networkFile, transitionsFile,
                                      fingerprintFile);
         shared_ptr<BloodCircuit> circuit = BloodCircuit::CancerSimulation(

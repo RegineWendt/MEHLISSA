@@ -39,6 +39,7 @@ BloodVessel::BloodVessel() {
 BloodVessel::~BloodVessel() {}
 
 bool BloodVessel::legacySkipAfterTransfer = false;
+bool BloodVessel::legacyStreams = false;
 
 void BloodVessel::SetPrinter(shared_ptr<Printer> printer) {
     this->printer = printer;
@@ -342,9 +343,16 @@ void BloodVessel::PerformTransferStep() {
 }
 
 void BloodVessel::TransferStep(list<shared_ptr<Particle>> reachedEnd,
-                               int stream) {
+                               int inStream) {
     list<shared_ptr<Particle>> reachedEndAgain;
     for (const shared_ptr<Particle> &botToTranspose : reachedEnd) {
+        // Leaving a Kind-2 segment: the bed mixes the blood completely, the
+        // particle continues in a random stream (all streams are cells of
+        // equal cross-section on the stream grid). Drawn before the branch
+        // draw; not drawn in legacy mode (95-model references unchanged).
+        int stream = inStream;
+        if (!legacyStreams && GetBloodVesselType() == ORGAN)
+            stream = Randomizer::GetRandomIntegerValue(0, m_numberOfStreams - 1);
         // One draw per particle, also without a branch, as in the original
         // code (keeps the random sequence of the 95-vessel model unchanged).
         // The draw is truncated to an integer like before.
@@ -506,6 +514,15 @@ void BloodVessel::InitBloodstreamLengthAngleAndVelocity(double velocity) {
 
     if (velocity >= 0) {
         m_basevelocity = velocity;
+        for (i = 0; i < m_numberOfStreams; i++)
+            m_bloodstreams[i]->SetVelocity(m_basevelocity);
+        UpdateStreamOffsets();
+    }
+}
+
+void BloodVessel::UpdateStreamOffsets() {
+    int i;
+    {
         int maxLength = 0;
         for (i = 0; i < m_numberOfStreams; i++) {
             if (maxLength < stream_definition[i][1])
@@ -518,7 +535,6 @@ void BloodVessel::InitBloodstreamLengthAngleAndVelocity(double velocity) {
         Position n1, n2;
         CalcStreamBasis(n1, n2);
         for (i = 0; i < m_numberOfStreams; i++) {
-            m_bloodstreams[i]->SetVelocity(m_basevelocity);
             double o1 = stream_definition[i][1] * offset;
             double o2 = stream_definition[i][2] * offset;
             m_bloodstreams[i]->SetOffset(Position(o1 * n1.x + o2 * n2.x,

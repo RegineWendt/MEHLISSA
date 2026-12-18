@@ -220,6 +220,10 @@ public:
      * TranslatePosition). Default true keeps the published results.
      */
     static bool legacySkipAfterTransfer;
+    // false (default): a particle leaving a Kind-2 segment (capillary bed,
+    // organ, heart) enters a random stream of the next vessel (complete
+    // mixing in the bed). true: it keeps its stream (BVS behaviour).
+    static bool legacyStreams;
 
     /**
      * Setting the default values:
@@ -312,6 +316,8 @@ public:
      * \param value the Width of the Streams.
      */
     void SetVesselWidth(double value);
+    // Recomputes the stream offsets from the vessel width (after a change).
+    void UpdateStreamOffsets();
 
     /**
      * \param value the start position of the BloodVessel.

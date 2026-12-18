@@ -67,6 +67,8 @@ numOfLocators = 0
 # heart pumps for the plausibility log
 leftHeart = {left[0]}
 rightHeart = {right[0]}
+# stream offsets scaled to the vessel diameter
+diameterFile = ../../bp3d_import/model/vessels_closed_diameters.csv
 """)
     print(f"aorta {aorta[0]}, left pump {left[0]}, right pump {right[0]}, "
           f"heart {','.join(heart)}")

@@ -79,6 +79,9 @@ private:
     // Kind-2 segments and heart vessels: velocity from transit time
     void ApplyTransitTimes();
 
+    // stream offsets from the diameter file (see diameterFile)
+    void ApplyDiameters();
+
     // creates connections between bloodvessels
     void ConnectBloodVessels();
 
@@ -171,6 +174,12 @@ public:
     // Kind-2 and heart defaults, empty = off
     static string transitTimeFile;
     static void SetTransitTimeFile(string f) { transitTimeFile = f; }
+    // optional per-vessel diameters (CSV with header containing id and
+    // diameter_cm): the stream grid spans STREAM_WIDTH_FACTOR x diameter
+    // instead of the fixed 0.25 cm of BVS, empty = off
+    static string diameterFile;
+    static void SetDiameterFile(string f) { diameterFile = f; }
+    static constexpr double STREAM_WIDTH_FACTOR = 0.8;
 
     static void SetTransitTimes(double kind2Time, vector<int> heart,
                                 double heartTime) {

@@ -33,6 +33,7 @@ string BloodCircuit::transitionsFile;
 string BloodCircuit::fingerprintFile;
 double BloodCircuit::kind2TransitTime = 4.0;
 string BloodCircuit::transitTimeFile = "";
+string BloodCircuit::diameterFile = "";
 unsigned int BloodCircuit::randomSeed = mt19937::default_seed;
 string BloodCircuit::simOutputFile = "csvNano.csv";
 string BloodCircuit::gwOutputFile = "gwDetect.csv";
@@ -44,6 +45,7 @@ BloodCircuit::BloodCircuit(shared_ptr<Printer> printer) {
     this->printer = printer;
     ReadInBloodCircuit(vasculatureFile);
     ApplyTransitTimes();
+    ApplyDiameters();
     ConnectBloodVessels();
     SetTransitionProbabilities();
     SetFingerprintTimes();
@@ -60,6 +62,7 @@ BloodCircuit::BloodCircuit(unsigned int numberOfCancerCells,
     this->printer = printer;
     ReadInBloodCircuit(vasculatureFile);
     ApplyTransitTimes();
+    ApplyDiameters();
     ConnectBloodVessels();
     SetTransitionProbabilities();
     SetFingerprintTimes();
@@ -88,6 +91,7 @@ BloodCircuit::BloodCircuit(unsigned int numberOfParticles,
     this->printer = printer;
     ReadInBloodCircuit(vasculatureFile);
     ApplyTransitTimes();
+    ApplyDiameters();
     ConnectBloodVessels();
     SetTransitionProbabilities();
     cout << "load CSV - transitions" << endl;
@@ -534,6 +538,58 @@ void BloodCircuit::ApplyTransitTimes() {
     }
     cout << "transit times from " << transitTimeFile << ": " << n
          << " vessels" << endl;
+}
+
+void BloodCircuit::ApplyDiameters() {
+    // The 21 streams sit on a grid with offsets up to (2, 1) grid units;
+    // with width w the outermost stream lies at sqrt(5)/4 w from the axis,
+    // i.e. at 0.89 of the radius for w = 0.8 d.
+    if (diameterFile.empty())
+        return;
+    ifstream in(diameterFile);
+    if (!in)
+        throw runtime_error("cannot open diameter file " + diameterFile);
+    string line;
+    int colId = -1, colD = -1;
+    unsigned int n = 0, lineNo = 0;
+    while (getline(in, line)) {
+        lineNo++;
+        if (line.empty() || line[0] == '#')
+            continue;
+        vector<string> cells;
+        stringstream ss(line);
+        string cell;
+        while (getline(ss, cell, ','))
+            cells.push_back(cell);
+        if (colId < 0) { // header
+            for (unsigned int i = 0; i < cells.size(); i++) {
+                if (cells[i] == "id")
+                    colId = i;
+                if (cells[i] == "diameter_cm")
+                    colD = i;
+            }
+            if (colId < 0 || colD < 0)
+                throw runtime_error(diameterFile +
+                                    ": header needs id and diameter_cm");
+            continue;
+        }
+        if ((int)cells.size() <= max(colId, colD))
+            throw runtime_error(diameterFile + " line " + to_string(lineNo) +
+                                ": too few columns");
+        int id = stoi(cells[colId]);
+        double d = stod(cells[colD]);
+        if (!m_bloodvessels.count(id))
+            throw runtime_error(diameterFile + " line " + to_string(lineNo) +
+                                ": unknown vessel " + to_string(id));
+        if (d <= 0)
+            throw runtime_error(diameterFile + " line " + to_string(lineNo) +
+                                ": diameter must be > 0");
+        m_bloodvessels[id]->SetVesselWidth(STREAM_WIDTH_FACTOR * d);
+        m_bloodvessels[id]->UpdateStreamOffsets();
+        n++;
+    }
+    cout << "stream widths from " << diameterFile << ": " << n << " vessels"
+         << endl;
 }
 
 void BloodCircuit::AddVesselData(int id, BloodVesselType type, Position start,
