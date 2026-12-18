@@ -35,6 +35,17 @@ than the parent: d_in = min(feeding, receiving) as in make_transitions.py.
 The exit side is handled the same way. Vessels without diameter (bridges,
 gap fills) are skipped upstream/downstream to the next measured vessel.
 
+Side transitions (SIDE_RULE = "end-median", default since 18.12.2026,
+Regine): min(feeding, receiving) gave a transition that leaves the side of a
+trunk the trunk's diameter (femoral artery -> femoral vein: about 1 cm), so
+that one capillary bed drew up to half of its group's flow and got a long
+time. A side transition now gets the median diameter of the end
+transitions (feeding artery ends at the node) of the same region, on the
+side where it branches off, and its exit diameter is capped at the same
+value (the bed is an end-artery-sized bed on both sides; otherwise a side
+bed draining into the start of a large vein got a long venous time).
+SIDE_RULE = "min" restores the old rule.
+
 All parameters are command line options; the defaults are a starting point
 for the calibration in mehlissa2.0/tools/virtual_transit.py, not results.
 
@@ -98,6 +109,13 @@ def diameter(meta, v):
     return float(d) if d else None
 
 
+SIDE_RULE = "end-median"
+
+
+def region_of(label):
+    return label.split(":")[-1].strip()
+
+
 def kind2_geometry(kinds, starts, ends, meta):
     """Entry/exit diameter, mode and vessel kind for every capillary
     transition (meta origin 'capillary')."""
@@ -137,15 +155,39 @@ def kind2_geometry(kinds, starts, ends, meta):
         out[v] = dict(d_feed=d_feed, d_recv=d_recv, k_in=k_in, k_out=k_out,
                       side_in=side_in, side_out=side_out,
                       label=meta[v].get("label", ""))
+    # typical diameter of a capillary bed fed by an end artery, per region
+    ends_by_region = defaultdict(list)
+    for v, g in out.items():
+        both = [d for d in (g["d_feed"], g["d_recv"]) if d is not None]
+        if not g["side_in"] and both:
+            ends_by_region[region_of(g["label"])].append(min(both))
+    every = [d for ds in ends_by_region.values() for d in ds]
+    for v, g in out.items():
+        ds = ends_by_region.get(region_of(g["label"])) or every
+        g["d_side"] = statistics.median(ds) if ds else None
     return out
+
+
+def side_diameters(kinds, starts, ends, meta):
+    """Diameter of every side transition (feeding vessel continues at the
+    node) under SIDE_RULE; empty for the old rule."""
+    if SIDE_RULE == "min":
+        return {}
+    geo = kind2_geometry(kinds, starts, ends, meta)
+    return {v: g["d_side"] for v, g in geo.items()
+            if g["side_in"] and g["d_side"] is not None}
 
 
 def entry_exit(g):
     """Entry and exit diameter from the geometry, see module doc."""
     both = [d for d in (g["d_feed"], g["d_recv"]) if d is not None]
     small = min(both) if both else None
-    d_in = small if g["side_in"] else (g["d_feed"] or small)
-    d_out = small if g["side_out"] else (g["d_recv"] or small)
+    side = small if SIDE_RULE == "min" else g.get("d_side") or small
+    d_in = side if g["side_in"] else (g["d_feed"] or small)
+    d_out = side if g["side_out"] else (g["d_recv"] or small)
+    if SIDE_RULE != "min" and g["side_in"] and d_out is not None:
+        # a side bed has the size of an end-artery bed on both sides
+        d_out = min(d_out, side)
     return d_in, d_out
 
 

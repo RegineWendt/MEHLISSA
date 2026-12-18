@@ -1,0 +1,240 @@
+{
+ "old95_icrp": {
+  "head/neck": {
+   "vessels": 5,
+   "length_cm": 129.6,
+   "runs": 10,
+   "arrival": 1.0,
+   "t50": 1.0,
+   "t90": 12.0,
+   "coverage": 1.0
+  },
+  "arm R": {
+   "vessels": 12,
+   "length_cm": 161.4,
+   "runs": 10,
+   "arrival": 1.0,
+   "t50": 4.0,
+   "t90": 45.0,
+   "coverage": 1.0000000000000002
+  },
+  "arm L": {
+   "vessels": 12,
+   "length_cm": 166.6,
+   "runs": 10,
+   "arrival": 1.0,
+   "t50": 4.0,
+   "t90": 45.5,
+   "coverage": 1.0
+  },
+  "trunk wall/heart": {
+   "vessels": 3,
+   "length_cm": 38.8,
+   "runs": 10,
+   "arrival": 2.0,
+   "t50": 34.0,
+   "t90": 34.0,
+   "coverage": 1.0
+  },
+  "lung": {
+   "vessels": 3,
+   "length_cm": 28.6,
+   "runs": 10,
+   "arrival": 17.0,
+   "t50": 19.0,
+   "t90": 19.0,
+   "coverage": 1.0
+  },
+  "liver": {
+   "vessels": 4,
+   "length_cm": 25.4,
+   "runs": 10,
+   "arrival": 2.0,
+   "t50": 20.0,
+   "t90": 25.0,
+   "coverage": 1.0
+  },
+  "spleen": {
+   "vessels": 3,
+   "length_cm": 19.8,
+   "runs": 10,
+   "arrival": 2.0,
+   "t50": 3.0,
+   "t90": 23.0,
+   "coverage": 1.0
+  },
+  "GI tract": {
+   "vessels": 3,
+   "length_cm": 19.3,
+   "runs": 10,
+   "arrival": 3.0,
+   "t50": 3.0,
+   "t90": 24.0,
+   "coverage": 1.0
+  },
+  "kidneys": {
+   "vessels": 3,
+   "length_cm": 20.0,
+   "runs": 10,
+   "arrival": 3.0,
+   "t50": 3.0,
+   "t90": 8.0,
+   "coverage": 1.0
+  },
+  "pelvis": {
+   "vessels": 6,
+   "length_cm": 63.7,
+   "runs": 10,
+   "arrival": 3.0,
+   "t50": 4.0,
+   "t90": 43.0,
+   "coverage": 1.0
+  },
+  "leg R": {
+   "vessels": 9,
+   "length_cm": 222.5,
+   "runs": 10,
+   "arrival": 3.0,
+   "t50": 6.0,
+   "t90": 48.0,
+   "coverage": 0.9999999999999999
+  },
+  "leg L": {
+   "vessels": 9,
+   "length_cm": 222.5,
+   "runs": 10,
+   "arrival": 3.0,
+   "t50": 6.0,
+   "t90": 49.0,
+   "coverage": 0.9999999999999999
+  },
+  "central": {
+   "vessels": 23,
+   "length_cm": 159.0,
+   "runs": 10,
+   "arrival": 1.0,
+   "t50": 11.0,
+   "t90": 46.0,
+   "coverage": 1.0
+  }
+ },
+ "bp3d_icrp_vk": {
+  "head/neck": {
+   "vessels": 1138,
+   "length_cm": 1778.4,
+   "runs": 10,
+   "arrival": 1.0,
+   "t50": 9.5,
+   "t90": null,
+   "coverage": 0.8757748583730379
+  },
+  "arm R": {
+   "vessels": 243,
+   "length_cm": 687.0,
+   "runs": 10,
+   "arrival": 1.0,
+   "t50": 52.5,
+   "t90": null,
+   "coverage": 0.9152376727184374
+  },
+  "arm L": {
+   "vessels": 220,
+   "length_cm": 694.2,
+   "runs": 10,
+   "arrival": 1.0,
+   "t50": 68.0,
+   "t90": null,
+   "coverage": 0.9396675725610047
+  },
+  "trunk wall/heart": {
+   "vessels": 1139,
+   "length_cm": 2598.8,
+   "runs": 10,
+   "arrival": 1.0,
+   "t50": 60.5,
+   "t90": null,
+   "coverage": 0.8352407101358345
+  },
+  "lung": {
+   "vessels": 659,
+   "length_cm": 1060.0,
+   "runs": 10,
+   "arrival": 7.0,
+   "t50": 17.5,
+   "t90": 217.0,
+   "coverage": 0.9789420488411777
+  },
+  "liver": {
+   "vessels": 298,
+   "length_cm": 460.1,
+   "runs": 10,
+   "arrival": 2.0,
+   "t50": 24.0,
+   "t90": 170.5,
+   "coverage": 0.9994381132828627
+  },
+  "spleen": {
+   "vessels": 60,
+   "length_cm": 85.3,
+   "runs": 10,
+   "arrival": 2.0,
+   "t50": 21.0,
+   "t90": 32.5,
+   "coverage": 1.0
+  },
+  "GI tract": {
+   "vessels": 461,
+   "length_cm": 821.8,
+   "runs": 10,
+   "arrival": 2.0,
+   "t50": 24.0,
+   "t90": 144.5,
+   "coverage": 0.9945193117582491
+  },
+  "kidneys": {
+   "vessels": 288,
+   "length_cm": 438.9,
+   "runs": 10,
+   "arrival": 2.0,
+   "t50": 7.0,
+   "t90": 99.5,
+   "coverage": 0.9999999999999997
+  },
+  "pelvis": {
+   "vessels": 297,
+   "length_cm": 769.0,
+   "runs": 10,
+   "arrival": 2.5,
+   "t50": 45.5,
+   "t90": 391.5,
+   "coverage": 0.9498443803353467
+  },
+  "leg R": {
+   "vessels": 377,
+   "length_cm": 1073.2,
+   "runs": 10,
+   "arrival": 3.0,
+   "t50": 49.0,
+   "t90": null,
+   "coverage": 0.8409848405205373
+  },
+  "leg L": {
+   "vessels": 384,
+   "length_cm": 1086.7,
+   "runs": 10,
+   "arrival": 3.0,
+   "t50": 51.0,
+   "t90": null,
+   "coverage": 0.8541053132655574
+  },
+  "central": {
+   "vessels": 66,
+   "length_cm": 123.5,
+   "runs": 10,
+   "arrival": 1.0,
+   "t50": 8.0,
+   "t90": 14.0,
+   "coverage": 1.0000000000000004
+  }
+ }
+}
