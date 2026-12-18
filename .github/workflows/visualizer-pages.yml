@@ -1,0 +1,38 @@
+# Publishes the MEHLISSA visualizer (simulator/visualizer, a static page)
+# with its example runs on GitHub Pages. One-time setup in the repository:
+# Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# Pages deploys from the default branch (main); run it by hand via
+# Actions > "Visualizer on GitHub Pages" > Run workflow.
+name: Visualizer on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "simulator/visualizer/**"
+      - ".github/workflows/visualizer-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: simulator/visualizer
+      - id: deployment
+        uses: actions/deploy-pages@v4
