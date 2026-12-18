@@ -14,12 +14,12 @@ http://localhost:8080. With a web server, a file `csv/csvNano.csv` is loaded
 on start, as in BVS-Vis.
 
 `index.html?model=bp3d` (or `old95`, `bvs94`) selects the vessel model at
-start. A particle file written by `tools/bvsvis_export.py` selects it by itself.
+start. A particle file written by `evaluation/bvsvis_export.py` selects it by itself.
 
 ## Example runs
 
 `examples/` holds one run per model with the final transport parameters
-(ICRP 89 protocol, results/s13_gapfill): 1000 particles, 120 s, seed 1,
+(ICRP 89 protocol, studies/molcom2027-bp3d-vs-old95/results/sensitivity/gap_fill_diameters): 1000 particles, 120 s, seed 1,
 injection into the aorta ascendens, skip fix on, stream offsets scaled to the diameter (BP3D) and random stream after capillary beds (defaults since S16).
 
 | file | config | model |
@@ -27,11 +27,11 @@ injection into the aorta ascendens, skip fix on, stream offsets scaled to the di
 | `bp3d_1000p_120s.csv` | `transport_bp3d_icrp_vk.cfg` | BP3D, 5630 vessels, velocity law with knee |
 | `old95_1000p_120s.csv` | `transport_old95_icrp.cfg` | old model, 95 vessels, ICRP parameters, head transition corrected |
 
-Reproduce (from a directory one level below `mehlissa2.0/`):
+Reproduce (from a directory one level below `simulator/`, e.g. `simulator/run`):
 
     Mehlissa --config ../configs/transport_bp3d_icrp_vk.cfg --seed 1 \
         --numOfParticles 1000 --simulationDuration 120 --simFile sim.csv
-    python3 ../tools/bvsvis_export.py sim.csv ../visualizer/examples/bp3d_1000p_120s.csv --model bp3d
+    python3 ../evaluation/bvsvis_export.py sim.csv ../visualizer/examples/bp3d_1000p_120s.csv --model bp3d
 
 Choose them under "Example run" or load any file with "Change File"; with
 a web server the BP3D example is loaded on start. The visualizer is a static
@@ -54,9 +54,9 @@ origin, where both models have the heart. Keys: + and − zoom, W A S D move,
 
 Presets in `models/*.js` are generated from the model CSVs:
 
-    python3 mehlissa2.0/tools/bvsvis_models.py
+    python3 simulator/evaluation/bvsvis_models.py
 
-Re-run it whenever `bp3d_import/model/vessels_closed*.csv` changes, because
+Re-run it whenever `models/bp3d/vessels_closed*.csv` changes, because
 particle colours are looked up by vessel ID. Other vessel CSVs (BVS format,
 8 or 9 columns) can be loaded in the browser with "Load CSV"; they are
 coloured by kind only (artery, vein, organ).
@@ -68,13 +68,13 @@ coloured by kind only (artery, vein, organ).
 | MEHLISSA `--simFile` | id,x,y,z,t,vessel,stream,... (12) | raw |
 | BVS `csvNano.csv` | id,x,y,z,t,vessel,stream (7) | raw |
 | `transformcsv.py` output | count,x,y,z,step (5) | heatmap |
-| `tools/bvsvis_export.py` output | header line `# bvsvis v2 ...` | raw or heatmap |
+| `evaluation/bvsvis_export.py` output | header line `# bvsvis v2 ...` | raw or heatmap |
 
 Raw files are coloured by the vessel group of the current particle position
 (or by the sign of z, as in BVS). MEHLISSA files can be loaded directly.
 For long runs, reduce them first:
 
-    python3 mehlissa2.0/tools/bvsvis_export.py csvNano.csv vis.csv --model bp3d --every 5
+    python3 simulator/evaluation/bvsvis_export.py csvNano.csv vis.csv --model bp3d --every 5
 
 Measured on the BP3D model, 8200 particles, 1800 s (779 MB raw output):
 all steps 464 MB, every 5th step 93 MB (3.0 million rows). Both play in the
