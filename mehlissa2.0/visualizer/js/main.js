@@ -178,7 +178,10 @@ $(document).ready(function () {
         if (window.location.href.startsWith("file://")) {
             return;
         }
-        const candidates = ["csv/csvNano.csv", "examples/bp3d_1000p_120s.csv"];
+        // ?file=<url> (e.g. from the MEHLISSA GUI) is loaded instead
+        const given = new URLSearchParams(window.location.search).get('file');
+        const candidates = given ? [given]
+            : ["csv/csvNano.csv", "examples/bp3d_1000p_120s.csv"];
         (function tryNext(i) {
             if (i >= candidates.length) {
                 return;

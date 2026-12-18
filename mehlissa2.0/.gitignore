@@ -1,1 +1,5 @@
 run/
+gui_runs/
+build/
+bin/
+lib/
