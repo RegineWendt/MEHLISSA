@@ -73,14 +73,18 @@ def quantile(xs, q):
 
 
 def main():
+    global FIRST_PASS
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", nargs=2, action="append", metavar=("NAME", "DIR"))
     ap.add_argument("--ids", action="store_true")
     ap.add_argument("--particles", type=int, default=1000)
     ap.add_argument("--colors", nargs="*", default=[])
     ap.add_argument("--tmax", type=int, default=90)
+    ap.add_argument("--first-pass", type=int, default=40,
+                    help="end of the first-pass window in s (default 40)")
     ap.add_argument("-o", "--output")
     a = ap.parse_args()
+    FIRST_PASS = a.first_pass
     sites = site_vessels()
     if a.ids:
         print(",".join(str(v) for vs in sites.values() for v in sorted(vs)))

@@ -1,0 +1,36 @@
+
+old published: 474476 full circuits, mean 36.1 s, P5 28 / P25 32 / median 34 / P75 35 / P95 56 / max 83 s, two beds 0.0 %
+  head/neck          share  15.8 %  mean  34.3  P5   32  median   34  P95   36
+  kidneys            share  21.1 %  mean  32.8  P5   31  median   33  P95   35
+  liver              share  10.6 %  mean  29.6  P5   28  median   30  P95   31
+  spleen             share  10.6 %  mean  33.6  P5   31  median   34  P95   36
+  GI tract           share  15.7 %  mean  33.6  P5   31  median   34  P95   36
+  arms               share  10.5 %  mean  37.5  P5   25  median   34  P95   54
+  trunk wall/heart   share   1.8 %  mean  27.9  P5   26  median   28  P95   30
+  pelvis             share   3.5 %  mean  39.8  P5   37  median   40  P95   42
+  thigh/knee         share   7.0 %  mean  47.8  P5   38  median   43  P95   58
+  lower leg/foot     share   3.4 %  mean  76.9  P5   71  median   77  P95   82
+
+old ICRP: 373770 full circuits, mean 45.8 s, P5 25 / P25 32 / median 44 / P75 55 / P95 74 / max 101 s, two beds 0.0 %
+  head/neck          share  16.1 %  mean  32.5  P5   30  median   32  P95   35
+  kidneys            share  19.5 %  mean  25.8  P5   24  median   26  P95   27
+  liver              share   6.6 %  mean  37.6  P5   35  median   38  P95   40
+  spleen             share   3.0 %  mean  44.4  P5   41  median   45  P95   47
+  GI tract           share  16.1 %  mean  44.5  P5   41  median   45  P95   47
+  arms               share   4.5 %  mean  66.1  P5   56  median   66  P95   78
+  trunk wall/heart   share  16.0 %  mean  52.4  P5   49  median   53  P95   56
+  pelvis             share   5.3 %  mean  68.4  P5   63  median   69  P95   73
+  thigh/knee         share  11.9 %  mean  72.3  P5   64  median   72  P95   83
+  lower leg/foot     share   1.1 %  mean  93.7  P5   87  median   94  P95  100
+
+BP3D ICRP: 355209 full circuits, mean 48.5 s, P5 20 / P25 23 / median 54 / P75 68 / P95 85 / max 146 s, two beds 18.3 %
+  head/neck          share  16.1 %  mean  28.8  P5   15  median   24  P95   64
+  kidneys            share  19.7 %  mean  22.1  P5   19  median   22  P95   27
+  liver              share   6.6 %  mean  27.1  P5   21  median   25  P95   38
+  spleen             share   2.9 %  mean  76.7  P5   63  median   73  P95  112
+  GI tract           share  15.9 %  mean  67.0  P5   50  median   62  P95  101
+  arms               share   4.5 %  mean  64.5  P5   55  median   64  P95   75
+  trunk wall/heart   share  16.0 %  mean  52.5  P5   23  median   58  P95   75
+  pelvis             share   5.3 %  mean  65.3  P5   57  median   64  P95   89
+  thigh/knee         share   8.2 %  mean  75.2  P5   68  median   75  P95   82
+  lower leg/foot     share   4.8 %  mean  81.8  P5   72  median   82  P95   92

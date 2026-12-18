@@ -1,0 +1,5 @@
+date: 2026-12-18T09:57:47Z
+commit: 0da2965bf06a91a6943e34f596cb69a0930641cb
+seeds: 1..10, particles: 9100, duration: 1800 s
+models: bp3d_icrp_vk
+extra options: 

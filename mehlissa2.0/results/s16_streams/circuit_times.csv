@@ -1,4 +1,15 @@
 model,region,n,share,mean_s,p5_s,median_s,p95_s
+old published,all,474476,1,36.13,28.0,34.0,56.0
+old published,head/neck,74887,0.1578,34.31,32.0,34.0,36.0
+old published,kidneys,100156,0.2111,32.82,31.0,33.0,35.0
+old published,liver,50081,0.1056,29.57,28.0,30.0,31.0
+old published,spleen,50256,0.1059,33.65,31.0,34.0,36.0
+old published,GI tract,74710,0.1575,33.59,31.0,34.0,36.0
+old published,arms,49797,0.105,37.55,25.0,34.0,54.0
+old published,trunk wall/heart,8475,0.0179,27.86,26.0,28.0,30.0
+old published,pelvis,16673,0.0351,39.85,37.0,40.0,42.0
+old published,thigh/knee,33225,0.07,47.79,38.0,43.0,58.0
+old published,lower leg/foot,16216,0.0342,76.94,71.0,77.0,82.0
 old ICRP,all,373770,1,45.85,25.0,44.0,74.0
 old ICRP,head/neck,60108,0.1608,32.5,30.0,32.0,35.0
 old ICRP,kidneys,72765,0.1947,25.85,24.0,26.0,27.0

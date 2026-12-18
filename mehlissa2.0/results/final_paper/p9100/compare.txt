@@ -1,0 +1,11 @@
+== bp3d_icrp_vk: 10 runs, 5630 vessels, 116.8 m
+  full_median           54.000 ± 0.000
+  full_mean             48.557 ± 0.042
+  systemic_median       47.000 ± 0.000
+  pulmonary_median       7.000 ± 0.000
+  two_beds_share         0.183 ± 0.001
+  coverage_vessels       0.954 ± 0.003
+  coverage_length        0.956 ± 0.003
+  runtime_s             39.825 ± 3.849
+  half circuits without capillary bed: 0
+  region share (systemic, first bed): head/neck 16.2±0.1, kidneys 19.6±0.1, abdominal organs 24.8±0.1, arms 4.5±0.0, pelvis/legs 18.8±0.1, trunk wall/heart 16.1±0.1

@@ -1,0 +1,16 @@
+{
+ "particles": 20000,
+ "duration_s": 7200,
+ "explicit_vessels": 4697,
+ "never_visited": 86,
+ "never_length_m": 2.33,
+ "poisson_expected_never": 92.7,
+ "expected_visits_of_never_max": 2.13,
+ "expected_visits_of_never_sum": 34.8,
+ "obs_over_exp_median": 1.004,
+ "obs_over_exp_p5": 0.96,
+ "obs_over_exp_p95": 1.049,
+ "never_diam_max_cm": 0.26,
+ "never_diam_median_cm": 0.17,
+ "coverage_length": 0.9776
+}
