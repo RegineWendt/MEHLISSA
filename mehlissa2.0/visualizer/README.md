@@ -18,12 +18,21 @@ start. A particle file written by `tools/bvsvis_export.py` selects it by itself.
 
 ## Example runs
 
-`examples/` holds one run per model (1000 particles, 120 s, seed 1,
-injection into the aorta ascendens, skip fix on (`--fixSkip 1`; default since
-33662cb, where the option no longer exists), configs
-`transport_bp3d_hybrid_d3.cfg` and `transport_old95.cfg` as of
-2026-12-17, reduced with `tools/bvsvis_export.py`). They only illustrate
-the visualizer; the transport parameters are still being calibrated.
+`examples/` holds one run per model with the final transport parameters
+(ICRP 89 protocol, results/s13_gapfill): 1000 particles, 120 s, seed 1,
+injection into the aorta ascendens, skip fix on (default).
+
+| file | config | model |
+|---|---|---|
+| `bp3d_1000p_120s.csv` | `transport_bp3d_icrp_vk.cfg` | BP3D, 5630 vessels, velocity law with knee |
+| `old95_1000p_120s.csv` | `transport_old95_icrp.cfg` | old model, 95 vessels, ICRP parameters, head transition corrected |
+
+Reproduce (from a directory one level below `mehlissa2.0/`):
+
+    Mehlissa --config ../configs/transport_bp3d_icrp_vk.cfg --seed 1 \
+        --numOfParticles 1000 --simulationDuration 120 --simFile sim.csv
+    python3 ../tools/bvsvis_export.py sim.csv ../visualizer/examples/bp3d_1000p_120s.csv --model bp3d
+
 Load them with "Change File"; with a web server the BP3D example is
 loaded on start.
 

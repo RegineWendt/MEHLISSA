@@ -94,7 +94,7 @@ def main():
     with open(out, "w") as f:
         f.write("from_id,to_id,probability\n")
         for v in sorted(succ):
-            if len(succ[v]) > 1 and v != 9:
+            if len(succ[v]) > 1:
                 for w, p in zip(succ[v], new_prob[v]):
                     f.write(f"{v},{w},{p:.12g}\n")
     for g in sorted(targets):

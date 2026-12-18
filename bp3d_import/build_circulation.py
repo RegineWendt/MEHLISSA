@@ -1258,6 +1258,10 @@ def main():
         detail = {"transitions_by_region": m4.transitions}
     m4 = final_cleanup(m4)
     m4 = impute_small_diameters(m4)
+    import gapfill_diameters
+    m4.log.append({"step": "gapfill-literature-diameters",
+                   "changed": [list(map(str, c)) for c in
+                               gapfill_diameters.apply(m4.segments)]})
     check_closed(m4)
     out = {"input": before, "step1": after, "step2": metrics(m2.segments),
            "step3": s3, "step4": metrics(m4.segments), **detail, "log": m4.log}

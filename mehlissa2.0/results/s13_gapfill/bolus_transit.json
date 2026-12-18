@@ -1,0 +1,17 @@
+{
+ "uniform v": {
+  "brain (R ICA -> R IJV)": 11,
+  "kidney (R renal a. -> v.)": 5,
+  "leg (L femoral a. -> v.)": 21
+ },
+ "v(d) with knee": {
+  "brain (R ICA -> R IJV)": 11,
+  "kidney (R renal a. -> v.)": 5,
+  "leg (L femoral a. -> v.)": 24
+ },
+ "v \u221d d (Murray)": {
+  "brain (R ICA -> R IJV)": 15,
+  "kidney (R renal a. -> v.)": 10,
+  "leg (L femoral a. -> v.)": NaN
+ }
+}

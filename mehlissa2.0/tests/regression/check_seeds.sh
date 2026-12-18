@@ -9,7 +9,7 @@ trap 'rm -rf "$WORK"' EXIT
 cd "$WORK"
 run() {
     "$BIN/Mehlissa" --networkFile "$DATA/95_vasculature.csv" \
-        --transitionsFile "$DATA/95_transitions.csv" \
+        --transitionsFile "$DATA/95_transitions_published.csv" \
         --fingerprintFile "$DATA/95_fingerprints.csv" \
         --simulationDuration 60 --numOfParticles 100 --numOfCollectors 0 \
         --simFile "$1" "${@:2}" > /dev/null 2>&1

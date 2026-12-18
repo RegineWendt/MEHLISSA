@@ -4031,45 +4031,45 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label,diameter_s
 4030,1,bridge,pulmonary,,,0.28,0.29,,
 4031,0,bp3d,systemic,FJ3114,2421,0.2,1.86,,measured
 4032,0,bridge,systemic,,,0.14,0.42,,
-4033,0,gapfill,systemic,,,0.37,6.54,gap fill: right common carotid artery -> right internal carotid artery,
-4034,0,gapfill,systemic,,,0.37,6.5,gap fill: left common carotid artery -> left internal carotid artery,
-4035,0,gapfill,systemic,,,0.3,5.68,gap fill: right subclavian artery -> right vertebral artery,
-4036,0,gapfill,systemic,,,0.3,5.43,gap fill: left subclavian artery -> left vertebral artery,
+4033,0,gapfill,systemic,,,0.51,6.54,gap fill: right common carotid artery -> right internal carotid artery,literature: Krejza 2006
+4034,0,gapfill,systemic,,,0.51,6.5,gap fill: left common carotid artery -> left internal carotid artery,literature: Krejza 2006
+4035,0,gapfill,systemic,,,0.33,5.68,gap fill: right subclavian artery -> right vertebral artery,literature: Nemati 2009
+4036,0,gapfill,systemic,,,0.33,5.43,gap fill: left subclavian artery -> left vertebral artery,literature: Nemati 2009
 4037,0,bp3d,systemic,FJ2074,891,1.08,9.19,,measured
-4038,0,gapfill,systemic,,,0.17,3.0,gap fill: left femoral artery -> left lateral circumflex femoral artery,
+4038,0,gapfill,systemic,,,0.56,3.0,gap fill: left femoral artery -> left lateral circumflex femoral artery,literature: Acta Chir Belg 2023
 4039,0,bp3d,systemic,FJ2143,1105,1.08,9.89,,measured
-4040,0,gapfill,systemic,,,0.17,3.03,gap fill: right femoral artery -> right lateral circumflex femoral artery,
-4041,1,gapfill,systemic,,,0.4,0.46,gap fill: right internal jugular vein -> right sigmoid sinus,
-4042,1,gapfill,systemic,,,0.4,0.14,gap fill: right internal jugular vein -> right sigmoid sinus,
-4043,1,gapfill,systemic,,,0.4,0.14,gap fill: right internal jugular vein -> right sigmoid sinus,
-4044,1,gapfill,systemic,,,0.4,0.15,gap fill: right internal jugular vein -> right sigmoid sinus,
-4045,1,gapfill,systemic,,,0.4,0.15,gap fill: right internal jugular vein -> right sigmoid sinus,
-4046,1,gapfill,systemic,,,0.4,0.14,gap fill: right internal jugular vein -> right sigmoid sinus,
-4047,1,gapfill,systemic,,,0.4,0.14,gap fill: right internal jugular vein -> right sigmoid sinus,
-4048,1,gapfill,systemic,,,0.4,0.15,gap fill: right internal jugular vein -> right sigmoid sinus,
-4049,1,gapfill,systemic,,,0.4,0.16,gap fill: right internal jugular vein -> right sigmoid sinus,
-4050,1,gapfill,systemic,,,0.4,0.18,gap fill: right internal jugular vein -> right sigmoid sinus,
-4051,1,gapfill,systemic,,,0.4,0.22,gap fill: right internal jugular vein -> right sigmoid sinus,
-4052,1,gapfill,systemic,,,0.4,0.23,gap fill: right internal jugular vein -> right sigmoid sinus,
-4053,1,gapfill,systemic,,,0.4,0.2,gap fill: right internal jugular vein -> right sigmoid sinus,
-4054,1,gapfill,systemic,,,0.4,0.16,gap fill: right internal jugular vein -> right sigmoid sinus,
-4055,1,gapfill,systemic,,,0.4,5.68,gap fill: right internal jugular vein -> right sigmoid sinus,
-4056,1,gapfill,systemic,,,0.4,0.46,gap fill: left internal jugular vein -> left sigmoid sinus,
-4057,1,gapfill,systemic,,,0.4,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,
-4058,1,gapfill,systemic,,,0.4,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,
-4059,1,gapfill,systemic,,,0.4,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,
-4060,1,gapfill,systemic,,,0.4,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,
-4061,1,gapfill,systemic,,,0.4,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,
-4062,1,gapfill,systemic,,,0.4,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,
-4063,1,gapfill,systemic,,,0.4,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,
-4064,1,gapfill,systemic,,,0.4,0.17,gap fill: left internal jugular vein -> left sigmoid sinus,
-4065,1,gapfill,systemic,,,0.4,0.22,gap fill: left internal jugular vein -> left sigmoid sinus,
-4066,1,gapfill,systemic,,,0.4,0.26,gap fill: left internal jugular vein -> left sigmoid sinus,
-4067,1,gapfill,systemic,,,0.4,0.22,gap fill: left internal jugular vein -> left sigmoid sinus,
-4068,1,gapfill,systemic,,,0.4,0.17,gap fill: left internal jugular vein -> left sigmoid sinus,
-4069,1,gapfill,systemic,,,0.4,5.62,gap fill: left internal jugular vein -> left sigmoid sinus,
-4070,0,gapfill,systemic,,,0.2,0.11,gap fill: left internal iliac artery -> left dorsal artery of penis,
-4071,0,gapfill,systemic,,,0.2,12.97,gap fill: right internal iliac artery -> right dorsal artery of penis,
+4040,0,gapfill,systemic,,,0.56,3.03,gap fill: right femoral artery -> right lateral circumflex femoral artery,literature: Acta Chir Belg 2023
+4041,1,gapfill,systemic,,,0.6,0.46,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4042,1,gapfill,systemic,,,0.6,0.14,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4043,1,gapfill,systemic,,,0.6,0.14,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4044,1,gapfill,systemic,,,0.6,0.15,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4045,1,gapfill,systemic,,,0.6,0.15,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4046,1,gapfill,systemic,,,0.6,0.14,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4047,1,gapfill,systemic,,,0.6,0.14,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4048,1,gapfill,systemic,,,0.6,0.15,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4049,1,gapfill,systemic,,,0.6,0.16,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4050,1,gapfill,systemic,,,0.6,0.18,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4051,1,gapfill,systemic,,,0.6,0.22,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4052,1,gapfill,systemic,,,0.6,0.23,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4053,1,gapfill,systemic,,,0.6,0.2,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4054,1,gapfill,systemic,,,0.6,0.16,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4055,1,gapfill,systemic,,,0.6,5.68,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4056,1,gapfill,systemic,,,0.6,0.46,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4057,1,gapfill,systemic,,,0.6,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4058,1,gapfill,systemic,,,0.6,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4059,1,gapfill,systemic,,,0.6,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4060,1,gapfill,systemic,,,0.6,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4061,1,gapfill,systemic,,,0.6,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4062,1,gapfill,systemic,,,0.6,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4063,1,gapfill,systemic,,,0.6,0.15,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4064,1,gapfill,systemic,,,0.6,0.17,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4065,1,gapfill,systemic,,,0.6,0.22,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4066,1,gapfill,systemic,,,0.6,0.26,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4067,1,gapfill,systemic,,,0.6,0.22,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4068,1,gapfill,systemic,,,0.6,0.17,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4069,1,gapfill,systemic,,,0.6,5.62,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4070,0,gapfill,systemic,,,0.24,0.11,gap fill: left internal iliac artery -> left dorsal artery of penis,literature: Selvaggi 2022
+4071,0,gapfill,systemic,,,0.24,12.97,gap fill: right internal iliac artery -> right dorsal artery of penis,literature: Selvaggi 2022
 4072,2,heart,heart,,,,4.76,superior vena cava -> right atrium,
 4073,2,heart,heart,,,,3.63,inferior vena cava -> right atrium,
 4074,2,heart,heart,,,,1.36,coronary sinus -> right atrium,
@@ -4330,16 +4330,16 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label,diameter_s
 4329,0,bp3d,systemic,FJ2158,1142,0.17,0.58,,measured
 4330,0,bp3d,systemic,FJ2158,1142,0.17,0.26,,measured
 4331,0,bp3d,systemic,FJ2158,1142,0.17,0.95,,measured
-4332,1,gapfill,systemic,,,0.4,0.9,gap fill: right internal jugular vein -> right sigmoid sinus,
-4333,1,gapfill,systemic,,,0.4,0.12,gap fill: left internal jugular vein -> left sigmoid sinus,
-4334,1,gapfill,systemic,,,0.4,1.39,gap fill: left internal jugular vein -> left sigmoid sinus,
+4332,1,gapfill,systemic,,,0.6,0.9,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
+4333,1,gapfill,systemic,,,0.6,0.12,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
+4334,1,gapfill,systemic,,,0.6,1.39,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
 4335,1,bp3d,systemic,FJ2213,1366,0.22,1.19,,measured
 4336,1,bp3d,systemic,FJ2213,1366,0.22,0.99,,measured
 4337,0,bp3d,systemic,FJ2212,1362,0.22,0.08,,measured
 4338,0,bp3d,systemic,FJ2212,1364,0.2,0.34,,measured
 4339,1,bp3d,systemic,FJ2260,1523,0.32,8.21,,measured
 4340,0,bp3d,systemic,FJ2221,1403,0.2,0.38,,measured
-4341,1,gapfill,systemic,,,0.4,2.76,gap fill: left internal jugular vein -> left sigmoid sinus,
+4341,1,gapfill,systemic,,,0.6,2.76,gap fill: left internal jugular vein -> left sigmoid sinus,literature: Lagana 2022
 4342,0,bp3d,systemic,FJ2314,1697,0.2,0.45,,measured
 4343,0,bp3d,systemic,FJ2338,1740,0.14,5.43,,measured
 4344,1,bp3d,systemic,FJ2220,1392,0.42,7.4,,measured
@@ -4360,7 +4360,7 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label,diameter_s
 4359,1,bp3d,systemic,FJ2302,1664,0.2,0.9,,measured
 4360,1,bp3d,systemic,FJ2302,1664,0.2,1.5,,measured
 4361,0,bp3d,systemic,FJ2273,1571,0.2,0.91,,measured
-4362,1,gapfill,systemic,,,0.4,3.08,gap fill: right internal jugular vein -> right sigmoid sinus,
+4362,1,gapfill,systemic,,,0.6,3.08,gap fill: right internal jugular vein -> right sigmoid sinus,literature: Lagana 2022
 4363,0,bp3d,systemic,FJ2342,1749,0.2,0.47,,measured
 4364,0,bp3d,systemic,FJ2371,1799,0.14,5.49,,measured
 4365,0,bp3d,systemic,FJ2310,1689,0.33,2.33,,measured
@@ -4565,10 +4565,10 @@ ID,Kind,origin,circuit,bp3d_file,input_id,diameter_cm,length_cm,label,diameter_s
 4564,1,bp3d,systemic,FJ3478,2646,0.14,1.8,,measured
 4565,1,bp3d,systemic,FJ3478,2663,0.14,0.96,,measured
 4566,1,bp3d,systemic,FJ3480,2674,0.14,0.59,,measured
-4567,0,gapfill,systemic,,,0.2,0.57,gap fill: left internal iliac artery -> left dorsal artery of penis,
-4568,0,gapfill,systemic,,,0.2,2.1,gap fill: left internal iliac artery -> left dorsal artery of penis,
-4569,0,gapfill,systemic,,,0.2,5.79,gap fill: left internal iliac artery -> left dorsal artery of penis,
-4570,0,gapfill,systemic,,,0.2,5.33,gap fill: left internal iliac artery -> left dorsal artery of penis,
+4567,0,gapfill,systemic,,,0.24,0.57,gap fill: left internal iliac artery -> left dorsal artery of penis,literature: Selvaggi 2022
+4568,0,gapfill,systemic,,,0.24,2.1,gap fill: left internal iliac artery -> left dorsal artery of penis,literature: Selvaggi 2022
+4569,0,gapfill,systemic,,,0.24,5.79,gap fill: left internal iliac artery -> left dorsal artery of penis,literature: Selvaggi 2022
+4570,0,gapfill,systemic,,,0.24,5.33,gap fill: left internal iliac artery -> left dorsal artery of penis,literature: Selvaggi 2022
 4571,1,bp3d,systemic,FJ3478,2647,0.22,2.01,,measured
 4572,1,bp3d,systemic,FJ3478,2643,0.2,0.27,,measured
 4573,0,bp3d,systemic,FJ3461,2600,0.1,0.22,,measured
