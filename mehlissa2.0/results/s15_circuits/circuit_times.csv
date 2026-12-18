@@ -1,0 +1,34 @@
+model,region,n,share,mean_s,p5_s,median_s,p95_s
+old published,all,477119,1,35.94,27.0,34.0,58.0
+old published,head/neck,75710,0.1587,34.14,31.0,35.0,37.0
+old published,kidneys,100920,0.2115,32.64,30.0,34.0,35.0
+old published,liver,50441,0.1057,29.44,27.0,30.0,32.0
+old published,spleen,50131,0.1051,33.48,30.0,35.0,36.0
+old published,GI tract,75544,0.1583,33.42,30.0,35.0,36.0
+old published,arms,49687,0.1041,37.33,24.0,34.0,55.0
+old published,trunk wall/heart,8547,0.0179,27.69,25.0,29.0,30.0
+old published,pelvis,16809,0.0352,39.67,36.0,41.0,43.0
+old published,thigh/knee,32976,0.0691,47.62,37.0,44.0,59.0
+old published,lower leg/foot,16354,0.0343,76.57,70.0,80.0,82.0
+old ICRP,all,375454,1,45.63,24.0,42.0,74.0
+old ICRP,head/neck,60538,0.1612,32.36,29.0,33.0,35.0
+old ICRP,kidneys,73202,0.195,25.74,23.0,27.0,28.0
+old ICRP,liver,24890,0.0663,37.5,34.0,39.0,41.0
+old ICRP,spleen,11332,0.0302,44.2,40.0,45.0,48.0
+old ICRP,GI tract,60001,0.1598,44.34,40.0,46.0,48.0
+old ICRP,arms,16994,0.0453,65.79,55.0,65.0,81.0
+old ICRP,trunk wall/heart,59768,0.1592,52.18,48.0,53.0,56.0
+old ICRP,pelvis,19954,0.0531,68.14,62.0,69.0,73.0
+old ICRP,thigh/knee,44695,0.119,71.94,63.0,73.0,84.0
+old ICRP,lower leg/foot,4080,0.0109,93.41,86.0,95.0,100.0
+BP3D ICRP,all,356023,1,48.37,19.0,54.0,85.0
+BP3D ICRP,head/neck,57586,0.1617,28.72,15.0,24.0,65.0
+BP3D ICRP,kidneys,69604,0.1955,21.98,19.0,22.0,27.0
+BP3D ICRP,liver,23566,0.0662,26.93,20.0,25.0,39.0
+BP3D ICRP,spleen,10386,0.0292,76.33,61.0,73.0,114.0
+BP3D ICRP,GI tract,56117,0.1576,66.78,48.0,61.0,102.0
+BP3D ICRP,arms,16105,0.0452,64.19,54.0,64.0,76.0
+BP3D ICRP,trunk wall/heart,57009,0.1601,52.33,22.0,57.0,76.0
+BP3D ICRP,pelvis,18945,0.0532,65.14,56.0,65.0,88.0
+BP3D ICRP,thigh/knee,29546,0.083,74.88,66.0,75.0,83.0
+BP3D ICRP,lower leg/foot,17159,0.0482,81.48,71.0,82.0,93.0
