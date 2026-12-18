@@ -61,6 +61,11 @@ choose an example run or load a file exported with
 `simulator/evaluation/bvsvis_export.py`. Details:
 [simulator/visualizer/README.md](../simulator/visualizer/README.md).
 
+The workflow `.github/workflows/visualizer-pages.yml` publishes the
+visualizer on GitHub Pages on every push to `main` (expected URL
+https://reginewendt.github.io/MEHLISSA/). It becomes active after the first
+merge to `main`, once Settings > Pages > Source is set to "GitHub Actions".
+
 ## 5. Evaluation (`simulator/evaluation/`)
 
 | Script | Purpose |
