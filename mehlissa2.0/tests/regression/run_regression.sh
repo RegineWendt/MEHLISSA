@@ -14,7 +14,7 @@ trap 'rm -rf "$WORK"' EXIT
 cd "$WORK"
 # --legacySkip 1: the stored references were produced before the skip fix
 MODEL=(--legacySkip 1 --networkFile "$DATA/95_vasculature.csv"
-       --transitionsFile "$DATA/95_transitions.csv"
+       --transitionsFile "$DATA/95_transitions_published.csv"
        --fingerprintFile "$DATA/95_fingerprints.csv")
 status=0
 

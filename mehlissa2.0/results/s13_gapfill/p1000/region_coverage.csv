@@ -1,7 +1,7 @@
 model,region,vessels,length_cm,arrival_s_median,t50_s_median,t90_s_median,coverage_median
-old95_icrp,head/neck,5,129.6,1.0,1.0,,0.7697
+old95_icrp,head/neck,5,129.6,1.0,1.0,12.0,1.0
 old95_icrp,arm R,12,161.4,1.0,4.0,45.0,1.0
-old95_icrp,arm L,12,166.6,1.0,4.0,45.0,1.0
+old95_icrp,arm L,12,166.6,1.0,4.0,45.5,1.0
 old95_icrp,trunk wall/heart,3,38.8,2.0,34.0,34.0,1.0
 old95_icrp,lung,3,28.6,17.0,19.0,19.0,1.0
 old95_icrp,liver,4,25.4,2.0,20.0,25.0,1.0

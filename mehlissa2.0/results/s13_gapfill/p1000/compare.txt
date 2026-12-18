@@ -43,24 +43,24 @@
   half circuits without capillary bed: 0
   region share (systemic, first bed): head/neck 16.0±0.2, kidneys 19.7±0.3, abdominal organs 25.0±0.3, arms 4.5±0.1, pelvis/legs 18.7±0.3, trunk wall/heart 16.1±0.2
 == old95: 10 runs, 95 vessels, 12.8 m
-  full_median           34.000 ± 0.471
-  full_mean             35.917 ± 0.120
-  systemic_median       22.900 ± 0.316
-  pulmonary_median      10.900 ± 0.316
+  full_median           34.100 ± 0.316
+  full_mean             35.940 ± 0.119
+  systemic_median       23.000 ± 0.000
+  pulmonary_median      11.000 ± 0.000
   two_beds_share         0.000 ± 0.000
-  coverage_vessels       0.989 ± 0.000
-  coverage_length        0.977 ± 0.000
-  runtime_s              1.188 ± 0.099
+  coverage_vessels       1.000 ± 0.000
+  coverage_length        1.000 ± 0.000
+  runtime_s              0.909 ± 0.037
   half circuits without capillary bed: 0
-  region share (systemic, first bed): head/neck 15.8±0.2, kidneys 21.1±0.3, abdominal organs 37.0±0.2, arms 10.5±0.1, pelvis/legs 13.9±0.2, trunk wall/heart 1.7±0.0
+  region share (systemic, first bed): head/neck 15.9±0.2, kidneys 21.2±0.1, abdominal organs 36.9±0.2, arms 10.4±0.1, pelvis/legs 13.9±0.1, trunk wall/heart 1.8±0.1
 == old95_icrp: 10 runs, 95 vessels, 12.8 m
-  full_median           42.200 ± 0.422
-  full_mean             45.645 ± 0.054
-  systemic_median       35.200 ± 0.422
+  full_median           42.000 ± 0.000
+  full_mean             45.626 ± 0.074
+  systemic_median       35.000 ± 0.000
   pulmonary_median       7.000 ± 0.000
   two_beds_share         0.000 ± 0.000
-  coverage_vessels       0.989 ± 0.000
-  coverage_length        0.977 ± 0.000
-  runtime_s              1.268 ± 0.079
+  coverage_vessels       1.000 ± 0.000
+  coverage_length        1.000 ± 0.000
+  runtime_s              0.870 ± 0.031
   half circuits without capillary bed: 0
-  region share (systemic, first bed): head/neck 16.1±0.2, kidneys 19.6±0.2, abdominal organs 25.5±0.2, arms 4.5±0.1, pelvis/legs 18.3±0.1, trunk wall/heart 16.1±0.2
+  region share (systemic, first bed): head/neck 16.1±0.1, kidneys 19.5±0.2, abdominal organs 25.6±0.3, arms 4.5±0.1, pelvis/legs 18.3±0.1, trunk wall/heart 15.9±0.1

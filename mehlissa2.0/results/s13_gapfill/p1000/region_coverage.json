@@ -6,8 +6,8 @@
    "runs": 10,
    "arrival": 1.0,
    "t50": 1.0,
-   "t90": null,
-   "coverage": 0.7697265924124251
+   "t90": 12.0,
+   "coverage": 1.0
   },
   "arm R": {
    "vessels": 12,
@@ -24,7 +24,7 @@
    "runs": 10,
    "arrival": 1.0,
    "t50": 4.0,
-   "t90": 45.0,
+   "t90": 45.5,
    "coverage": 1.0
   },
   "trunk wall/heart": {

@@ -43,8 +43,8 @@ stays a limitation of the model.
 
 | run | full circuit mean | portal passage | coverage (length) |
 |---|---|---|---|
-| old, published parameters | 35.9 s | 0 % | 97.7 % |
-| old, ICRP | 45.6 s | 0 % | 97.7 % |
+| old, published parameters (vessel 9 corrected) | 35.9 s | 0 % | 100 % |
+| old, ICRP (vessel 9 corrected) | 45.6 s | 0 % | 100 % |
 | BP3D, published parameters (hybrid_d3) | 39.9 s | 26.7 % | 84.3 % |
 | BP3D, ICRP, uniform v | 48.3 s | 18.4 % | 88.9 % |
 | BP3D, ICRP, knee (standard) | 48.3 s | 18.4 % | 88.8 % |
@@ -60,8 +60,21 @@ flow-weighted destination / origin of each vessel, >= 50 % rule, else
 "central"). Every region is reached in both models within 1–3 s (lung 8 s
 BP3D, 17 s old). Differences are inside the regions: share of the region's
 vessel length entered after 30 min and time to 50 %, see
-`p1000/region_coverage.{csv,png}`. Old head/neck 77 %: vein 83 is never used
-because vessel 9 has no transition line (also in the ns-3 version).
+`p1000/region_coverage.{csv,png}`.
+
+## Correction of the old model (Regine 18.12.2026)
+
+In the published old model the head organ (vessel 9) has no line in the
+transition file (also in the ns-3 version, `transitions95.csv`), so all
+particles leave the head through the left internal jugular vein (81) and the
+right one (83) is never used. `data/95_transitions.csv` now has `9,0.5,0.5`
+(ASSUMPTION: symmetric drainage); the unchanged file is
+`data/95_transitions_published.csv` (used by the regression tests). The ICRP
+variant `95_transitions_icrp89.csv` was regenerated (`9,81,0.5` / `9,83,0.5`).
+Effect: coverage 97.7 -> 100 %, circulation times unchanged (±0.1 s).
+Paper sentence: "In the old model, the missing transition of the head
+compartment (all blood drained through the left internal jugular vein) was
+corrected to a symmetric split."
 
 ## 4. Bolus as arrival times (`tools/bolus_arrival.py`, `bolus_dots.png`)
 
