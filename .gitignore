@@ -34,13 +34,13 @@
 
 
 # mehlissa 2.0
-mehlissa2.0/bin/
-mehlissa2.0/output/
+simulator/bin/
+simulator/output/
 # cmake stuff
-mehlissa2.0/src/CMakeFiles/
-mehlissa2.0/src/Makefile
-mehlissa2.0/src/cmake_install.cmake
-mehlissa2.0/src/CMakeCache.txt
+simulator/src/CMakeFiles/
+simulator/src/Makefile
+simulator/src/cmake_install.cmake
+simulator/src/CMakeCache.txt
 
 __pycache__/
 
@@ -51,6 +51,8 @@ __pycache__/
 bp3d_test/
 *.tgz
 *.part_*
-mehlissa2.0/src/CTestTestfile.cmake
-mehlissa2.0/run/
-mehlissa2.0/build/
+simulator/src/CTestTestfile.cmake
+simulator/run/
+simulator/build/
+simulator/gui_runs/
+simulator/lib/

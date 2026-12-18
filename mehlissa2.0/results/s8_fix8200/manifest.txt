@@ -1,5 +1,0 @@
-date: 2026-12-17T13:46:51Z
-commit: c62a5de4ad9d36cb8aeb88b7d146e6770943b6d3
-seeds: 1..10, particles: old95 1000 (from s8_fix1000), BP3D 8200 (equal particle density per vessel length, 104.3 m / 12.7 m), duration: 1800 s
-models: bp3d_hybrid_d3 bp3d_hybrid_d2
-extra options: --fixSkip 1
