@@ -32,6 +32,7 @@ $(document).ready(function () {
             datamodel.setColorMode(this.value);
         });
         // Preload default file
+        setUpExamples();
         preloadFileIfAvailable();
         // Set Up GUI Elements
         setUpSlider();
@@ -56,7 +57,7 @@ $(document).ready(function () {
         });
         realInput.addEventListener('change', () => {
             const name = realInput.value.split(/\\|\//).pop();
-            fileInfo.innerHTML = name.length > 20 ? name.substr(name.length - 20) : name;
+            fileInfo.textContent = name.length > 20 ? name.substr(name.length - 20) : name;
             if(csvLoader.isParserFree()){
                 datamodel.clear();
                 csvLoader.loadCsvFromFile(document.getElementById('datainput'),function (results){datamodel.loadData(results)}, csvLoader);
@@ -301,14 +302,55 @@ $(document).ready(function () {
                     tryNext(i + 1);
                 },
                 success: function () {
-                    csvLoader.isParsingDone = false;
-                    csvLoader.loadcsv(url, function (results) {
-                        datamodel.loadData(results)
-                    }, csvLoader);
-                    document.querySelector('.file-info').innerHTML = "<a href=\"" + url + "\">" + url.split("/").pop() + "</a>";
+                    loadUrl(url);
                 }
             });
         })(0);
+    }
+
+    // Loads a particle file from a URL (example runs, ?file=, csvNano.csv)
+    function loadUrl(url){
+        if (!csvLoader.isParserFree()) {
+            return;
+        }
+        datamodel.clear();
+        csvLoader.isParsingDone = false;
+        csvLoader.loadcsv(url, function (results) {
+            datamodel.loadData(results)
+        }, csvLoader);
+        // shown as text: the URL may come from the address bar
+        let link = document.createElement('a');
+        link.href = /^(https?:|\/|[\w.-]+\/)/.test(url) ? url : '#';
+        link.textContent = url.split("/").pop();
+        document.querySelector('.file-info').replaceChildren(link);
+        let select = document.getElementById('exampleselect');
+        if (select) {
+            select.value = Array.from(select.options).some(function (o) {
+                return o.value === url;}) ? url : "";
+        }
+    }
+
+    // Example runs stored next to the visualizer (works on any web server,
+    // e.g. GitHub Pages; browsers block it for pages opened via file://)
+    function setUpExamples(){
+        const select = document.getElementById('exampleselect');
+        if (!select) {
+            return;
+        }
+        if (window.location.href.startsWith("file://")) {
+            select.disabled = true;
+            document.getElementById('examplehint').textContent =
+                " (needs a web server; use Change File)";
+            return;
+        }
+        select.addEventListener('change', function () {
+            if (select.value) {
+                loadUrl(select.value);
+            }
+        });
+        document.getElementById('datainput').addEventListener('change', function () {
+            select.value = "";
+        });
     }
 
     // Set up all slider default values and event listener for sliders

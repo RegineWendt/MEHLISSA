@@ -33,8 +33,12 @@ Reproduce (from a directory one level below `mehlissa2.0/`):
         --numOfParticles 1000 --simulationDuration 120 --simFile sim.csv
     python3 ../tools/bvsvis_export.py sim.csv ../visualizer/examples/bp3d_1000p_120s.csv --model bp3d
 
-Load them with "Change File"; with a web server the BP3D example is
-loaded on start.
+Choose them under "Example run" or load any file with "Change File"; with
+a web server the BP3D example is loaded on start. The visualizer is a static
+page, so it runs on any web server, e.g. GitHub Pages or
+`python3 -m http.server` in this folder, without the MEHLISSA GUI. Opened
+directly as a file (file://), browsers block loading the examples; "Change
+File" still works there.
 
 ## Navigation
 
