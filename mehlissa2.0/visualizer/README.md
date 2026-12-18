@@ -1,0 +1,71 @@
+# BVS-Vis for MEHLISSA 2.0
+
+Web-based visualizer for MEHLISSA particle output files (`--simFile`).
+This folder starts as a copy of BVS-Vis (Wendt, Deter, Fischer 2020,
+https://github.com/RegineWendt/BVS-Vis, commit 63e1370, `visualizer/` and
+`scripts/transformcsv.py`) and is licensed under the GNU GPL v3 (see `LICENSE`),
+independent of the MEHLISSA simulator sources.
+
+## Start
+
+Open `index.html` in a browser with WebGL (works from the file system), or
+serve the folder, e.g. `python3 -m http.server 8080` in this folder and open
+http://localhost:8080. With a web server, a file `csv/csvNano.csv` is loaded
+on start, as in BVS-Vis.
+
+`index.html?model=bp3d` (or `old95`, `bvs94`) selects the vessel model at
+start. A particle file written by `tools/bvsvis_export.py` selects it by itself.
+
+## Example runs
+
+`examples/` holds one run per model (1000 particles, 120 s, seed 1,
+injection into the aorta ascendens, skip fix on (`--fixSkip 1`; default since
+33662cb, where the option no longer exists), configs
+`transport_bp3d_hybrid_d3.cfg` and `transport_old95.cfg` as of
+2026-12-17, reduced with `tools/bvsvis_export.py`). They only illustrate
+the visualizer; the transport parameters are still being calibrated.
+Load them with "Change File"; with a web server the BP3D example is
+loaded on start.
+
+## Vessel models
+
+Presets in `models/*.js` are generated from the model CSVs:
+
+    python3 mehlissa2.0/tools/bvsvis_models.py
+
+Re-run it whenever `bp3d_import/model/vessels_closed*.csv` changes, because
+particle colours are looked up by vessel ID. Other vessel CSVs (BVS format,
+8 or 9 columns) can be loaded in the browser with "Load CSV"; they are
+coloured by kind only (artery, vein, organ).
+
+## Particle files
+
+| file | columns | mode |
+|---|---|---|
+| MEHLISSA `--simFile` | id,x,y,z,t,vessel,stream,... (12) | raw |
+| BVS `csvNano.csv` | id,x,y,z,t,vessel,stream (7) | raw |
+| `transformcsv.py` output | count,x,y,z,step (5) | heatmap |
+| `tools/bvsvis_export.py` output | header line `# bvsvis v2 ...` | raw or heatmap |
+
+Raw files are coloured by the vessel group of the current particle position
+(or by the sign of z, as in BVS). MEHLISSA files can be loaded directly.
+For long runs, reduce them first:
+
+    python3 mehlissa2.0/tools/bvsvis_export.py csvNano.csv vis.csv --model bp3d --every 5
+
+Measured on the BP3D model, 8200 particles, 1800 s (779 MB raw output):
+all steps 464 MB, every 5th step 93 MB (3.0 million rows). Both play in the
+browser; above 4 million rows older steps are dropped while playing, so
+jumping back is limited. `--heatmap` saves little in the 3D model (13.6
+million points at 1 mm for 14.8 million particle rows), because particles
+rarely share a rounded position. `transformcsv.py` is kept for BVS files;
+it does not write the last time step.
+
+## Changes against BVS-Vis
+
+- exchangeable vessel models, coloured by vessel group with legend
+- file type from header or column count instead of the ID sum
+- MEHLISSA files (IDs from 0, duplicated rows at t = 0)
+- particle colours by vessel group, simulation time in seconds
+- warning if particle file and vessel model do not match
+- camera fits the selected vessel model
