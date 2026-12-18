@@ -77,3 +77,79 @@ contrast transit, different definitions).
 5. Side capillary beds get the median end-artery diameter of their region.
 6. Old model: head compartment drains 50/50 into both IJVs (was 100 % left).
 7. Stream grid 0.8 x vessel diameter; random stream after Kind-2 segments.
+
+## Robustness on the final defaults (`robustness/`)
+BP3D, ICRP 89, knee law; 10 seeds x 1000 particles x 1800 s each; only the
+named parameter changes (configs `transport_bp3d_icrp_vk_{g27,a2,d2}.cfg`,
+`transport_bp3d_monahan_vk.cfg`). Mean +- SD over seeds.
+
+| variant | full circ. mean | portal (2 beds) | coverage length |
+|---|---|---|---|
+| primary (gamma 3, alpha 1, d^3, ICRP organ times) | 48.5 +- 0.1 s | 18.3 % | 90.2 +- 0.4 % |
+| gamma = 2.7 (time rule and velocity exponent) | 48.6 +- 0.1 s | 18.3 % | 90.2 +- 0.7 % |
+| alpha = 2 | 48.5 +- 0.1 s | 18.3 % | 90.4 +- 0.8 % |
+| d^2 instead of d^3 within groups | 48.6 +- 0.1 s | 18.2 % | 92.7 +- 0.4 % |
+| Monahan organ times (brain, kidney, intestine) | 47.1 +- 0.1 s | 18.3 % | 90.3 +- 0.7 % |
+| span over all variants | 47.1-48.6 s | 18.2-18.3 % | 90.2-92.7 % |
+
+The median of the full circulation is not robust (multimodal distribution):
+54 / 55 / 48.6 / 54 / 44.3 s. Region shares stay within +-0.3 points.
+Organ transit over the variants (`robustness/organ_check_*.json`, statistic
+as measured): kidney R 5.7-6.2, kidney L 4.5-5.6 s (CEUS 2.2-9.0); lung CEUS
+7.3-7.4 s (2.6-9.5); lung MRI mode 6.9-7.4 s (5.7-7.1); brain mean
+18.6-21.4 s (4.2-12.5); intestine mean 23.4-24.2 s, Monahan variant 11.5 s
+(2.6-10.9).
+
+## Organ transit of the old model (`organ_check_old95_{published,icrp}.json`)
+`tools/old95_transit.py`, same statistics and convention as
+`virtual_transit.py --times` (20000 walks, stream factors). Measuring sites:
+brain = A. carotis communis -> Head -> V. jugularis int. (the old model has
+no ICA); intestine = A. mesenterica -> Intestine -> V. portae; kidney = A.
+renalis -> Kidneys -> V. renalis (one kidney only); lung = right -> left heart.
+
+| | measured | old published | old ICRP | BP3D ICRP (knee) |
+|---|---|---|---|---|
+| brain (mean) | 4.2-12.5 | 8.0 | 12.3 | 18.9 |
+| intestine (mean) | 2.6-10.9 | 7.3 | 25.1 | 23.6 |
+| kidney (mean) | 2.2-9.0 | 5.3 | 5.7 | 5.7 R / 5.0 L |
+| lung CEUS (mean) | 2.6-9.5 | 10.7 | 7.4 | 7.4 |
+| lung MRI (mode) | 5.7-7.1 | 11.4 | 7.9 | 7.1 |
+
+The published old parameters (4 s per organ, 10 / 3.7 cm/s) give short
+organ transits but a lung transit outside both measurements. The ICRP
+parameters bring the lung into the CEUS range in both models; intestine is
+too long in both (ICRP organ time V/Q vs. contrast bolus transit).
+
+## Why the circulation time spreads within a region (`circuit_spread.{csv,json}`)
+`tools/circuit_spread.py`. (1) Simulation logs (s16, 10 x 1000 x 1800 s):
+the variance of the full circulation per region (first capillary bed) is
+split into between ICRP groups and within groups. (2) Monte Carlo walk on
+the same graph and time file (100000 circuits, no 1-s steps or stream
+factors): Var T = Var E (explicit vessels) + Var S (capillary transitions,
+incl. second bed of the portal route) + 2 Cov.
+
+| region | old publ. P5-P95 | BP3D P5-P95 | BP3D: between groups | BP3D groups (share, median) | Var S / Var E |
+|---|---|---|---|---|---|
+| head/neck | 32-36 | 15-64 | 97 % | brain 76 % 24 s, head rest 15 % 61 s, thyroid 9 % 15 s | 99 / 3 % |
+| trunk wall/heart | 26-30 | 23-75 | 83 % | thorax wall 57 % 60 s, coronary 25 % 24 s, abdominal wall 17 % 67 s | 66 / 9 % |
+| GI tract | 31-36 | 50-101 | 31 % | small int. 63 % 56 s, large int. 25 % 69 s, pancreas 6 % 78 s, stomach 6 % 89 s | 88 / 8 % |
+| spleen | 31-36 | 63-112 | - | one group (portal + liver beds) | 102 / 0 % |
+| liver | 28-31 | 21-38 | - | one group | 69 / 39 % |
+| arms | 25-54 | 55-75 | 47 % | upper arm 61, forearm 68, hand 73 s | 29 / 88 % |
+| thigh/knee | 38-58 | 68-82 | - | one group | 52 / 48 % |
+| lower leg/foot | 71-82 | 72-92 | 14 % | lower leg 81, foot 86 s | 15 / 80 % |
+| kidneys | 31-35 | 19-27 | - | one group | 21 / 45 % (+34 % cov) |
+
+Reading: in the old model a region is one organ segment with one time, so
+its spread is only the 1-s resolution and the stream factors (SD 1-2 s);
+only arms and thigh/knee mix segments at different distances. BP3D
+resolves several ICRP organs inside one region, and their organ times
+differ by an order of magnitude (brain 4.9 s, thyroid, coronary vs.
+skin/muscle/fat 43 s): head/neck and trunk wall spread almost entirely
+between groups. Within a group, the spread comes mainly from the
+capillary transitions (different transit times per bed from their
+diameters, and for GI and spleen the second bed in the liver), not from the
+vessel paths. Only in the limbs do the different path lengths dominate
+(arms, legs: Var E 80-88 %). More and smaller vessels therefore matter
+mainly through more, and more different, capillary beds per region, not
+through longer or slower vessel paths.
