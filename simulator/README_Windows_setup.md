@@ -19,10 +19,10 @@ To get MEHLISSA 2.0 up and running on your Windows machine with WSL, you will ha
 3. __Connect to WSL__: In the lower left corner, click on the green arrow symbol and choose 'Connect to WSL'.
 4. __Open__ the __MEHLISSA 2.0 code__ in the WSL environment.\
    Go to File → Open Folder and specify the path in your mounted Windows system.\
-   An example path could be `/mnt/c/Users/Name/Documents/MEHLISSA/mehlissa2.0`.
+   An example path could be `/mnt/c/Users/Name/Documents/MEHLISSA/simulator`.
 5. __Open__ a __terminal__ and run the following command to __compile__ MEHLISSA 2.0
    ```
-   cd mehlissa2.0/src
+   cd simulator/src
    cmake .
    make clean all
    ```
@@ -66,8 +66,8 @@ To get MEHLISSA 2.0 up and running on your Windows machine with MSYS2 and MinGW,
    Add the boost install directory to the `CMAKE_PREFIX_PATH` and update the include path in the target_include_directories to your boost root directory.\
    Don't forget to escape the backslashes.\
    For example, `set(CMAKE_PREFIX_PATH "C:\\msys64\\mingw64\\lib\\cmake\\Boost-1.89.0")` and `target_include_directories(MehlissaCancer PUBLIC "C:\\msys64\\mingw64\\lib\\cmake\\Boost-1.89.0")`.
-9. __Create__ the __output directories__ `bin` and `output` in the folder `mehlissa2.0`.
-10. __Open Visual Studio Code__ in __`mehlissa2.0/src`__ and, in a terminal, run
+9. __Create__ the __output directories__ `bin` and `output` in the folder `simulator`.
+10. __Open Visual Studio Code__ in __`simulator/src`__ and, in a terminal, run
     ```
     cmake .
     make clean all

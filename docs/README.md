@@ -1,6 +1,11 @@
-# MEHLISSA-Dokumentation
+# Documentation
 
-## Projektstand und Weiterentwicklung
+## Guides (English)
+
+- [Getting started](getting_started.md): build, run, GUI, visualizer, evaluation, tests, where results go
+- [Building the BP3D body model](model_generation.md)
+
+## Projektstand und Weiterentwicklung (Deutsch)
 
 - [Analyse des aktuellen Stands](IST_ANALYSE.md) – Abgleich von Literatur, MEHLISSA 1.x, MEHLISSA 2.0, Datensätzen und Anwendungsszenarien.
 - [Roadmap für eine neue MEHLISSA-Generation](ROADMAP.md) – dissertationsnahe Zielarchitektur, Entwicklungsphasen, Qualitätsgates, Szenarien und langfristiger Digital-Twin-Pfad.

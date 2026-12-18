@@ -83,7 +83,7 @@ Please see our [Windows Setup README](README_Windows_setup.md) for detailed inst
 
 ### Compiling MEHLISSA 2.0
 
-For the compilation, navigate into the mehlissa2.0/src folder and execute the following commands:
+For the compilation, navigate into the simulator/src folder and execute the following commands:
 
 ```
 cmake .
@@ -92,8 +92,10 @@ make clean all
 
 ### Running MEHLISSA 2.0
 
+The transport scenario (`bin/Mehlissa`) with the old and the BP3D body model, the GUI, the visualizer and the evaluation scripts are described in [docs/getting_started.md](../docs/getting_started.md).
 
-You can run MEHLISSA 2.0 from the command line in the mehlissa2.0 folder via:
+
+You can run MEHLISSA 2.0 from the command line in the simulator folder via:
 
 ```
 ./bin/MehlissaCancer [command line arguments]
@@ -142,16 +144,16 @@ You can pass different command-line arguments to MEHLISSA for the simulation.
 |"parallel" | int | 1 | parallel execution of the simulation (currently only = 1) |
 |"simFile" | string | "../output/csvnano.csv" | output file of all particle positions |
 |"gwFile" | string | "../output/gwDetect.csv" | output file of particles detected at the gateway |
-|"networkFile" | string | "../data/95_vasculature.csv" | network file of the simulation |
-|"transitionsFile" | string | "../data/95_transitions.csv" | transitions file of the simulation |
-|"fingerprintFile" | string | "../data/95_fingerprint.csv" | fingerprints file of the simulation |
+|"networkFile" | string | "../../models/old95/95_vasculature.csv" | network file of the simulation |
+|"transitionsFile" | string | "../../models/old95/95_transitions.csv" | transitions file of the simulation |
+|"fingerprintFile" | string | "../../models/old95/95_fingerprints.csv" | fingerprints file of the simulation |
 
 #### Running the Simulation
 
 You can run the CAR-T cell treatment simulation in MEHLISSA 2.0 from the src folder as:
 
 ```
-NUMOFNANOBOTS=0 INJECTVESSEL=68 DETECTVESSEL=29 NUMCANCERCELLS=300000 NUMCARTCELLS=2000 NUMTCELLS=300000 SIMDURATION=100 SIMSTEP=1 INJECTTIME=20 ISDETERMINISTIC=false PARALLELITY=1 SIMFILE="../output/csvNano_cancer001.csv" GWFILE="../output/gwNano_cancer001.csv" VASCFILE="../data/95_vasculature.csv" TRANSFILE="../data/95_transitions.csv" FINGERPRINTS="../data/95_fingerprints.csv"
+NUMOFNANOBOTS=0 INJECTVESSEL=68 DETECTVESSEL=29 NUMCANCERCELLS=300000 NUMCARTCELLS=2000 NUMTCELLS=300000 SIMDURATION=100 SIMSTEP=1 INJECTTIME=20 ISDETERMINISTIC=false PARALLELITY=1 SIMFILE="../output/csvNano_cancer001.csv" GWFILE="../output/gwNano_cancer001.csv" VASCFILE="../../models/old95/95_vasculature.csv" TRANSFILE="../../models/old95/95_transitions.csv" FINGERPRINTS="../../models/old95/95_fingerprints.csv"
 ../bin/MehlissaCancer --simulationDuration=$SIMDURATION --simulationStep=$SIMSTEP --numCancerCells=$NUMCANCERCELLS --numCarTCells=$NUMCARTCELLS --numTCells=$NUMTCELLS --injectionTime=$INJECTTIME --injectionVessel=$INJECTVESSEL --detectionVessel=$DETECTVESSEL --isDeterministic=$ISDETERMINISTIC --simFile=$SIMFILE  --gwFile=$GWFILE --parallel=$PARALLELITY --networkFile=$VASCFILE --transitionsFile=$TRANSFILE --fingerprintFile=$FINGERPRINTS
 ```
 
