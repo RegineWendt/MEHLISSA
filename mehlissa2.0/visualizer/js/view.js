@@ -20,6 +20,25 @@ function ViewAnimation(scaling){
     this.controls = new THREE.TrackballControls(this.camera, this.renderer.domElement);
     this.controls.target.set(0, -38 * scaling, 0);
     this.controls.update();
+    // Zoom: factor < 1 moves the camera towards the target
+    this.zoom = function (factor) {
+        let offset = this.camera.position.clone().sub(this.controls.target);
+        this.camera.position.copy(this.controls.target).add(offset.multiplyScalar(factor));
+        this.controls.update();
+    };
+    // Moves camera and target in screen directions by 15 % of the distance;
+    // dx = 1 shows what is to the right, dy = 1 shows what is above
+    this.pan = function (dx, dy) {
+        let offset = this.camera.position.clone().sub(this.controls.target);
+        let step = 0.15 * offset.length();
+        let forward = offset.clone().negate().normalize();
+        let right = new THREE.Vector3().crossVectors(forward, this.camera.up).normalize();
+        let up = new THREE.Vector3().crossVectors(right, forward).normalize();
+        let move = right.multiplyScalar(dx * step).add(up.multiplyScalar(dy * step));
+        this.camera.position.add(move);
+        this.controls.target.add(move);
+        this.controls.update();
+    };
     // Update on Window Resize
     this.onWindowResize = function () {
         this.camera.aspect = window.innerWidth / window.innerHeight;

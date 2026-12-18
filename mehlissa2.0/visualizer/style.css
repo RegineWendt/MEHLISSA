@@ -213,3 +213,46 @@ input[type='file'] {
 #colors {
     display: none;
 }
+
+/* MEHLISSA: navigation panel (zoom, move, body regions) on the right */
+#navpanel {
+    position: fixed;
+    top: 5px;
+    right: 5px;
+    margin: 10px;
+    padding: 8px;
+    width: 130px;
+    border: 3px solid #ccc;
+    background: rgba(170, 170, 170, 0.85);
+    z-index: 2;
+    text-align: center;
+}
+.navtitle {
+    margin: 4px 0;
+}
+.navgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 36px);
+    grid-gap: 4px;
+    justify-content: center;
+}
+.navzoom {
+    margin-top: 6px;
+}
+.navarrow {
+    display: inline-block;
+    width: 36px;
+    padding: 4px 0;
+    text-align: center;
+}
+.navbutton {
+    display: block;
+    margin: 4px 0;
+    padding: 3px 0;
+}
+.navarrow, .navbutton {
+    margin: 0;
+}
+.navbutton {
+    margin: 4px 0;
+}

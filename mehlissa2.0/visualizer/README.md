@@ -36,6 +36,16 @@ Reproduce (from a directory one level below `mehlissa2.0/`):
 Load them with "Change File"; with a web server the BP3D example is
 loaded on start.
 
+## Navigation
+
+Besides the mouse (rotate, zoom, move as in BVS-Vis), the panel on the right
+zooms (+/−), moves the view (arrows) and resets it (↺). Region buttons
+(head, thorax, heart, abdomen, pelvis, arms, legs) frame a part of the body.
+The regions are boxes from rough proportions of the body height of the
+selected model, not segmented anatomy; "Heart" is a 20 cm box around the
+origin, where both models have the heart. Keys: + and − zoom, W A S D move,
+0 resets; the arrow keys still step through time.
+
 ## Vessel models
 
 Presets in `models/*.js` are generated from the model CSVs:
@@ -78,3 +88,4 @@ it does not write the last time step.
 - particle colours by vessel group, simulation time in seconds
 - warning if particle file and vessel model do not match
 - camera fits the selected vessel model
+- navigation panel with zoom, move and body region buttons
