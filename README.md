@@ -6,6 +6,12 @@ circulatory system. MEHLISSA 2.0 is a standalone simulator (no ns-3). It runs
 the published 95-segment body model and a new anatomically detailed 3D body
 model built from BodyParts3D.
 
+![Old 95-segment body model and new BodyParts3D-based body model](docs/images/body_models_old_vs_bp3d.png)
+
+*(a) The published 95-segment model, (b) the new 3D whole-body model from
+BodyParts3D with closed circulation (5630 segments). Based on BodyParts3D,
+(c) The Database Center for Life Science, CC BY 4.0.*
+
 ## Repository layout
 
 | Folder | Contents |
@@ -15,7 +21,7 @@ model built from BodyParts3D.
 | `model-generation/` | how the BP3D model is built: `geometry/` (meshes to closed vessel graph) and `hemodynamics/` (flow shares, transition probabilities, transit times) |
 | `studies/` | one folder per study or publication, with run scripts, analysis scripts and small result files |
 | `docs/` | guides and background documents |
-| `literature/` | papers on BloodVoyagerS, MEHLISSA and the visualizer |
+| `literature/` | papers on BloodVoyagerS, MEHLISSA (incl. 2.0), the visualizer, fingerprinting, health monitoring and the dissertation chapters |
 | `legacy/` | old ns-3 version of MEHLISSA and files no longer used |
 
 Large raw outputs (particle positions, flow logs) and the BodyParts3D OBJ
@@ -39,8 +45,16 @@ Guides:
 
 ## Citation
 
-If you use MEHLISSA 2.0, please cite the references listed in
-[simulator/README.md](simulator/README.md#references).
+Cite the MEHLISSA paper first; further references (MEHLISSA 2.0 core, the
+BP3D body model, fingerprinting, health monitoring, CAR-T) are listed in
+[simulator/README.md](simulator/README.md#references):
+
+```
+Regine Wendt and Stefan Fischer,
+"MEHLISSA: A Medical Holistic Simulation Architecture for Nanonetworks in Humans,"
+Proc. 7th ACM International Conference on Nanoscale Computing and Communication (NANOCOM 2020),
+2020, pp. 1-6, doi: 10.1145/3411295.3411305
+```
 
 The BP3D body model is derived from BodyParts3D:
 BodyParts3D, (c) The Database Center for Life Science, licensed under

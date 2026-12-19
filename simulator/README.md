@@ -21,40 +21,78 @@ In each step, the `Simulator` prompts the movement of the particles in every `Bl
 The `Simulator` also coordinates several utility classes.
 Existing extensions of MEHLISSA or its predecessor BVS can be adapted to work in MEHLISSA 2.0 by simply adapting the necessary calls to the new timer and position structures.
 
-## References 
+## References
 
-Please check out the literature folder for more information on the model and scenario. If you use MEHLISSA 2.0, cite at least:
+Please check out the `literature/` folder for more information on the models and scenarios. If you use MEHLISSA, cite:
+
+```
+Regine Wendt and Stefan Fischer,
+"MEHLISSA: A Medical Holistic Simulation Architecture for Nanonetworks in Humans,"
+Proceedings of the 7th ACM International Conference on Nanoscale Computing and Communication (NANOCOM 2020),
+2020, pp. 1-6,
+doi: 10.1145/3411295.3411305
+```
+
+Optionally, for the standalone MEHLISSA 2.0 core without ns-3:
 
 ```
 Lisa Y. Debus, Regine Wendt, Stefan Fischer and Falko Dressler,
 "MEHLISSA 2.0: Accelerating Full-body Molecular Communication Simulations,"
 Proceedings of 12th ACM International Conference on Nanoscale Computing and Communication (NANOCOM 2025), Poster Session,
-Chengdu, China, October 2025, pp. 171–172,
-doi: 10.1145/3760544.3765642,
-url: https://dl.acm.org/doi/10.1145/3760544.3765642
+Chengdu, China, October 2025, pp. 171-172,
+doi: 10.1145/3760544.3765642
 ```
-If you use information from Regine's dissertation, i.e., the scenarios, cite in addition: 
+
+If you use the BodyParts3D body model (`models/bp3d/`), cite in addition the
+model paper (submitted, MolCom 2027; the reference will be completed here) and
+BodyParts3D:
 
 ```
-Regine Wendt: „Einsatz von Nanotechnologien in der Präzisionsmedizin“,
+Regine Wendt and Stefan Fischer,
+"From Anatomical Meshes to Particle Transport: A 3D Whole-Body Vascular Model
+for In-Body Nanonetwork Simulation," submitted.
+
+N. Mitsuhashi, K. Fujieda, T. Tamura, S. Kawamoto, T. Takagi and K. Okubo,
+"BodyParts3D: 3D structure database for anatomical concepts,"
+Nucleic Acids Research 37 (Database issue), 2009, pp. D782-D785.
+```
+
+If you use information from Regine's dissertation, i.e., the scenarios, cite in addition:
+
+```
+Regine Wendt: "Einsatz von Nanotechnologien in der Präzisionsmedizin",
 Dissertation,
 Universität zu Lübeck, 2024
 ```
 
-If you use fingerprinting, cite Regine's dissertation and: 
+If you use fingerprinting, cite Regine's dissertation and:
 
 ```
-Regine Wendt, Florian-Lennert Lau, Lena Unger und Stefan Fischer: „Proteome Fingerprinting as a Localization Scheme for Nanobots“,
-Proceedings of the 10th ACM International Conference on Nanoscale Computing and Communication,
-NANOCOM ’23, Coventry, United Kingdom: Association for Computing Machinery, 2023, S. 27–32,
-isbn: 9798400700347,
-doi: 10.1145/3576781.3608728,
-url: https://doi.org/10.1145/3576781.3608728
+Regine Wendt, Florian-Lennert Lau, Lena Unger and Stefan Fischer,
+"Proteome Fingerprinting: Localization of Nanobots in the Cardiovascular System,"
+IEEE Transactions on Molecular, Biological, and Multi-Scale Communications, vol. 12, 2026, pp. 1289-1302,
+doi: 10.1109/TMBMC.2026.3745263
+
+Regine Wendt, Florian-Lennert Lau, Lena Unger and Stefan Fischer,
+"Proteome Fingerprinting as a Localization Scheme for Nanobots,"
+Proceedings of the 10th ACM International Conference on Nanoscale Computing and Communication (NANOCOM '23),
+Coventry, United Kingdom, 2023, pp. 27-32,
+doi: 10.1145/3576781.3608728
+```
+
+If you use the health monitoring scenario, cite:
+
+```
+Regine Wendt, Florian-Lennert Lau and Stefan Fischer,
+"Nanodevice-Based Continuous LDL Surveillance for Cardiovascular Disease Prevention,"
+Proceedings of the 13th ACM International Conference on Nanoscale Computing and Communication (NANOCOM 2026),
+2026, pp. 52-58,
+doi: 10.1145/3818305.3830248
 ```
 
 ## Features
 
-  - 3D coordinates of major vessels and organs
+  - Two body models: the published 95-segment model and the BodyParts3D-based 3D whole-body model with a closed circulation (`models/`)
   - Simulates permanent movement of nanodevices in the cardiovascular system
   - Injection of nanodevices in specific vessels
   - Detection of nanodevices in a specific vessel
@@ -62,12 +100,27 @@ url: https://doi.org/10.1145/3576781.3608728
   - Simulates Nanolocators, Nanocollectors, Nanoparticles, Cancer Cells, CAR-T Cells, and T Cells
   - Provides interaction functionality for the simulated particles, e.g., mitosis based on static growth rate, mitosis triggered by particle interaction, cell fratricide, localization, detection
 
+## Simulation scenarios
+
+| Scenario | Program | Status in this repository | Reference |
+|---|---|---|---|
+| Transport of particles through the whole body (old and BP3D model) | `bin/Mehlissa`, configs in `configs/` | available, see [docs/getting_started.md](../docs/getting_started.md) | MEHLISSA 2020; BP3D model paper |
+| Localization by proteome fingerprinting | `bin/Mehlissa` (`--numOfLocators`, `--numOfCollectors`, `--fingerprintFile`) | options available, example setup still to be added | Wendt et al. 2023, 2026 |
+| Health monitoring (continuous LDL surveillance) | | code still to be added | Wendt et al. 2026 |
+| CAR-T cell treatment of leukemia | `bin/MehlissaCancer` | available, see below | Debus et al. 2025 |
+
 ## Important Parameters
 
-  - Vessel IDs between `[1-95]`
-  - Simulation duration in seconds `m_simulationDuration`
-  - Duration between each simulation step `m_deltaT`
-  - Velocities: `m_arteryVelocity = 10 cm/s, m_veinVelocity = 3,7 cm/s, m_organVelocity = 1cm/s`
+| | old model (`models/old95/`) | BP3D model (`models/bp3d/`) |
+|---|---|---|
+| vessel IDs | `[1-95]` (incl. 25 Kind-2 segments: organs, capillary transitions, heart) | `[1-5630]` (incl. 924 capillary transitions and 9 heart segments) |
+| geometry | straight 2D segments, z = +2 (arteries) / -2 (veins) | 3D centre lines from BodyParts3D, origin at the heart, cm |
+| diameters | none (fixed stream grid 0.25 cm) | per vessel (`vessels_closed_diameters.csv`), stream grid 0.8 x diameter |
+| flow split | published transitions (`95_transitions.csv`) or ICRP 89 (`95_transitions_icrp89.csv`) | d^3 within ICRP 89 organ groups (`vessels_closed_transitions_icrp89_d3.csv`) or region shares of the old model (`..._hybrid_d3.csv`) |
+| velocity / transit time | published: artery 10 cm/s, vein 3.7 cm/s, organ 4 s; ICRP 89: per-vessel times (`95_times_icrp89_sf.csv`) | ICRP 89 per-vessel times with velocity knee law (`vessels_closed_times_icrp89_d3_knee.csv`) |
+| heart / injection | heart 2, 58; injection vessel 1 | heart 4072-4080; injection aorta ascendens 2426 |
+
+General: simulation duration in seconds `m_simulationDuration`, duration between simulation steps `m_deltaT`. The configs in `configs/` set all model files and parameters; see the comment at the top of each config.
 
 ## Getting started
 

@@ -44,18 +44,4 @@ of its size. It is kept locally and must be archived together with the
 release (planned: Zenodo, DOI cited in the letter). Each run can be repeated
 from config + seed (`manifest.txt` in each result folder names the commit).
 
-## Old paths (before the restructuring of 18.12.2026)
-
-| old | new |
-|---|---|
-| `mehlissa2.0/` | `simulator/` |
-| `mehlissa2.0/data/` | `models/old95/` |
-| `bp3d_import/model/` | `models/bp3d/` (main files), `models/bp3d/variants/`, `models/bp3d/intermediate/` |
-| `bp3d_import/*.py` | `model-generation/geometry/`, `model-generation/hemodynamics/` |
-| `mehlissa2.0/tools/` (general) | `simulator/evaluation/` |
-| `mehlissa2.0/tools/` (ICRP times, old-model parameters) | `model-generation/hemodynamics/` |
-| `mehlissa2.0/tools/` (study figures, run script) | `studies/molcom2027-bp3d-vs-old95/analysis/` |
-| `mehlissa2.0/results/final_paper/` | `results/final/` |
-| `mehlissa2.0/results/s16_streams/` | `results/main_runs/` |
-| `mehlissa2.0/results/s12_vd`, `s13_gapfill`, `s14_side` | `results/sensitivity/...` |
-| `mehlissa2.0/results/s8` ... `s11`, `s15` | removed; still in the Git history at commit 53699a9 |
+Intermediate development results (s8-s15) are in the Git history at commit 53699a9.

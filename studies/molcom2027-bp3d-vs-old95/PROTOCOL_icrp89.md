@@ -1,4 +1,4 @@
-> Note (restructuring 18.12.2026): paths in this protocol refer to the layout before the restructuring (`mehlissa2.0/`, `tools/`, `bp3d_import/`). See the table "Old paths" in `README.md` of this folder.
+> Note (restructuring 18.12.2026): paths in this protocol refer to the layout before the restructuring (`mehlissa2.0/`, `tools/`, `bp3d_import/`). Mapping: `mehlissa2.0/` = `simulator/`, `mehlissa2.0/data/` = `models/old95/`, `bp3d_import/model/` = `models/bp3d/`, `bp3d_import/*.py` = `model-generation/`, `tools/` = `simulator/evaluation/`, `model-generation/hemodynamics/` or `analysis/` of this study.
 
 # MEHLISSA 2.0 mit BP3D-Modell: festes Parameterprotokoll und Dokumentation fürs Paper
 
