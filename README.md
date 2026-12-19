@@ -21,7 +21,7 @@ BodyParts3D with closed circulation (5630 segments). Based on BodyParts3D,
 | `model-generation/` | how the BP3D model is built: `geometry/` (meshes to closed vessel graph) and `hemodynamics/` (flow shares, transition probabilities, transit times) |
 | `studies/` | one folder per study or publication, with run scripts, analysis scripts and small result files |
 | `docs/` | guides and background documents |
-| `literature/` | papers on BloodVoyagerS, MEHLISSA (incl. 2.0), the visualizer, fingerprinting, health monitoring and the dissertation chapters |
+| `literature/` | publications on BloodVoyagerS, MEHLISSA and their applications (open PDFs, otherwise abstract and DOI, see its README) |
 | `legacy/` | old ns-3 version of MEHLISSA and files no longer used |
 
 Large raw outputs (particle positions, flow logs) and the BodyParts3D OBJ
