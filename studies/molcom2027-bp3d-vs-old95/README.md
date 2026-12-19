@@ -45,3 +45,7 @@ release (planned: Zenodo, DOI cited in the letter). Each run can be repeated
 from config + seed (`manifest.txt` in each result folder names the commit).
 
 Intermediate development results (s8-s15) are in the Git history at commit 53699a9.
+
+## License
+
+Result data in this folder: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); scripts: GNU GPL v2 (repository root).

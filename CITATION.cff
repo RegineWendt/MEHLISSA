@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use MEHLISSA, please cite the MEHLISSA paper below. Further references (MEHLISSA 2.0, the BodyParts3D body model, fingerprinting, health monitoring) are listed in simulator/README.md."
+title: "MEHLISSA: Medical Holistic Simulation Architecture for Nanonetworks in Humans"
+type: software
+authors:
+  - family-names: Wendt
+    given-names: Regine
+    affiliation: "Institute of Telematics, Universität zu Lübeck"
+  - family-names: Debus
+    given-names: Lisa Y.
+  - family-names: Fischer
+    given-names: Stefan
+    affiliation: "Institute of Telematics, Universität zu Lübeck"
+repository-code: "https://github.com/RegineWendt/MEHLISSA"
+license: GPL-2.0-only
+preferred-citation:
+  type: conference-paper
+  title: "MEHLISSA: A Medical Holistic Simulation Architecture for Nanonetworks in Humans"
+  authors:
+    - family-names: Wendt
+      given-names: Regine
+    - family-names: Fischer
+      given-names: Stefan
+  collection-title: "Proceedings of the 7th ACM International Conference on Nanoscale Computing and Communication (NANOCOM 2020)"
+  publisher:
+    name: ACM
+  year: 2020
+  start: 1
+  end: 6
+  doi: "10.1145/3411295.3411305"

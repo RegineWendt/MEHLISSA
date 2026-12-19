@@ -64,5 +64,15 @@ structure database for anatomical concepts," Nucleic Acids Research 37
 
 ## License
 
-The visualizer (`simulator/visualizer/`) is licensed under GPLv3 (see its
-`LICENSE`). A license for the rest of the repository is still to be added.
+- Code (simulator, GUI, evaluation and model-generation scripts): GNU GPL v2,
+  see [LICENSE](LICENSE). The C++ sources carry their copyright headers
+  (Universität zu Lübeck, Technische Universität Berlin).
+- Visualizer (`simulator/visualizer/`, based on BVS-Vis): GNU GPL v3, see its
+  `LICENSE`.
+- Body models: `models/old95/` CC BY 4.0, `models/bp3d/` CC BY-SA 4.0
+  (derived from BodyParts3D), see [models/LICENSE.md](models/LICENSE.md).
+- Result data in `studies/`: CC BY 4.0.
+- `literature/`: see [literature/README.md](literature/README.md).
+
+GitHub shows the preferred citation from [CITATION.cff](CITATION.cff)
+("Cite this repository").
