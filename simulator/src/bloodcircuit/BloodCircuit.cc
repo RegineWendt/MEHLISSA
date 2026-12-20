@@ -305,7 +305,8 @@ void BloodCircuit::AddNanocollector(int streamID,
     tempNB->SetParticleID(GetNextParticleID());
     tempNB->SetShouldChange(false);
     tempNB->SetPosition(location);
-    tempNB->SetTargetOrgan(m_fingerprint_organs[counter % 9]);
+    tempNB->SetTargetOrgan(
+        m_fingerprint_organs[counter % m_fingerprint_organs.size()]);
     bloodvessel->AddParticleToStream(streamID, tempNB);
 }
 
@@ -316,7 +317,8 @@ void BloodCircuit::AddNanolocator(int streamID,
     tempNB->SetParticleID(GetNextParticleID());
     tempNB->SetShouldChange(false);
     tempNB->SetPosition(location);
-    tempNB->SetTargetOrgan(m_fingerprint_organs[counter % 9]);
+    tempNB->SetTargetOrgan(
+        m_fingerprint_organs[counter % m_fingerprint_organs.size()]);
     bloodvessel->AddParticleToStream(streamID, tempNB);
 }
 
@@ -754,37 +756,49 @@ void BloodCircuit::WarnBranchesWithoutTransitions(const set<int> &configured) {
 }
 
 void BloodCircuit::SetFingerprintTimes() {
+    // One line per fingerprint tissue: organ_id, formation_time_s[, further
+    // vessel IDs of the same tissue]. organ_id is the vessel that holds the
+    // message; nanodevices target it, and all listed vessels count as it.
     std::ifstream infile{fingerprintFile};
     cout << "loading fingerprint times";
-    if (infile.good()) {
-        std::vector<double> numbers;
-        numbers.resize(2);
-        std::string buffer;
-        buffer.reserve(64);
-        int errorflag = 0;
-        while (infile.good()) {
-            for (auto &&elem : numbers) {
-                if (std::getline(infile, buffer, ',')) {
-                    elem = std::stod(buffer);
-                } else {
-                    elem = 0;
-                    errorflag = 1;
-                }
-            }
-            if (errorflag == 0) {
-                m_bloodvessels[numbers[0]]->SetFingerprintFormationTime(
-                    numbers[1]);
-                // Make a vector list, with the organs that have a
-                // fingerprint
-                m_fingerprint_organs.push_back(numbers[0]);
-            }
-        }
-        cout << " ... done" << endl;
-    } else { // Old way of loading data
+    if (!infile.good()) {
         cout << " ... aborted" << endl;
         cout << "NO VALID CSV FILE FOUND! " << endl;
         cout << "Fingerprint times not added" << endl;
+        return;
     }
+    std::string line;
+    while (std::getline(infile, line)) {
+        std::vector<std::string> fields;
+        std::stringstream ss(line);
+        std::string field;
+        while (std::getline(ss, field, ','))
+            if (field.find_first_not_of(" \t\r") != std::string::npos)
+                fields.push_back(field);
+        if (fields.empty())
+            continue;
+        if (fields.size() < 2)
+            throw runtime_error("fingerprint file " + fingerprintFile +
+                                ": need organ_id,formation_time in: " + line);
+        int organ = std::stoi(fields[0]);
+        double time = std::stod(fields[1]);
+        if (m_bloodvessels.count(organ) == 0)
+            throw runtime_error("fingerprint file: unknown vessel " +
+                                to_string(organ));
+        shared_ptr<BloodVessel> site = m_bloodvessels[organ];
+        site->SetFingerprintFormationTime(time);
+        m_fingerprint_organs.push_back(organ);
+        for (size_t k = 2; k < fields.size(); k++) {
+            int member = std::stoi(fields[k]);
+            if (m_bloodvessels.count(member) == 0)
+                throw runtime_error("fingerprint file: unknown vessel " +
+                                    to_string(member));
+            m_bloodvessels[member]->SetFingerprintFormationTime(time);
+            m_bloodvessels[member]->SetFingerprintSite(site.get());
+        }
+    }
+    cout << " ... done (" << m_fingerprint_organs.size() << " tissues)"
+         << endl;
 }
 
 void BloodCircuit::SetGatewayVessel(int detectionVesselID) {

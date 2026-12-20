@@ -90,6 +90,9 @@ private:
     bool m_hasActiveFingerprintMessage; // turns true after nanolocator was in
                                         // vessel and timer of formation ended
                                         // succesfully
+    // Vessel that holds timer and message of the tissue this vessel belongs
+    // to (several vessels can form one fingerprint tissue); nullptr = itself.
+    BloodVessel *m_fingerprintSite;
 
     // Connections
     // Following vessels in the order they were connected (ascending ID).
@@ -387,6 +390,12 @@ public:
      * BloodVessel.
      */
     bool isActive();
+
+    /// Makes this vessel part of the fingerprint tissue held by site.
+    void SetFingerprintSite(BloodVessel *site);
+
+    /// \returns the ID of the fingerprint tissue (site vessel) of this vessel.
+    int GetFingerprintOrgan();
 
     /**
      * Checks if the Particle is of type nanocollector and in it's target organ.

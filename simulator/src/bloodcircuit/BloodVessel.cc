@@ -35,6 +35,7 @@ BloodVessel::BloodVessel() {
     injection.m_injectionVessel = -1;
     injection.m_injectionNumber = -1;
     m_fingerPrintTimer = -1;
+    m_fingerprintSite = nullptr;
 }
 
 BloodVessel::~BloodVessel() {}
@@ -564,8 +565,9 @@ void BloodVessel::SetTransitTime(double seconds) {
 void BloodVessel::CheckRelease(list<shared_ptr<Particle>> nbToCheck) {
     for (const shared_ptr<Particle> &bot : nbToCheck) {
         if (bot->HasFingerprintLoaded()) {
-            if (bot->GetTargetOrgan() == m_bloodvesselID) {
-                SetFingerprintRelease(m_fingerprintFormationTime);
+            if (bot->GetTargetOrgan() == GetFingerprintOrgan()) {
+                BloodVessel *site = m_fingerprintSite ? m_fingerprintSite : this;
+                site->SetFingerprintRelease(site->m_fingerprintFormationTime);
                 // When one NanoLocator reached the vessel it is assumed that
                 // others will follow and the signal is strong enough. So the
                 // vessel doesn't look for more nanolocators
@@ -573,7 +575,7 @@ void BloodVessel::CheckRelease(list<shared_ptr<Particle>> nbToCheck) {
                 bot->releaseFingerprintTiles();
                 FingerprintLog::Event(GlobalTimer::NowInSeconds(), "release",
                                       bot->GetParticleID(), m_bloodvesselID,
-                                      m_bloodvesselID);
+                                      GetFingerprintOrgan());
             }
         }
     }
@@ -583,11 +585,12 @@ void BloodVessel::CheckCollect(list<shared_ptr<Particle>> nbToCheck) {
     for (const shared_ptr<Particle> &bot : nbToCheck) {
         // Bot is nanocollector
         if (bot->particleType == NanocollectorType) {
-            if (bot->GetTargetOrgan() == m_bloodvesselID) {
+            if (bot->GetTargetOrgan() == GetFingerprintOrgan()) {
                 if (!bot->HasTissueDetected())
                     FingerprintLog::Event(GlobalTimer::NowInSeconds(),
                                           "collect", bot->GetParticleID(),
-                                          m_bloodvesselID, m_bloodvesselID);
+                                          m_bloodvesselID,
+                                          GetFingerprintOrgan());
                 bot->collectMessage();
             }
         }
@@ -744,7 +747,19 @@ void BloodVessel::CheckFingerprintRelease() {
     }
 }
 
-bool BloodVessel::isActive() { return m_hasActiveFingerprintMessage; }
+bool BloodVessel::isActive() {
+    return m_fingerprintSite ? m_fingerprintSite->m_hasActiveFingerprintMessage
+                             : m_hasActiveFingerprintMessage;
+}
+
+void BloodVessel::SetFingerprintSite(BloodVessel *site) {
+    m_fingerprintSite = (site == this) ? nullptr : site;
+}
+
+int BloodVessel::GetFingerprintOrgan() {
+    return m_fingerprintSite ? m_fingerprintSite->m_bloodvesselID
+                             : m_bloodvesselID;
+}
 
 void BloodVessel::ReleaseParticles() {
     // release more particles
