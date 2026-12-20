@@ -190,10 +190,9 @@ void BloodCircuit::InjectParticles(int numberOfParticles,
                                    int numberOfCancerCells, int numberOfTCells,
                                    shared_ptr<BloodVessel> bloodvessel,
                                    int particleMode) {
-    if (numberOfNanocollectors > numberOfParticles)
-        throw runtime_error("Number of Nanocollectors too high");
-    if (numberOfNanolocators > numberOfParticles)
-        throw runtime_error("Number of Nanolocators too high");
+    // Nanocollectors and -locators are injected in addition to the plain
+    // particles, so their number is independent of numberOfParticles (the
+    // fingerprinting runs of the TMBMC paper used no plain particles).
     if ((numberOfNanocollectors > 0 || numberOfNanolocators > 0) &&
         m_fingerprint_organs.empty())
         throw runtime_error("Nanocollectors/-locators need target organs from "
