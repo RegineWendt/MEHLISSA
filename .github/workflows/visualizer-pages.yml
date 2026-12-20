@@ -1,13 +1,17 @@
 # Publishes the MEHLISSA visualizer (simulator/visualizer, a static page)
 # with its example runs on GitHub Pages. One-time setup in the repository:
 # Settings > Pages > Build and deployment > Source: "GitHub Actions".
-# Pages deploys from the default branch (main); run it by hand via
-# Actions > "Visualizer on GitHub Pages" > Run workflow.
+# Until the merge into main it also runs on the working branch
+# claude/project-thread-7dbog2; that branch must be allowed under
+# Settings > Environments > github-pages > Deployment branches. After the
+# merge, remove the branch here and in the environment again.
+# "Run workflow" (workflow_dispatch) appears in the Actions tab only once
+# this file is on main; before that, re-run a run of this workflow.
 name: Visualizer on GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/project-thread-7dbog2]
     paths:
       - "simulator/visualizer/**"
       - ".github/workflows/visualizer-pages.yml"
