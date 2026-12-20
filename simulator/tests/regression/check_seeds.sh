@@ -4,11 +4,13 @@
 set -euo pipefail
 BIN=$(cd "$1" && pwd)
 DATA=$(cd "$(dirname "$0")/../../../models/old95" && pwd)
+CFG=$(cd "$(dirname "$0")/../../configs" && pwd)/transport_old95.cfg
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 cd "$WORK"
 run() {
-    "$BIN/Mehlissa" --networkFile "$DATA/95_vasculature.csv" \
+    "$BIN/Mehlissa" --config "$CFG" \
+        --networkFile "$DATA/95_vasculature.csv" \
         --transitionsFile "$DATA/95_transitions_published.csv" \
         --fingerprintFile "$DATA/95_fingerprints.csv" \
         --simulationDuration 60 --numOfParticles 100 --numOfCollectors 0 \

@@ -64,6 +64,10 @@ int main(int argc, char *argv[]) {
         double kind2TransitTime;
         string transitTimeFile;
 
+        // Defaults: BP3D model with ICRP 89 flows and times, as in
+        // configs/transport_bp3d_icrp_vk.cfg (tests/model/check_defaults.sh
+        // checks that both agree). Paths are relative to simulator/run.
+        // The old 95-vessel model: --config ../configs/transport_old95*.cfg
         po::options_description desc("Allowed options");
         desc.add_options()
             //("help", "produce help message") // TODO: add help message
@@ -76,7 +80,7 @@ int main(int argc, char *argv[]) {
                 po::value<int>(&numOfParticles)->default_value(10),
                 "numOfParticles")(
                 "numOfCollectors",
-                po::value<int>(&numOfCollectors)->default_value(100),
+                po::value<int>(&numOfCollectors)->default_value(0),
                 "numOfCollectors")(
                 "numOfLocators",
                 po::value<int>(&numOfLocators)->default_value(0),
@@ -84,8 +88,8 @@ int main(int argc, char *argv[]) {
                 "particleMode", po::value<int>(&particleMode)->default_value(0),
                 "particleMode")(
                 "injectionVessel",
-                po::value<int>(&injectionVessel)->default_value(1),
-                "injectionVessel")(
+                po::value<int>(&injectionVessel)->default_value(2426),
+                "injectionVessel (default: BP3D aorta ascendens)")(
                 "isDeterministic",
                 po::value<bool>(&isDeterministic)->default_value(true),
                 "isDeterministic")(
@@ -94,9 +98,10 @@ int main(int argc, char *argv[]) {
                 "keep the stream when leaving a Kind-2 segment (BVS) instead "
                 "of a random stream")(
                 "diameterFile",
-                po::value<string>(&diameterFile)->default_value(""),
+                po::value<string>(&diameterFile)
+                    ->default_value("../../models/bp3d/vessels_closed_diameters.csv"),
                 "CSV id,diameter_cm: stream offsets scaled to the vessel "
-                "diameter (default: fixed 0.25 cm grid as in BVS)")(
+                "diameter (empty: fixed 0.25 cm grid as in BVS)")(
                 "legacySkip",
                 po::value<bool>(&legacySkip)->default_value(false),
                 "reproduce the original bug: after a vessel transfer the "
@@ -116,24 +121,25 @@ int main(int argc, char *argv[]) {
                 po::value<string>(&gwFile)->default_value("gwDetect.csv"),
                 "gwFile")("networkFile",
                           po::value<string>(&networkFile)
-                              ->default_value("../../models/old95/95_vasculature.csv"),
+                              ->default_value("../../models/bp3d/vessels_closed.csv"),
                           "networkFile")(
                 "transitionsFile",
                 po::value<string>(&transitionsFile)
-                    ->default_value("../../models/old95/95_transitions.csv"),
+                    ->default_value("../../models/bp3d/vessels_closed_transitions_icrp89_d3.csv"),
                 "transitionsFile")(
                 "fingerprintFile",
                 po::value<string>(&fingerprintFile)
-                    ->default_value("../../models/old95/95_fingerprints.csv"),
+                    ->default_value("none"),
                 "fingerprintFile")(
                 "heartVessels",
-                po::value<string>(&heartVessels)->default_value("2,58"),
+                po::value<string>(&heartVessels)->default_value("4072,4073,4074,4075,4076,4077,4078,4079,4080"),
                 "comma-separated IDs of heart vessels")(
                 "heartTransitTime",
-                po::value<double>(&heartTransitTime)->default_value(0.8),
+                po::value<double>(&heartTransitTime)->default_value(1.005),
                 "time to cross one heart vessel in s")(
                 "transitTimeFile",
-                po::value<string>(&transitTimeFile)->default_value(""),
+                po::value<string>(&transitTimeFile)
+                    ->default_value("../../models/bp3d/vessels_closed_times_icrp89_d3_knee.csv"),
                 "CSV with per-vessel transit times (columns id, "
                 "transit_time_s), e.g. from model-generation/hemodynamics/icrp_times.py")(
                 "kind2TransitTime",
@@ -147,9 +153,9 @@ int main(int argc, char *argv[]) {
                 po::value<string>(&flowLogEvents)->default_value(""),
                 "comma-separated vessel IDs: every entry into them is "
                 "written to <prefix>_events.csv (needs flowLog)")(
-                "leftHeart", po::value<int>(&leftHeart)->default_value(2),
+                "leftHeart", po::value<int>(&leftHeart)->default_value(4080),
                 "left heart pump vessel (end of the pulmonary circuit)")(
-                "rightHeart", po::value<int>(&rightHeart)->default_value(58),
+                "rightHeart", po::value<int>(&rightHeart)->default_value(4075),
                 "right heart pump vessel (end of the systemic circuit)")(
                 "config",
                 po::value<string>(&configFile)->default_value(""),

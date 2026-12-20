@@ -28,6 +28,11 @@ mkdir -p simulator/run && cd simulator/run
     --simFile sim.csv --gwFile /dev/null --flowLog flow
 ```
 
+Without `--config`, Mehlissa uses the same values as
+`transport_bp3d_icrp_vk.cfg` (BP3D model). Options not set in a config keep
+these built-in defaults, so the configs of the old model set every
+model-specific option explicitly.
+
 | Config (`simulator/configs/`) | Model | Parameters |
 |---|---|---|
 | `transport_bp3d_icrp_vk.cfg` | BP3D | ICRP 89 flows and transit times, velocity knee law (primary) |

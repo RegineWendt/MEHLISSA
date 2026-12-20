@@ -64,3 +64,8 @@ add_test(NAME bp3d_model_positions
 add_test(NAME seeds
          COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/../tests/regression/check_seeds.sh
                  $<TARGET_FILE_DIR:Mehlissa>)
+
+# Built-in defaults: same as configs/transport_bp3d_icrp_vk.cfg.
+add_test(NAME defaults_bp3d
+         COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/../tests/model/check_defaults.sh
+                 $<TARGET_FILE_DIR:Mehlissa>)

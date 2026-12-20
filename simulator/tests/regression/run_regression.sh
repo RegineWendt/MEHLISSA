@@ -19,7 +19,8 @@ MODEL=(--legacySkip 1 --legacyStreams 1 --networkFile "$DATA/95_vasculature.csv"
 status=0
 
 echo "== transport scenario (200 particles, 120 s)"
-"$BIN/Mehlissa" "${MODEL[@]}" --simulationDuration 120 --numOfParticles 200 \
+# the built-in defaults of Mehlissa are the BP3D model: start from the old config
+"$BIN/Mehlissa" --config "$HERE/../../configs/transport_old95.cfg" "${MODEL[@]}" --simulationDuration 120 --numOfParticles 200 \
     --numOfCollectors 0 > transport.log 2>&1
 python3 "$HERE/compare_csv.py" "$REF/transport_95.csv.gz" csvNano.csv "$@" || status=1
 

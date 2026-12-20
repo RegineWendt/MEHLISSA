@@ -73,6 +73,8 @@ leftHeart = {left[0]}
 rightHeart = {right[0]}
 # stream offsets scaled to the vessel diameter
 diameterFile = ../../models/bp3d/vessels_closed_diameters.csv
+# no per-vessel times (empty overrides the built-in BP3D default)
+transitTimeFile =
 """)
     print(f"aorta {aorta[0]}, left pump {left[0]}, right pump {right[0]}, "
           f"heart {','.join(heart)}")

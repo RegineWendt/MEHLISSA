@@ -144,7 +144,7 @@ def model_name(cfg_file):
 
 def vis_model(values):
     """Model key of the visualizer for a config (None if unknown)."""
-    net = values.get("networkFile", "../../models/old95/95_vasculature.csv")
+    net = values.get("networkFile", "../../models/bp3d/vessels_closed.csv")
     if "vessels_closed" in net:
         return "bp3d"
     if "95_vasculature" in net:
@@ -198,7 +198,7 @@ def vessel_table(values):
     """Names of all vessels of a config's network and the injection sites
     resolved to vessel IDs. Cached per network file."""
     net = os.path.normpath(os.path.join(
-        WORKDIR, values.get("networkFile", "../../models/old95/95_vasculature.csv")))
+        WORKDIR, values.get("networkFile", "../../models/bp3d/vessels_closed.csv")))
     if net in _vessel_cache:
         return _vessel_cache[net]
     network = read_network(net)
@@ -534,7 +534,7 @@ def run_prefixes(rid, m):
 
 def network_of(m):
     values = dict(m["configValues"], **m["options"])
-    net = values.get("networkFile", "../../models/old95/95_vasculature.csv")
+    net = values.get("networkFile", "../../models/bp3d/vessels_closed.csv")
     trans = values.get("transitionsFile", "../../models/old95/95_transitions.csv")
     return (os.path.normpath(os.path.join(WORKDIR, net)),
             os.path.normpath(os.path.join(WORKDIR, trans)),
