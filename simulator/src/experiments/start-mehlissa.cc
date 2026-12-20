@@ -18,6 +18,7 @@
  */
 
 #include "../bloodcircuit/BloodCircuit.h"
+#include "../bloodcircuit/FingerprintLog.h"
 #include "Simulator.h"
 #include <fstream>
 #include <iostream>
@@ -57,6 +58,8 @@ int main(int argc, char *argv[]) {
         string configFile;
         string flowLogPrefix;
         string flowLogEvents;
+        string fingerprintLogFile;
+        string fingerprintReadout;
         int leftHeart;
         int rightHeart;
         string heartVessels;
@@ -157,6 +160,15 @@ int main(int argc, char *argv[]) {
                 "left heart pump vessel (end of the pulmonary circuit)")(
                 "rightHeart", po::value<int>(&rightHeart)->default_value(4075),
                 "right heart pump vessel (end of the systemic circuit)")(
+                "fingerprintLog",
+                po::value<string>(&fingerprintLogFile)->default_value(""),
+                "CSV event log of the fingerprinting scenario (release, ready, "
+                "collect, arrive); empty = off")(
+                "fingerprintReadout",
+                po::value<string>(&fingerprintReadout)->default_value(""),
+                "comma-separated readout vessel IDs (e.g. wrist): first entry "
+                "of each loaded Nanocollector is logged (needs "
+                "fingerprintLog)")(
                 "config",
                 po::value<string>(&configFile)->default_value(""),
                 "file with option=value lines; command line wins");
@@ -202,6 +214,15 @@ int main(int argc, char *argv[]) {
                 flowLogPrefix + "_events.csv", ids);
         }
 
+        if (!fingerprintLogFile.empty()) {
+            vector<int> ids;
+            std::stringstream ss(fingerprintReadout);
+            string id;
+            while (std::getline(ss, id, ','))
+                if (!id.empty())
+                    ids.push_back(std::stoi(id));
+            bloodcircuit::FingerprintLog::Enable(fingerprintLogFile, ids);
+        }
         BloodVessel::legacySkipAfterTransfer = legacySkip;
         BloodVessel::legacyStreams = legacyStreams;
         BloodCircuit::SetDiameterFile(diameterFile);
@@ -217,6 +238,7 @@ int main(int argc, char *argv[]) {
         simulator.Simulate(simulationDuration);
         finish = clock();
         bloodcircuit::FlowTracker::Finish();
+        bloodcircuit::FingerprintLog::Finish();
         cout << "Time total: " << simulationDuration << "s " << endl;
         cout << numOfParticles << " Particle, " << numOfLocators
              << " Nanolocators, " << numOfCollectors << " Nanocollectors, "

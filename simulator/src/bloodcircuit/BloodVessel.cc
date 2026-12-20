@@ -18,6 +18,7 @@
  */
 
 #include "BloodVessel.h"
+#include "FingerprintLog.h"
 
 namespace bloodcircuit {
 
@@ -363,6 +364,11 @@ void BloodVessel::TransferStep(list<shared_ptr<Particle>> reachedEnd,
                                next->GetbloodvesselID(),
                                next->GetBloodVesselType() == ORGAN,
                                GlobalTimer::NowInSeconds());
+        if (FingerprintLog::IsEnabled() && botToTranspose->HasTissueDetected())
+            FingerprintLog::Arrive(GlobalTimer::NowInSeconds(),
+                                   botToTranspose->GetParticleID(),
+                                   next->GetbloodvesselID(),
+                                   botToTranspose->GetTargetOrgan());
         // does the particle move beyond the end of the next vessel?
         if (transposeParticle(botToTranspose, shared_from_this(), next,
                               stream)) {
@@ -565,6 +571,9 @@ void BloodVessel::CheckRelease(list<shared_ptr<Particle>> nbToCheck) {
                 // vessel doesn't look for more nanolocators
                 // m_fingerprintFormationflag = false;
                 bot->releaseFingerprintTiles();
+                FingerprintLog::Event(GlobalTimer::NowInSeconds(), "release",
+                                      bot->GetParticleID(), m_bloodvesselID,
+                                      m_bloodvesselID);
             }
         }
     }
@@ -574,10 +583,13 @@ void BloodVessel::CheckCollect(list<shared_ptr<Particle>> nbToCheck) {
     for (const shared_ptr<Particle> &bot : nbToCheck) {
         // Bot is nanocollector
         if (bot->particleType == NanocollectorType) {
-            if (bot->GetTargetOrgan() == m_bloodvesselID)
-                // std::cout << "Nanocollector: " << bot->GetParticleID() << "
-                // collects message " << bot->GetTargetOrgan() << std::endl;
+            if (bot->GetTargetOrgan() == m_bloodvesselID) {
+                if (!bot->HasTissueDetected())
+                    FingerprintLog::Event(GlobalTimer::NowInSeconds(),
+                                          "collect", bot->GetParticleID(),
+                                          m_bloodvesselID, m_bloodvesselID);
                 bot->collectMessage();
+            }
         }
     }
 }
@@ -721,6 +733,9 @@ void BloodVessel::CheckFingerprintRelease() {
     if (m_fingerPrintTimer > 0) {
         m_fingerPrintTimer -= m_deltaT;
         if (m_fingerPrintTimer <= 0) {
+            if (!m_hasActiveFingerprintMessage)
+                FingerprintLog::Event(GlobalTimer::NowInSeconds(), "ready", -1,
+                                      m_bloodvesselID, m_bloodvesselID);
             m_hasActiveFingerprintMessage = true;
             std::cout << "Timer expired! Fingerprint message received "
                       << m_hasActiveFingerprintMessage

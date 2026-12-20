@@ -15,6 +15,7 @@ add_library(MehlissaLib
     bloodcircuit/Bloodstream.cc  bloodcircuit/Bloodstream.h
     bloodcircuit/BloodVessel.cc  bloodcircuit/BloodVessel.h
     bloodcircuit/FlowTracker.cc  bloodcircuit/FlowTracker.h
+    bloodcircuit/FingerprintLog.cc  bloodcircuit/FingerprintLog.h
     particles/CancerCell.cc  particles/CancerCell.h
     particles/CarTCell.cc  particles/CarTCell.h
     particles/TCell.cc  particles/TCell.h
