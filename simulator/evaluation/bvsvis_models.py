@@ -100,6 +100,7 @@ def group_from_meta(meta):
 
 
 def build_model(name, label, vessels_path, meta_path=None):
+    """Vessel coordinates and colour groups of one network as a visualizer model (dict)."""
     rows = read_vessels(vessels_path)
     groups = [group_from_kind(r[1]) for r in rows]
     if meta_path:
@@ -127,6 +128,7 @@ def build_model(name, label, vessels_path, meta_path=None):
 
 
 def write_js(model, out_dir):
+    """Writes a model as <name>.js for the visualizer; returns the path."""
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, model["name"] + ".js")
     with open(path, "w") as f:
@@ -140,6 +142,7 @@ def write_js(model, out_dir):
 
 
 def write_groups_js(out_dir):
+    """Writes groups.js with the labels and colours of the vessel groups."""
     path = os.path.join(out_dir, "groups.js")
     groups = [{"key": k, "label": lab, "color": col} for k, lab, col in GROUPS]
     with open(path, "w") as f:

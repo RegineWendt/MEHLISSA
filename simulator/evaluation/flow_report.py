@@ -23,6 +23,7 @@ import statistics
 
 
 def read_vessels(path):
+    """Successors (exact end = start match) and Kind of every vessel."""
     starts, ends, kinds = {}, {}, {}
     for row in csv.reader(open(path)):
         if row and row[0].strip():

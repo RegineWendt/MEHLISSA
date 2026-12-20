@@ -70,6 +70,7 @@ def apply(segments):
 
 
 def patch_meta(path):
+    """Replaces the diameters of gap fills in a meta file by literature values."""
     rows = list(csv.DictReader(open(path)))
     fields = list(rows[0].keys())
     n = 0

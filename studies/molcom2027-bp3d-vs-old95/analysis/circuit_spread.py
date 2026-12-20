@@ -45,6 +45,7 @@ OLD_GROUP = {9: "head", 40: "kidneys", 36: "liver", 30: "spleen",
 
 
 def read_cfg(model):
+    """option = value lines of the config of a model."""
     vals = {}
     for line in open(os.path.join(HERE, "..", "..", "..", "simulator", "configs",
                                   f"transport_{model}.cfg")):
@@ -56,6 +57,7 @@ def read_cfg(model):
 
 
 def group_of(model):
+    """Function vessel ID -> flow group of a capillary bed (sides merged)."""
     if model.startswith("old95"):
         return lambda v: OLD_GROUP.get(v, "arm segment")
     groups = {int(r["id"]): r["group"] for r in csv.DictReader(
@@ -79,6 +81,7 @@ def pvar(xs):
 
 
 def from_logs(d, model):
+    """Full circuits of all seeds of a model from the flow logs."""
     left, right = ct.pumps(model)
     region = ct.bed_region(model)
     group = group_of(model)
@@ -119,6 +122,7 @@ def from_logs(d, model):
 
 
 def monte_carlo(model, n, seed=1):
+    """Full circuits of a model from a Monte Carlo walk with the config times."""
     cfg = read_cfg(model)
     rel = lambda p: os.path.normpath(os.path.join(RUN, p))  # noqa: E731
     g = it.Graph(rel(cfg["networkFile"]), rel(cfg["transitionsFile"]))

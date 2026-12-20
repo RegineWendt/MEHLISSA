@@ -50,6 +50,7 @@ PARAMS = {
 
 
 def read_network():
+    """Kind, start and end point of every vessel of the 95-vessel model."""
     kinds, starts, ends = {}, {}, {}
     for r in csv.reader(open(os.path.join(DATA, "95_vasculature.csv"))):
         if r and r[0].strip():
@@ -61,6 +62,7 @@ def read_network():
 
 
 def read_prob(name, succ):
+    """Transition probabilities per vessel in successor order (both file formats)."""
     path = os.path.join(DATA, name)
     prob = {v: [1.0] + [0.0] * (len(n) - 1) for v, n in succ.items() if n}
     with open(path) as f:
@@ -82,6 +84,7 @@ def read_prob(name, succ):
 
 
 def times_of(param, kinds, starts, ends):
+    """Transit time of every vessel for a parameter set (see PARAMS)."""
     _, tfile, heart, k2 = PARAMS[param]
     t = {}
     for v, k in kinds.items():
@@ -102,6 +105,8 @@ def times_of(param, kinds, starts, ends):
 
 
 def walk(succ, prob, t, src, dst, n, rng, heart, stop_at_heart=True):
+    """Monte Carlo transit times from a random vessel of src to the first vessel
+    of dst, divided by a random stream velocity factor."""
     out = []
     for _ in range(n):
         v = rng.choice(src)

@@ -62,6 +62,7 @@ PUMPS = {"old95": (2, 58)}
 
 
 def pumps(model):
+    """Left and right heart pump IDs of a model (from its config)."""
     if model.startswith("old95"):
         return PUMPS["old95"]
     cfg = os.path.join(HERE, "..", "configs", f"transport_{model}.cfg")
@@ -75,6 +76,7 @@ def pumps(model):
 
 
 def bed_region(model):
+    """Function vessel ID -> body region of a capillary bed (None if not a bed)."""
     if model.startswith("old95"):
         return REGION_OLD.get
     groups = {int(r["id"]): r["group"] for r in csv.DictReader(
@@ -94,6 +96,8 @@ def bed_region(model):
 
 
 def full_circuits(path, left, right, region):
+    """Full circuits (left pump -> left pump) of a flow log as (region of the
+    first capillary bed, duration in s, number of capillary beds passed)."""
     rows = list(csv.DictReader(open(path)))
     by_p = collections.defaultdict(list)
     for r in rows:

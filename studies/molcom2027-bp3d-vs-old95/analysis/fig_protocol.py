@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figures of the fixed parameter protocol (S11).
+"""Figures of the fixed parameter protocol (PROTOCOL_icrp89.md).
 
 Fig. A (results): circulation time, coverage and regional distribution of
 the published 95-vessel model, the 95-vessel model with ICRP 89 inputs and
@@ -43,6 +43,7 @@ NAMES = {
 
 
 def load(rundir):
+    """Results of all models of a run folder (circulation, coverage)."""
     import csv
     import collections
     import glob
@@ -76,6 +77,7 @@ def mean_curve(runs, key):
 
 
 def fig_results(r1, r8, prefix):
+    """Figure: circulation times, portal share and coverage of the main models."""
     main = [("old95", GREY), ("old95_icrpT", BLUE), ("bp3d_icrpT_d3", RED)]
     fig, axs = plt.subplots(1, 3, figsize=(15, 4.6))
     ax = axs[0]
@@ -126,6 +128,7 @@ def fig_results(r1, r8, prefix):
 
 
 def fig_checks(r1, r8, checkdir, prefix):
+    """Figure: virtual organ transit times of the variants against measurements."""
     bp = ["bp3d_icrpT_d3", "bp3d_icrpT_d2", "bp3d_icrpT_g27",
           "bp3d_icrpT_a2", "bp3d_monahanT_d3"]
     marks = {"bp3d_icrpT_d3": ("o", RED), "bp3d_icrpT_d2": ("s", GREY),

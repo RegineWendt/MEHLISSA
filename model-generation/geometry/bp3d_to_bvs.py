@@ -93,6 +93,7 @@ def obj_header_name(path):
 
 
 def classify(name):
+    """Vessel class of a BP3D element from its English name."""
     if any(k in name for k in PARENCHYMA_KEYWORDS):
         return "parenchyma"
     a = any(k in name for k in ARTERY_KEYWORDS)
@@ -132,6 +133,7 @@ def centerline(mesh, n_slices=40):
 
 
 def douglas_peucker(pts, tol):
+    """Simplifies a polyline (Ramer-Douglas-Peucker) with tolerance tol."""
     if len(pts) < 3:
         return pts
     start, end = pts[0], pts[-1]
@@ -208,6 +210,7 @@ def _file_end_flags(segments):
 
 
 def _snap_group(segments, tol, mode="all"):
+    """Merges segment points closer than tol into common nodes."""
     pts = np.array([p for s in segments for p in (s["start"], s["end"])])
     fids = [s.get("fid") for s in segments for _ in (0, 1)]
     is_end = _file_end_flags(segments) if mode == "ends" else [True] * len(pts)

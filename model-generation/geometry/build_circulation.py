@@ -88,6 +88,7 @@ class Model:
 # --------------------------------------------------------------------------- I/O
 
 def read_segments(vessels_csv, meta_csv=None):
+    """Segments of a vessel CSV, with BP3D file and diameter from the meta file."""
     meta = {}
     if meta_csv:
         with open(meta_csv, newline="") as f:
@@ -518,6 +519,7 @@ def _end_nodes(segments, files):
 
 
 def add_gap_fills(segments, element_names, fills=GAP_FILLS):
+    """Adds the anatomical gap fills (GAP_FILLS) between the named vessels."""
     added = []
     for gf in fills:
         cf = _files_named(segments, element_names, gf["child"])
@@ -682,6 +684,8 @@ def _closest_end(segments, files, kind=None, open_only=True, g=None):
 
 
 def step3_heart_and_direction(model, element_names, tol_cm=1.5, island_max_nodes=60):
+    """Step 3: attach small islands, add the gap fills and insert the
+    heart segments (the flow direction is set afterwards by orient())."""
     segs = list(model.segments)
     log = {"step": 3}
 
@@ -905,6 +909,8 @@ def region_of(node, names):
 
 
 def step4_hubs(model, element_names):
+    """Step 4: one capillary hub (Kind 2) per region connects its arterial
+    ends with its venous starts."""
     segs = model.segments
     G = nx.MultiDiGraph()
     files_at = defaultdict(set)

@@ -91,6 +91,7 @@ def somatic_mass():
 
 
 def targets():
+    """ICRP 89 flow share per region group (organs and somatic tissue by mass)."""
     mass = somatic_mass()
     # bilateral segments count twice in the total
     total = sum(mass[seg] * (2 if bi else 1)
@@ -113,6 +114,8 @@ BRAIN = ("cerebral", "cerebellar", "choroidal", "pontine", "basilar")
 
 
 def group_of(region, feed_name, feed_kind):
+    """Region group of a capillary transition from its region and the name of
+    the vessel that feeds it (None: not a separate group)."""
     n = feed_name.lower()
     if region == "lung":
         return None

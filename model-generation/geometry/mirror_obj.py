@@ -13,6 +13,7 @@ import glob, os, re, shutil, sys
 
 
 def mirror(src_dir, out_dir, midline_mm=-5.0):
+    """Copies the OBJ files and adds left-side mirror images of right-side meshes."""
     os.makedirs(out_dir, exist_ok=True)
     made = []
     for p in sorted(glob.glob(os.path.join(src_dir, "*.obj"))):

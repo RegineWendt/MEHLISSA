@@ -94,6 +94,7 @@ SKIP = re.compile(
 
 
 def load_obj(path):
+    """Vertices and triangles of an OBJ file."""
     v, f = [], []
     with open(path, errors="replace") as fh:
         for line in fh:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""S8: compare transport runs of the old and the BP3D model.
+"""Compare transport runs of the old and the BP3D model.
 
 Reads the flow logs written by run_comparison.sh and reports, per model as
 mean and standard deviation over the seeds:
@@ -42,6 +42,7 @@ PUMPS = {"old95": (2, 58)}
 
 
 def read_cfg(path):
+    """option = value lines of a config as dict (comments removed)."""
     cfg = {}
     for line in open(path):
         line = line.split("#")[0].strip()
@@ -52,6 +53,7 @@ def read_cfg(path):
 
 
 def vessel_lengths(network):
+    """vessel ID -> (Kind, length in cm) of a network CSV."""
     out = {}
     for row in csv.reader(open(network)):
         if row and row[0].strip():
@@ -62,6 +64,7 @@ def vessel_lengths(network):
 
 
 def region_of(model, meta):
+    """Function vessel ID -> region group of a capillary bed for a model."""
     if model.startswith("old95"):
         return lambda v: OLD_GROUPS.get(v)
     import importlib.util
@@ -75,6 +78,8 @@ def region_of(model, meta):
 
 
 def analyse_run(prefix, left, right, lengths, region, duration):
+    """Circulation times, portal share, coverage over time and region
+    distribution of one run (flow log prefix)."""
     halves = list(csv.DictReader(open(prefix + "_halfcircuits.csv")))
     sys_h = [r for r in halves if int(r["from_pump"]) == left]
     pul_h = [r for r in halves if int(r["from_pump"]) == right]
@@ -202,6 +207,7 @@ def main():
 
 
 def figure(summary, prefix):
+    """Figure: circulation time histogram, coverage over time, region shares."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -247,7 +253,7 @@ def figure(summary, prefix):
     ax.set_ylabel("systemic half circuits, first capillary bed [%]")
     ax.legend(fontsize=8)
     n = summary[order[0]]["runs"]
-    fig.suptitle(f"S8: transport scenario, {n} seeds per model, mean over "
+    fig.suptitle(f"Transport scenario, {n} seeds per model, mean over "
                  "seeds (error bars: standard deviation)", fontsize=10)
     fig.tight_layout()
     for ext in ["png", "pdf", "svg"]:

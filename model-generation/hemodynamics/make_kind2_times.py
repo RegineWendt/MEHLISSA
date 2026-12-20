@@ -92,6 +92,7 @@ def side_time_law(d0, vel, gamma, alpha, lam, d_c, steps=400):
 
 
 def read(vessel_csv, meta_csv):
+    """Kind, start and end point of every vessel, and the meta rows."""
     kinds, starts, ends = {}, {}, {}
     for row in csv.reader(open(vessel_csv)):
         if not row or not row[0].strip():
@@ -192,6 +193,7 @@ def entry_exit(g):
 
 
 def times(geo, gamma, alpha, lam, d_c, t_cap, t_cap_lung=None):
+    """Transit time of every capillary transition: entry side + capillary + exit side."""
     rows = []
     for v, g in sorted(geo.items()):
         d_in, d_out = entry_exit(g)

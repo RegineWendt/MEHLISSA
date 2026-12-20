@@ -179,6 +179,7 @@ REGION_GROUPS = {
 
 
 def read_targets(path):
+    """Target flow share per region group, normalised to a sum of 1."""
     targets = {}
     for line in open(path):
         line = line.strip()

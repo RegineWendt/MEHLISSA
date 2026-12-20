@@ -70,6 +70,7 @@ MEASURED = {
 
 
 def read_cfg(path):
+    """option = value lines of a config as dict (comments removed)."""
     cfg = {}
     for line in open(path):
         line = line.split("#")[0].strip()
@@ -142,6 +143,7 @@ class Network:
         return {r["id"]: r["transit_time_s"] for r in rows}
 
     def explicit_time(self, v):
+        """Time to cross a vessel that is not a capillary transition."""
         if v in self.heart:
             return self.heart_time
         if self.etimes is not None:
@@ -190,6 +192,7 @@ class Network:
 
 
 def stats(times):
+    """Mean, median, P5, P95 and mode of transit times."""
     times = sorted(times)
     q = statistics.quantiles(times, n=20)
     # mode from a 0.25-s histogram, smoothed over 5 bins

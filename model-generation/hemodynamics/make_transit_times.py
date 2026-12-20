@@ -61,6 +61,7 @@ class VelocityLaw:
 
 
 def read_prob(path, succ):
+    """Transition probabilities per vessel in successor order."""
     p = defaultdict(dict)
     for r in csv.DictReader(open(path)):
         p[int(r["from_id"])][int(r["to_id"])] = float(r["probability"])
@@ -88,6 +89,8 @@ class Model:
         self.diam = self._diameters()
 
     def _diameters(self):
+        """Diameter of every vessel; vessels without one take the largest
+        diameter upstream (bridges, gap fills)."""
         by_end = defaultdict(list)
         for v in self.starts:
             by_end[self.ends[v]].append(v)

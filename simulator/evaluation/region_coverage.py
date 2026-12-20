@@ -87,6 +87,7 @@ for region, ids in {
 
 
 def read_cfg(path):
+    """option = value lines of a config as dict (comments removed)."""
     cfg = {}
     for line in open(path):
         line = line.split("#")[0].strip()
@@ -102,6 +103,7 @@ def cfg_path(cfg, key):
 
 
 def lengths_of(vessel_csv):
+    """vessel ID -> length in cm of a network CSV."""
     out = {}
     for r in csv.reader(open(vessel_csv)):
         if not r or not r[0].strip().isdigit():
@@ -113,6 +115,8 @@ def lengths_of(vessel_csv):
 
 
 def bp3d_regions(transitions_csv):
+    """vessel ID -> body region for the BP3D model (arteries: capillary beds
+    they lead to, veins: beds they drain, both flow-weighted)."""
     vessels = os.path.join(BP3D, "vessels_closed.csv")
     meta_csv = os.path.join(BP3D, "vessels_closed_meta.csv")
     starts, ends, kinds, _ = mt.read_model(vessels, meta_csv)
@@ -200,6 +204,8 @@ def old_regions(vessel_csv):
 
 
 def analyse(prefix, region, length, duration):
+    """Per region: number of vessels, length, first arrival, times at which
+    50 % and 90 % of the vessel length was reached, final coverage."""
     first = {int(r["vessel"]): float(r["first_entry"])
              for r in csv.DictReader(open(prefix + "_entries.csv"))}
     res = {}

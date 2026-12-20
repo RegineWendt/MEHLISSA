@@ -46,6 +46,7 @@ def _voxel_volume(mesh, pitch):
 
 
 def _graph(skel):
+    """Voxel indices of a skeleton and their 26-neighbours."""
     idx = np.argwhere(skel)
     lut = {tuple(p): n for n, p in enumerate(idx)}
     nbrs = [[] for _ in range(len(idx))]
@@ -205,6 +206,7 @@ def skeleton_for_file(path, cache_dir=None):
 
 
 def _work(args):
+    """Worker: skeleton of one file (errors are reported, not raised)."""
     import time
     path, cache_dir = args
     t = time.time()

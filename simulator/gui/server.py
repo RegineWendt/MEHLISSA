@@ -153,6 +153,7 @@ def vis_model(values):
 
 
 def list_configs():
+    """All configs in configs/ with model, comment and option values."""
     out = []
     for path in sorted(glob.glob(os.path.join(CONFIGS, "*.cfg"))):
         values, comment = read_cfg(path)
@@ -267,6 +268,7 @@ def upstream_segment(network, files, match, kind):
 
 
 def git_info():
+    """Commit, branch and uncommitted changes of the repository (for the run manifest)."""
     def g(*args):
         try:
             return subprocess.run(["git", "-C", ROOT] + list(args),
@@ -343,6 +345,7 @@ class Runner:
         return out
 
     def status(self, rid):
+        """Manifest of a run with progress and file list."""
         m = self.manifest(rid)
         if m["status"] == "running" and rid not in self.procs:
             m["status"] = "interrupted"   # server was restarted
@@ -354,6 +357,7 @@ class Runner:
         return m
 
     def list(self):
+        """Status of all runs, newest first."""
         out = []
         for rid in sorted(os.listdir(RUNS), reverse=True):
             if os.path.isfile(os.path.join(RUNS, rid, "manifest.json")):
@@ -365,6 +369,7 @@ class Runner:
 
     # -- starting
     def command(self, cfg_file, options, seed, rid, model, positions):
+        """Command line of one seed; output files go into the run folder."""
         d = os.path.join(RUNS, rid)
         cmd = [self.binary, "--config", os.path.join(CONFIGS, cfg_file),
                "--seed", str(seed)]
@@ -377,6 +382,7 @@ class Runner:
         return cmd
 
     def start(self, req, known):
+        """Checks a run request, writes the manifest and starts the seeds in a thread."""
         cfg_file = os.path.basename(req["config"])
         if not os.path.isfile(os.path.join(CONFIGS, cfg_file)):
             raise ValueError(f"unknown config {cfg_file}")
@@ -433,6 +439,7 @@ class Runner:
         return rid
 
     def _run(self, rid, m):
+        """Runs the seeds of a run, at most self.jobs at a time, and records exit codes."""
         os.makedirs(WORKDIR, exist_ok=True)
         d = os.path.join(RUNS, rid)
         pending = list(m["seeds"])
@@ -477,6 +484,7 @@ class Runner:
             self.stopped.discard(rid)
 
     def stop(self, rid):
+        """Terminates the running seeds of a run."""
         with self.lock:
             if rid not in self.procs:
                 return False
@@ -495,6 +503,7 @@ class Runner:
 
     # -- building
     def start_build(self):
+        """Builds the simulator with CMake in a background thread."""
         if self.build["state"] == "running":
             return
         self.build = {"state": "running", "log": ""}
@@ -605,6 +614,7 @@ def analyse(runner, rid):
 
 
 def flow_report(runner, rid, seed):
+    """Runs evaluation/flow_report.py for one seed of a run; returns and stores the text."""
     m = runner.manifest(rid)
     net, trans, left, right = network_of(m)
     cmd = [sys.executable, os.path.join(TOOLS, "flow_report.py"),
@@ -622,6 +632,7 @@ def flow_report(runner, rid, seed):
 
 
 def export_vis(runner, rid, seed, every, particles):
+    """Converts the particle positions of one seed to a visualizer file."""
     m = runner.manifest(rid)
     src = os.path.join(RUNS, rid, f"sim_s{seed}.csv")
     if not os.path.isfile(src):

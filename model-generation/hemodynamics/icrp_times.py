@@ -248,6 +248,7 @@ def write_times(times, path, note):
 
 
 def bp3d(a):
+    """Transit times of all BP3D vessels and the calibration report."""
     root = os.path.join(HERE, "..", "..", "models", "bp3d")
     meta_csv = os.path.join(root, "vessels_closed_meta.csv")
     vessels = os.path.join(root, "vessels_closed.csv")
@@ -315,12 +316,14 @@ def bp3d(a):
 
 
 def old95(a):
+    """Transit times of all vessels of the 95-vessel model and the calibration report."""
     data = os.path.join(HERE, "..", "..", "models", "old95")
     g = Graph(os.path.join(data, "95_vasculature.csv"), a.transitions)
     heart = {2, 58}
     lung = 61
 
     def walk(start, stop):
+        """Vessels reachable from start before stop or the heart."""
         seen, todo = set(), list(g.succ[start])
         while todo:
             v = todo.pop()

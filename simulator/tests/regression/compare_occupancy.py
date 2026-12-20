@@ -14,6 +14,7 @@ import sys
 
 
 def occupancy(path):
+    """Share of particle entries per vessel (%) and total number of entries."""
     count = collections.Counter()
     for line in open(path):
         fields = line.split(",")
