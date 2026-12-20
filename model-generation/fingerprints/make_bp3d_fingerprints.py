@@ -18,6 +18,10 @@ segments that all blood passes, as in the 95-vessel model.
 
 Formation times: TMBMC 2026 Table V / models/old95/95_fingerprints.csv.
 
+Also writes the readout vessels at the left wrist (capillary beds of the
+left hand, the counterpart of vessel 33 'Left hand' of the old model) to
+models/bp3d/bp3d_readout_wrist_left.txt (comma-separated IDs).
+
 Usage: make_bp3d_fingerprints.py [--heart wall|chambers] [--out FILE]
 """
 import argparse
@@ -108,6 +112,13 @@ def main():
                               [str(i) for i in ids[1:]]) + "\n")
             print(f"{name:16s} {len(ids):4d} segments, organ id {ids[0]}")
     print("written", out)
+    meta, _, _ = load()
+    wrist = sorted(i for i, r in meta.items() if r["Kind"] == "2" and
+                   r["label"].split(": ")[-1] == "hand L")
+    wfile = os.path.join(BP3D, "bp3d_readout_wrist_left.txt")
+    with open(wfile, "w") as f:
+        f.write(",".join(map(str, wrist)) + "\n")
+    print(f"wrist readout    {len(wrist):4d} segments -> {wfile}")
 
 
 if __name__ == "__main__":
