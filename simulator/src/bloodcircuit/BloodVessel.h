@@ -217,7 +217,8 @@ public:
     /**
      * true reproduces the original movement loop, which skips the particle
      * after one that has left the vessel in the same time step (see
-     * TranslatePosition). Default true keeps the published results.
+     * TranslatePosition). Default false (fixed); true reproduces the
+     * published 2.0 outputs (--legacySkip 1).
      */
     static bool legacySkipAfterTransfer;
     // false (default): a particle leaving a Kind-2 segment (capillary bed,
