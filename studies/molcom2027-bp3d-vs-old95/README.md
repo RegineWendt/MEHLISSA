@@ -22,8 +22,9 @@ repository; it refers to a tagged state of this repository.
 The scenario configs are in `simulator/configs/` (they are generic and used by
 the GUI as well). Configs of this study: `transport_old95`,
 `transport_bp3d_hybrid_d3` (published parameters), `transport_old95_icrp`,
-`transport_bp3d_icrp_vk` (ICRP 89, primary); robustness:
-`transport_bp3d_icrp_vk_{g27,a2,d2}`, `transport_bp3d_monahan_vk`.
+`transport_bp3d_icrp_vk` (ICRP 89, primary); robustness (in
+`simulator/configs/variants/`): `transport_bp3d_icrp_vk_{g27,a2,d2}`,
+`transport_bp3d_monahan_vk`. The analysis scripts find a config in either folder.
 
 ## Reproduce
 

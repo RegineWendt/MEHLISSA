@@ -52,6 +52,14 @@ def read_cfg(path):
     return cfg
 
 
+def config_file(configs_dir, model):
+    """Path of configs/transport_<model>.cfg, also found in configs/variants/."""
+    p = os.path.join(configs_dir, f"transport_{model}.cfg")
+    if os.path.exists(p):
+        return p
+    return os.path.join(configs_dir, "variants", f"transport_{model}.cfg")
+
+
 def vessel_lengths(network):
     """vessel ID -> (Kind, length in cm) of a network CSV."""
     out = {}
@@ -164,7 +172,7 @@ def main():
         open(os.path.join(BP3D, "vessels_closed_meta.csv")))}
     summary = {}
     for model in sorted(runtime):
-        cfg = read_cfg(os.path.join(ROOT, "configs", f"transport_{model}.cfg"))
+        cfg = read_cfg(config_file(os.path.join(ROOT, "configs"), model))
         net = os.path.normpath(os.path.join(ROOT, "run", cfg["networkFile"]))
         lengths = vessel_lengths(net)
         left, right = int(cfg["leftHeart"]), int(cfg["rightHeart"])

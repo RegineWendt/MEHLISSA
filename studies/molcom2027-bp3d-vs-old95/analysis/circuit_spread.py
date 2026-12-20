@@ -47,8 +47,11 @@ OLD_GROUP = {9: "head", 40: "kidneys", 36: "liver", 30: "spleen",
 def read_cfg(model):
     """option = value lines of the config of a model."""
     vals = {}
-    for line in open(os.path.join(HERE, "..", "..", "..", "simulator", "configs",
-                                  f"transport_{model}.cfg")):
+    configs = os.path.join(HERE, "..", "..", "..", "simulator", "configs")
+    path = os.path.join(configs, f"transport_{model}.cfg")
+    if not os.path.exists(path):
+        path = os.path.join(configs, "variants", f"transport_{model}.cfg")
+    for line in open(path):
         line = line.split("#")[0]
         if "=" in line:
             k, v = (x.strip() for x in line.split("=", 1))

@@ -31,7 +31,9 @@ done
 printf '%s\n' "${jobs[@]}" | xargs -P "$(nproc)" -L 1 bash -c '
     m=$0; s=$1
     start=$(date +%s.%N)
-    "'"$BIN"'/Mehlissa" --config "'"$CFG"'/transport_$m.cfg" --seed "$s" \
+    cfg="'"$CFG"'/transport_$m.cfg"
+    [ -f "$cfg" ] || cfg="'"$CFG"'/variants/transport_$m.cfg"
+    "'"$BIN"'/Mehlissa" --config "$cfg" --seed "$s" \
         --numOfParticles '"$PARTICLES"' --simulationDuration '"$DURATION"' \
         --simFile none --gwFile /dev/null --flowLog "'"$OUT"'/${m}_s$s" '"$EXTRA"' \
         > "'"$OUT"'/${m}_s$s.log" 2>&1

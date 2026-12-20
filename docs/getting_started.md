@@ -39,7 +39,7 @@ model-specific option explicitly.
 | `transport_old95_icrp.cfg` | old 95-segment model | ICRP 89 flows and transit times |
 | `transport_old95.cfg` | old 95-segment model | published BVS parameters |
 | `transport_bp3d_hybrid_d3.cfg` | BP3D | region shares of the old model, d^3 within regions |
-| other `transport_*.cfg` | | sensitivity variants (see the comment at the top of each file) |
+| `variants/transport_*.cfg` | | sensitivity variants (see the comment at the top of each file) |
 
 Frequently used options (they override the config): `--seed`,
 `--numOfParticles`, `--simulationDuration`, `--injectionVessel`,

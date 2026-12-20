@@ -56,8 +56,8 @@ def load(rundir):
         open(os.path.join(cm.BP3D, "vessels_closed_meta.csv")))}
     out = {}
     for m in models:
-        cfg = cm.read_cfg(os.path.join(cm.ROOT, "configs",
-                                       f"transport_{m}.cfg"))
+        cfg = cm.read_cfg(cm.config_file(os.path.join(cm.ROOT, "configs"),
+                                           m))
         net = os.path.normpath(os.path.join(cm.ROOT, "run",
                                             cfg["networkFile"]))
         lengths = cm.vessel_lengths(net)

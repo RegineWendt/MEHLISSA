@@ -524,7 +524,7 @@ async function loadInfo() {
 async function loadConfigs() {
   S.configs = await api("/api/configs");
   const cur = S.cfg ? S.cfg.file : "transport_bp3d_icrp_vu.cfg";
-  $("cfg").replaceChildren(...S.configs.map(c => el("option", {value: c.file}, c.file.replace(/^transport_|\.cfg$/g, ""))));
+  $("cfg").replaceChildren(...S.configs.map(c => el("option", {value: c.file}, c.file.replace(/^variants\/transport_(.*)\.cfg$/, "variant: $1").replace(/^transport_|\.cfg$/g, ""))));
   selectConfig(S.configs.some(c => c.file === cur) ? cur : S.configs[0].file);
 }
 

@@ -22,7 +22,7 @@ ART, VEN = "#c0392b", "#2e6fb5"
 calib = json.load(open(sys.argv[1]))
 prefix = sys.argv[2]
 net = vt.Network(os.path.join(HERE, "..", "..", "..", "simulator", "configs",
-                              "transport_bp3d_icrp89_d3.cfg"))
+                              "variants", "transport_bp3d_icrp89_d3.cfg"))
 fig, axs = plt.subplots(1, 3, figsize=(16, 4.8))
 
 # (a) velocity law with literature points

@@ -37,6 +37,8 @@ ROOT = os.path.join(HERE, "..")
 BP3D = os.path.join(ROOT, "..", "models", "bp3d")
 sys.path.insert(0, os.path.join(ROOT, "..", "model-generation", "hemodynamics"))
 import make_transitions as mt  # noqa: E402
+sys.path.insert(0, HERE)
+import compare_models as cm  # noqa: E402
 
 REGIONS = ["head/neck", "arm R", "arm L", "trunk wall/heart", "lung",
            "liver", "spleen", "GI tract", "kidneys", "pelvis",
@@ -66,7 +68,7 @@ COARSE = {
     "lung": "lung",
 }
 
-# old model (data/95_vasculature.csv, names in table1_vessel_overview):
+# old model (models/old95/95_vasculature.csv, names in 95_names.csv):
 # organ segment together with its feeding artery and draining vein
 OLD_REGIONS = {}
 for region, ids in {
@@ -239,7 +241,7 @@ def main(argv=None):
                                      rundir, "*_entries.csv"))})
     summary, rows = {}, []
     for m in models:
-        cfg = read_cfg(os.path.join(ROOT, "configs", f"transport_{m}.cfg"))
+        cfg = read_cfg(cm.config_file(os.path.join(ROOT, "configs"), m))
         vessel_csv = cfg_path(cfg, "networkFile")
         length = lengths_of(vessel_csv)
         if m.startswith("old95"):

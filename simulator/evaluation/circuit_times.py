@@ -30,11 +30,13 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BP3D = os.path.join(HERE, "..", "..", "models", "bp3d")
+sys.path.insert(0, HERE)
+import compare_models as cm  # noqa: E402
 
 REGIONS = ["head/neck", "kidneys", "liver", "spleen", "GI tract", "arms",
            "trunk wall/heart", "pelvis", "thigh/knee", "lower leg/foot"]
 
-# old model organ segments (data/95_vasculature.csv) -> region
+# old model organ segments (models/old95/95_vasculature.csv) -> region
 REGION_OLD = {9: "head/neck", 40: "kidneys", 36: "liver", 30: "spleen",
               39: "GI tract", 24: "trunk wall/heart", 47: "pelvis",
               51: "pelvis", 49: "thigh/knee", 52: "thigh/knee",
@@ -65,7 +67,7 @@ def pumps(model):
     """Left and right heart pump IDs of a model (from its config)."""
     if model.startswith("old95"):
         return PUMPS["old95"]
-    cfg = os.path.join(HERE, "..", "configs", f"transport_{model}.cfg")
+    cfg = cm.config_file(os.path.join(HERE, "..", "configs"), model)
     vals = {}
     for line in open(cfg):
         line = line.split("#")[0]

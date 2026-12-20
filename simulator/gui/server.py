@@ -152,12 +152,25 @@ def vis_model(values):
     return None
 
 
+CFG_NAME = re.compile(r"(variants/)?[\w-]+\.cfg")
+
+
+def config_path(name):
+    """Path of a config given as file name, variants/ allowed (nothing else)."""
+    if not CFG_NAME.fullmatch(name or ""):
+        raise ValueError(f"unknown config {name}")
+    return os.path.join(CONFIGS, name)
+
+
 def list_configs():
-    """All configs in configs/ with model, comment and option values."""
+    """All configs: main scenarios in configs/, then configs/variants/,
+    with model, comment and option values."""
     out = []
-    for path in sorted(glob.glob(os.path.join(CONFIGS, "*.cfg"))):
+    for path in (sorted(glob.glob(os.path.join(CONFIGS, "*.cfg")))
+                 + sorted(glob.glob(os.path.join(CONFIGS, "variants", "*.cfg")))):
         values, comment = read_cfg(path)
-        out.append({"file": os.path.basename(path), "model": model_name(path),
+        out.append({"file": os.path.relpath(path, CONFIGS),
+                    "model": model_name(path),
                     "description": comment, "values": values,
                     "visModel": vis_model(values)})
     return out
@@ -383,8 +396,8 @@ class Runner:
 
     def start(self, req, known):
         """Checks a run request, writes the manifest and starts the seeds in a thread."""
-        cfg_file = os.path.basename(req["config"])
-        if not os.path.isfile(os.path.join(CONFIGS, cfg_file)):
+        cfg_file = req["config"]
+        if not os.path.isfile(config_path(cfg_file)):
             raise ValueError(f"unknown config {cfg_file}")
         if not self.binary or not os.path.isfile(self.binary):
             raise ValueError("Mehlissa executable not found, build it first")
@@ -733,12 +746,10 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/configs":
                 return self.send_json(list_configs())
             if path == "/api/vessels":
-                name = os.path.basename(q.get("config", [""])[0])
-                values, _ = read_cfg(os.path.join(CONFIGS, name))
+                values, _ = read_cfg(config_path(q.get("config", [""])[0]))
                 return self.send_json(vessel_table(values))
             if path.startswith("/api/configs/"):
-                name = os.path.basename(path[len("/api/configs/"):])
-                return self.send_file(os.path.join(CONFIGS, name))
+                return self.send_file(config_path(path[len("/api/configs/"):]))
             if path == "/api/runs":
                 return self.send_json(st.runner.list())
             m = re.fullmatch(r"/api/runs/([^/]+)", path)
@@ -809,6 +820,8 @@ def save_config(st, rid, req):
         raise ValueError(f"{os.path.basename(target)} exists already")
     m = st.runner.manifest(rid)
     src = os.path.join(CONFIGS, m["config"])
+    if not os.path.exists(src):  # run from before the move to variants/
+        src = os.path.join(CONFIGS, "variants", m["config"])
     lines = open(src, encoding="utf-8").read().rstrip("\n").split("\n")
     lines.insert(0, f"# Saved from the MEHLISSA GUI, based on {m['config']} "
                  f"with: {m['options'] or 'no changes'}")

@@ -37,8 +37,17 @@ class OptionTests(unittest.TestCase):
     def test_configs(self):
         cfgs = {c["file"]: c for c in server.list_configs()}
         self.assertEqual(cfgs["transport_old95.cfg"]["visModel"], "old95")
-        self.assertEqual(cfgs["transport_bp3d_icrp_vu.cfg"]["model"], "bp3d_icrp_vu")
-        self.assertEqual(cfgs["transport_bp3d_icrp_vu.cfg"]["visModel"], "bp3d")
+        self.assertEqual(cfgs["variants/transport_bp3d_icrp_vu.cfg"]["model"], "bp3d_icrp_vu")
+        self.assertEqual(cfgs["variants/transport_bp3d_icrp_vu.cfg"]["visModel"], "bp3d")
+        # main configs first, then the variants
+        self.assertFalse(list(cfgs)[0].startswith("variants/"))
+
+    def test_config_path(self):
+        self.assertTrue(server.config_path("variants/transport_old95_icrpT.cfg")
+                        .endswith("variants/transport_old95_icrpT.cfg"))
+        for bad in ("../x.cfg", "/etc/passwd", "variants/../../x.cfg", ""):
+            with self.assertRaises(ValueError):
+                server.config_path(bad)
 
 class InjectionSiteTests(unittest.TestCase):
     def table(self, cfg):
@@ -53,9 +62,9 @@ class InjectionSiteTests(unittest.TestCase):
         self.assertEqual(sites["arm_left"]["name"], "V basilica cephalica (s)")
 
     def test_bp3d(self):
-        t = self.table("transport_bp3d_icrp_vu.cfg")
+        t = self.table("variants/transport_bp3d_icrp_vu.cfg")
         values, _ = server.read_cfg(os.path.join(
-            server.CONFIGS, "transport_bp3d_icrp_vu.cfg"))
+            server.CONFIGS, "variants/transport_bp3d_icrp_vu.cfg"))
         sites = {s["key"]: s for s in t["sites"]}
         # all strategic sites are found in the BP3D model
         self.assertEqual(len(sites), 11)
