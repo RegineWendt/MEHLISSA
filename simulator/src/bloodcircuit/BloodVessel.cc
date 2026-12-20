@@ -42,6 +42,7 @@ BloodVessel::~BloodVessel() {}
 
 bool BloodVessel::legacySkipAfterTransfer = false;
 bool BloodVessel::legacyStreams = false;
+bool BloodVessel::legacyFingerprintCheck = false;
 
 void BloodVessel::SetPrinter(shared_ptr<Printer> printer) {
     this->printer = printer;
@@ -370,6 +371,14 @@ void BloodVessel::TransferStep(list<shared_ptr<Particle>> reachedEnd,
                                    botToTranspose->GetParticleID(),
                                    next->GetbloodvesselID(),
                                    botToTranspose->GetTargetOrgan());
+        // Fingerprint tissues act on every entering nanodevice, also on
+        // those that pass the vessel within this time step.
+        if (!legacyFingerprintCheck) {
+            if (next->GetFingerprintFormationTime() > 0)
+                next->CheckRelease({botToTranspose});
+            if (next->isActive())
+                next->CheckCollect({botToTranspose});
+        }
         // does the particle move beyond the end of the next vessel?
         if (transposeParticle(botToTranspose, shared_from_this(), next,
                               stream)) {

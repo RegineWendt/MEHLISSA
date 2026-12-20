@@ -228,6 +228,10 @@ public:
     // organ, heart) enters a random stream of the next vessel (complete
     // mixing in the bed). true: it keeps its stream (BVS behaviour).
     static bool legacyStreams;
+    // Fingerprinting: false = nanodevices also release/collect in vessels
+    // they only pass within one time step (default); true = only in the
+    // vessel they are in at a step boundary (earlier MEHLISSA 2.0).
+    static bool legacyFingerprintCheck;
 
     /**
      * Setting the default values:

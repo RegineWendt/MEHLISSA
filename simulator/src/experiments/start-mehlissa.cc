@@ -52,6 +52,7 @@ int main(int argc, char *argv[]) {
         unsigned int seed;
         bool legacySkip;
         bool legacyStreams;
+        bool legacyFingerprintCheck;
         string diameterFile;
         string simFile;
         string gwFile;
@@ -160,6 +161,11 @@ int main(int argc, char *argv[]) {
                 "left heart pump vessel (end of the pulmonary circuit)")(
                 "rightHeart", po::value<int>(&rightHeart)->default_value(4075),
                 "right heart pump vessel (end of the systemic circuit)")(
+                "legacyFingerprintCheck",
+                po::value<bool>(&legacyFingerprintCheck)->default_value(false),
+                "fingerprinting only in the vessel a nanodevice is in at a step "
+                "boundary, not in vessels passed within a step (earlier "
+                "MEHLISSA 2.0)")(
                 "fingerprintLog",
                 po::value<string>(&fingerprintLogFile)->default_value(""),
                 "CSV event log of the fingerprinting scenario (release, ready, "
@@ -225,6 +231,7 @@ int main(int argc, char *argv[]) {
         }
         BloodVessel::legacySkipAfterTransfer = legacySkip;
         BloodVessel::legacyStreams = legacyStreams;
+        BloodVessel::legacyFingerprintCheck = legacyFingerprintCheck;
         BloodCircuit::SetDiameterFile(diameterFile);
         BloodCircuit::SetRandomSeed(seed);
         BloodCircuit::SetVasculature(networkFile, transitionsFile,
