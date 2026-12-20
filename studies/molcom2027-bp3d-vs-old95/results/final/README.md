@@ -1,5 +1,8 @@
 # Final numbers for the letter (state 18.12.2026, branch claude/project-thread-7dbog2)
 
+Note: "knee" in these stored results is the former name of the velocity
+threshold law (constant velocity above a threshold diameter).
+
 All values from the current defaults: model commit 5ee8230 plus literature
 diameters for gap fills (8e55a08), side capillary beds with the end-artery
 diameter (dde3597), old model with head transition corrected (660735e),

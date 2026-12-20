@@ -143,7 +143,7 @@ int main(int argc, char *argv[]) {
                 "time to cross one heart vessel in s")(
                 "transitTimeFile",
                 po::value<string>(&transitTimeFile)
-                    ->default_value("../../models/bp3d/vessels_closed_times_icrp89_d3_knee.csv"),
+                    ->default_value("../../models/bp3d/vessels_closed_times_icrp89_d3_threshold.csv"),
                 "CSV with per-vessel transit times (columns id, "
                 "transit_time_s), e.g. from model-generation/hemodynamics/icrp_times.py")(
                 "kind2TransitTime",

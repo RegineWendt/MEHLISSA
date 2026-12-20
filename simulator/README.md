@@ -117,7 +117,7 @@ doi: 10.1145/3818305.3830248
 | geometry | straight 2D segments, z = +2 (arteries) / -2 (veins) | 3D centre lines from BodyParts3D, origin at the heart, cm |
 | diameters | none (fixed stream grid 0.25 cm) | per vessel (`vessels_closed_diameters.csv`), stream grid 0.8 x diameter |
 | flow split | published transitions (`95_transitions.csv`) or ICRP 89 (`95_transitions_icrp89.csv`) | d^3 within ICRP 89 organ groups (`vessels_closed_transitions_icrp89_d3.csv`) or region shares of the old model (`..._hybrid_d3.csv`) |
-| velocity / transit time | published: artery 10 cm/s, vein 3.7 cm/s, organ 4 s; ICRP 89: per-vessel times (`95_times_icrp89_sf.csv`) | ICRP 89 per-vessel times with velocity knee law (`vessels_closed_times_icrp89_d3_knee.csv`) |
+| velocity / transit time | published: artery 10 cm/s, vein 3.7 cm/s, organ 4 s; ICRP 89: per-vessel times (`95_times_icrp89_sf.csv`) | ICRP 89 per-vessel times with velocity threshold law (`vessels_closed_times_icrp89_d3_threshold.csv`) |
 | heart / injection | heart 2, 58; injection vessel 1 | heart 4072-4080; injection aorta ascendens 2426 |
 
 General: simulation duration in seconds `m_simulationDuration`, duration between simulation steps `m_deltaT`. The configs in `configs/` set all model files and parameters; see the comment at the top of each config.

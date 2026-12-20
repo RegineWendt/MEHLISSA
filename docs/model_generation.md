@@ -49,9 +49,9 @@ python3 make_transitions.py -n 3 --region-targets $M/flow_icrp89_targets.csv \
 # transition probabilities: region shares of the old model, d^3 (published parameters)
 python3 make_transitions.py -n 3 --region-targets $M/region_targets_old95.csv \
     -o $M/vessels_closed_transitions_hybrid_d3.csv $M/vessels_closed.csv $M/vessels_closed_meta.csv
-# transit times of all vessels (ICRP 89 blood volumes, velocity knee law)
-python3 icrp_times.py bp3d $M/vessels_closed_transitions_icrp89_d3.csv --velocity knee \
-    -o $M/vessels_closed_times_icrp89_d3_knee.csv
+# transit times of all vessels (ICRP 89 blood volumes, velocity threshold law)
+python3 icrp_times.py bp3d $M/vessels_closed_transitions_icrp89_d3.csv --velocity threshold \
+    -o $M/vessels_closed_times_icrp89_d3_threshold.csv
 # diameters for the stream grid
 python3 make_diameter_file.py -o $M/vessels_closed_diameters.csv $M/vessels_closed.csv $M/vessels_closed_meta.csv
 ```

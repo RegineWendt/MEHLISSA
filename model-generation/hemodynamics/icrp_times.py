@@ -164,7 +164,7 @@ class Graph:
 def calibrate(g, heart, left, systemic_art, systemic_ven, pulm_art,
               pulm_ven, groups, T, weights=None, t_floor=0.5,
               t_floor_lung=0.75, lung_group="lung", diam=None, beta=1.0,
-              knee=None):
+              threshold=None):
     """Returns times per vessel and a report. groups: Kind-2 id -> group;
     weights: id -> S_v (diameter part), None = same time in a group.
     diam: id -> diameter (cm) of the explicit vessels; None = one velocity
@@ -172,8 +172,8 @@ def calibrate(g, heart, left, systemic_art, systemic_ven, pulm_art,
     v = c * d**beta (Murray: beta = gamma - 2), c such that the compartment
     keeps its ICRP time; v_A / v_V in the report are then the flow-weighted
     mean velocities (sum pi L / T).
-    knee: (d_A, d_V) -> v = c * min(1, d / d_k)**beta: constant velocity
-    above the knee diameter, Murray scaling below it."""
+    threshold: (d_A, d_V) -> v = c * min(1, d / d_k)**beta: constant velocity
+    above the threshold diameter, Murray scaling below it."""
     pi = {v: g.pi[v] / g.pi[left] for v in g.pi}       # per circulation
     lsum = lambda vs: sum(pi[v] * g.length[v] for v in vs)
     v_A = lsum(systemic_art) / T_ART
@@ -186,7 +186,7 @@ def calibrate(g, heart, left, systemic_art, systemic_ven, pulm_art,
         for v in systemic_ven | pulm_ven:
             times[v] = g.length[v] / v_V
     else:
-        d_kA, d_kV = knee if knee else (None, None)
+        d_kA, d_kV = threshold if threshold else (None, None)
         shape = lambda d, dk: (d ** beta if dk is None
                                else min(1.0, d / dk) ** beta)
         wsum = lambda vs, dk: sum(pi[v] * g.length[v] / shape(diam[v], dk)
@@ -204,7 +204,7 @@ def calibrate(g, heart, left, systemic_art, systemic_ven, pulm_art,
     T[lung_group] = (T_PULM - pulm_explicit) / sum(
         pi[v] for v, gg in groups.items() if gg == lung_group)
     report = {"v_A": v_A, "v_V": v_V, "c_A": c_A, "c_V": c_V, "beta": beta,
-              "knee": knee,
+              "threshold": threshold,
               "heart_time": heart_time,
               "heart_segments_per_circulation": n_heart,
               "pulmonary_explicit_s": pulm_explicit, "groups": {}}
@@ -278,29 +278,29 @@ def bp3d(a):
             groups[v] = first[v]
     T = group_times(targets)
     beta = a.gamma - 2.0 if a.beta is None else a.beta
-    diam = knee = None
-    if a.velocity in ("diameter", "knee"):
+    diam = threshold = None
+    if a.velocity in ("diameter", "threshold"):
         diam = {v: float(meta[v]["diameter_cm"]) for v in explicit}
-    if a.velocity == "knee":
-        # knee where the plateau velocity of the uniform calibration meets
+    if a.velocity == "threshold":
+        # threshold diameter where the plateau velocity of the uniform calibration meets
         # the Murray line through the capillary anchor (v_cap at d_cap)
         _, r_u = calibrate(g, heart, a.left, s_art, s_ven, p_art, p_ven,
                            groups, T)
-        knee = tuple(a.d_c * (r_u[k] / a.v_cap) ** (1.0 / beta)
-                     for k in ("v_A", "v_V"))
+        threshold = tuple(a.d_c * (r_u[k] / a.v_cap) ** (1.0 / beta)
+                          for k in ("v_A", "v_V"))
     # diameter weights with the model velocities (two passes: velocities
     # first). The missing tree below a transition continues the velocity
     # law of the explicit vessels: v0 = velocity at the entry/exit diameter.
     _, rep0 = calibrate(g, heart, a.left, s_art, s_ven, p_art, p_ven,
-                        groups, T, diam=diam, beta=beta, knee=knee)
+                        groups, T, diam=diam, beta=beta, threshold=threshold)
     if diam is None:
         speed = lambda k, d: rep0["v_A"] if k == 0 else rep0["v_V"]
-    elif knee is None:
+    elif threshold is None:
         speed = lambda k, d: (rep0["c_A"] if k == 0 else rep0["c_V"]) \
             * d ** beta
     else:
         speed = lambda k, d: (rep0["c_A"] if k == 0 else rep0["c_V"]) \
-            * min(1.0, d / knee[0 if k == 0 else 1]) ** beta
+            * min(1.0, d / threshold[0 if k == 0 else 1]) ** beta
     geo = k2.kind2_geometry(g.kinds, g.starts, g.ends, meta)
     w = {}
     for v in groups:
@@ -311,7 +311,7 @@ def bp3d(a):
                                a.gamma, a.alpha, 1.0, a.d_c))
     times, rep = calibrate(g, heart, a.left, s_art, s_ven, p_art, p_ven,
                            groups, T, weights=w, diam=diam, beta=beta,
-                           knee=knee)
+                           threshold=threshold)
     return times, rep
 
 
@@ -363,14 +363,15 @@ def main(argv=None):
                     help="monahan: sensitivity run, organ transit of brain, "
                          "kidneys and intestine set to the midpoints of the "
                          "CEUS ranges of Monahan et al. 2024")
-    ap.add_argument("--velocity", choices=["uniform", "diameter", "knee"],
+    ap.add_argument("--velocity",
+                    choices=["uniform", "diameter", "threshold", "knee"],
                     default="uniform",
                     help="BP3D only: one velocity per compartment (uniform),"
                          " v = c * d^beta within each compartment (diameter),"
-                         " or constant above a knee diameter and c * d^beta "
-                         "below it (knee)")
+                         " or constant above a threshold diameter and "
+                         "c * d^beta below it (threshold; 'knee' = old name)")
     ap.add_argument("--v-cap", type=float, default=0.15,
-                    help="capillary velocity (cm/s) at --d-c for the knee "
+                    help="capillary velocity (cm/s) at --d-c for the threshold "
                          "(1-2 mm/s, Butti et al. 1975)")
     ap.add_argument("--beta", type=float,
                     help="velocity exponent (default gamma - 2, Murray)")
@@ -380,6 +381,8 @@ def main(argv=None):
                          "(not the base velocity) meet the ICRP times; "
                          "1 = no correction")
     a = ap.parse_args(argv)
+    if a.velocity == "knee":
+        a.velocity = "threshold"
     if a.variant == "monahan":
         # volume share that gives the measured mean transit time
         for tissue, t in MONAHAN.items():
@@ -400,8 +403,8 @@ def main(argv=None):
             f"{a.alpha}, velocity {a.velocity}"
             + (f" (beta {rep['beta']:.3g})" if a.velocity != "uniform"
                else "")
-            + (f", knee {rep['knee'][0]:.3g}/{rep['knee'][1]:.3g} cm"
-               if rep.get("knee") else "")
+            + (f", threshold {rep['threshold'][0]:.3g}/{rep['threshold'][1]:.3g} cm"
+               if rep.get("threshold") else "")
             + f", stream factor {f:.4f}; heartTransitTime "
             f"{rep['heart_time_config']:.4g}")
     write_times(times, a.output, note)

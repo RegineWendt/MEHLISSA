@@ -15,7 +15,7 @@ repository; it refers to a tagged state of this repository.
 | `PROTOCOL_icrp89.md` | fixed parameter protocol (ICRP 89), accepted 17.12.2026 (German) |
 | `results/final/` | **final numbers and figures of the letter**, see its `README.md` |
 | `results/main_runs/` | 2x2 runs (model x parameters), 10 seeds x 1000 particles x 1800 s, flow-log summaries |
-| `results/sensitivity/velocity_law/` | velocity law: uniform vs. v ~ d vs. knee |
+| `results/sensitivity/velocity_law/` | velocity law: uniform vs. v ~ d vs. threshold (called "knee" in the stored files) |
 | `results/sensitivity/gap_fill_diameters/` | gap fills with literature diameters, region coverage, bolus arrival |
 | `results/sensitivity/side_transitions/` | side capillary beds with end-artery diameter |
 

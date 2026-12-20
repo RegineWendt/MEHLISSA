@@ -24,7 +24,7 @@ injection into the aorta ascendens, skip fix on, stream offsets scaled to the di
 
 | file | config | model |
 |---|---|---|
-| `bp3d_1000p_120s.csv` | `transport_bp3d_icrp_vk.cfg` | BP3D, 5630 vessels, velocity law with knee |
+| `bp3d_1000p_120s.csv` | `transport_bp3d_icrp_vk.cfg` | BP3D, 5630 vessels, velocity law with threshold diameter |
 | `old95_1000p_120s.csv` | `transport_old95_icrp.cfg` | old model, 95 vessels, ICRP parameters, head transition corrected |
 
 Reproduce (from a directory one level below `simulator/`, e.g. `simulator/run`):

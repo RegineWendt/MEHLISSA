@@ -1,4 +1,4 @@
-# icrp_times.py: variant icrp, model bp3d, transitions vessels_closed_transitions_icrp89_d2.csv, gamma 3.0, alpha 1.0, velocity knee (beta 1), knee 0.132/0.0398 cm, stream factor 0.9162; heartTransitTime 1.005
+# icrp_times.py: variant icrp, model bp3d, transitions vessels_closed_transitions_icrp89_d2.csv, gamma 3.0, alpha 1.0, velocity threshold (beta 1), threshold 0.132/0.0398 cm, stream factor 0.9162; heartTransitTime 1.005
 id,transit_time_s
 1,0.0596096
 2,0.049908
