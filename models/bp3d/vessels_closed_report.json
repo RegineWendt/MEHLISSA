@@ -941,6 +941,241 @@
       ]
     },
     {
+      "step": "gapfill-literature-diameters",
+      "changed": [
+        [
+          "gap fill: right common carotid artery -> right internal carotid artery",
+          "0.37",
+          "0.511"
+        ],
+        [
+          "gap fill: left common carotid artery -> left internal carotid artery",
+          "0.37",
+          "0.511"
+        ],
+        [
+          "gap fill: right subclavian artery -> right vertebral artery",
+          "0.3",
+          "0.325"
+        ],
+        [
+          "gap fill: left subclavian artery -> left vertebral artery",
+          "0.3",
+          "0.325"
+        ],
+        [
+          "gap fill: left femoral artery -> left lateral circumflex femoral artery",
+          "0.17",
+          "0.562"
+        ],
+        [
+          "gap fill: right femoral artery -> right lateral circumflex femoral artery",
+          "0.17",
+          "0.562"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal iliac artery -> left dorsal artery of penis",
+          "0.2",
+          "0.24"
+        ],
+        [
+          "gap fill: right internal iliac artery -> right dorsal artery of penis",
+          "0.2",
+          "0.24"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal jugular vein -> left sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: right internal jugular vein -> right sigmoid sinus",
+          "0.4",
+          "0.6"
+        ],
+        [
+          "gap fill: left internal iliac artery -> left dorsal artery of penis",
+          "0.2",
+          "0.24"
+        ],
+        [
+          "gap fill: left internal iliac artery -> left dorsal artery of penis",
+          "0.2",
+          "0.24"
+        ],
+        [
+          "gap fill: left internal iliac artery -> left dorsal artery of penis",
+          "0.2",
+          "0.24"
+        ],
+        [
+          "gap fill: left internal iliac artery -> left dorsal artery of penis",
+          "0.2",
+          "0.24"
+        ]
+      ]
+    },
+    {
       "step": "4-check",
       "nodes": 4449,
       "edges": 5630,

@@ -25,14 +25,55 @@ Research 37 (2009), D782-D785.
 | `bp3d_to_bvs.py` (with `skeleton_centerline.py`) | open vessel network `intermediate/vessels.csv` + `_meta.csv` (centre lines by voxel skeleton, diameters) |
 | `mirror_obj.py SRC_DIR OUT_DIR` | left-side brain veins from the right-side OBJ files |
 | `build_circulation.py --vessels ... --meta ... --element-parts ... --extra ... --out ...` | closed circulation `vessels_closed.csv` + `_meta.csv` + `_report.json` (cleaning, gap fills, capillary transitions, heart, flow direction) |
-| `gapfill_diameters.py META` | literature diameters for gap fills of vessels missing in BP3D (edits the meta file) |
+| `gapfill_diameters.py` | literature diameters for gap fills of vessels missing in BP3D (called by `build_circulation.py`; can also patch a meta file) |
 | `make_vessel_names.py REPORT.csv ...` | mesh names for the GUI, `bp3d_file_names.csv` |
 | `export_organs_all.py` | organ geometry from all OBJ files (documentation, not needed for the simulator) |
 
 Converter options and limitations: [model-generation/README.md](../model-generation/README.md).
-The exact command lines of the geometry run of December 2026 are not
-recorded in one place; the committed `models/bp3d/` files are the
-reference.
+
+Commands (run from `model-generation/geometry/`; `D` = local data folder with
+the BP3D OBJ files and the 4.3i download, `L=../../legacy/bp3d_first_converter`
+for `isa_parts_list_e.txt` and `isa_element_parts.txt`, `M=../../models/bp3d`):
+
+```
+# skeleton cache (optional, parallel; otherwise computed on the fly)
+python3 skeleton_centerline.py $D/isa_BP3D_4.0_obj_99 $D/skcache
+# open vessel network from BP3D 4.0
+python3 bp3d_to_bvs.py --obj-dir $D/isa_BP3D_4.0_obj_99 \
+    --parts-list $L/isa_parts_list_e.txt --element-parts $L/isa_element_parts.txt \
+    --skeleton-cache $D/skcache --out $D/run/vessels.csv
+# brain veins: mirror the 4.3i files, convert them with the heart origin of the main run
+python3 mirror_obj.py $D/BP46390_FMA3_2_1_inference_isa_FMA50762_Dural_venous_sinus $D/brain_veins_lr
+python3 bp3d_to_bvs.py --obj-dir $D/brain_veins_lr --names-from-obj-header \
+    --parts-list $L/isa_parts_list_e.txt --element-parts $L/isa_element_parts.txt \
+    --heart-xyz-mm 11.92482294 -118.03038287 1229.78875151 --organs none \
+    --skeleton-cache $D/skcache_brain --out $M/intermediate/brain_4.3i/brain_veins.csv
+# closed circulation (includes the literature diameters of the gap fills)
+python3 build_circulation.py --vessels $M/intermediate/vessels.csv \
+    --meta $M/intermediate/vessels_meta.csv --element-parts $L/isa_element_parts.txt \
+    --extra $M/intermediate/brain_4.3i/brain_veins.csv \
+            $M/intermediate/brain_4.3i/brain_veins_meta.csv \
+            $M/intermediate/brain_4.3i/brain_veins_report.csv \
+    --report $M/vessels_closed_report.json --out $M/vessels_closed.csv
+# mesh names for the GUI
+python3 make_vessel_names.py $D/run/vessels_report.csv \
+    $M/intermediate/brain_4.3i/brain_veins_report.csv --out $M/bp3d_file_names.csv
+```
+
+Verified on 20.12.2026 (Linux, numpy/scipy/scikit-image/trimesh current):
+
+- Brain veins and everything from `intermediate/` on reproduce the committed
+  files byte by byte: `brain_veins*.csv`, `vessels_closed.csv`,
+  `vessels_closed_meta.csv`, `bp3d_file_names.csv`. The mirrored OBJ files
+  differ from the ones used in December only in one header comment line.
+- The first converter run does not reproduce `intermediate/vessels.csv`
+  exactly. A run on all 2234 OBJ files gives 2 more segments: the anterior
+  communicating artery (FJ1655) and a diagonal branch of the left anterior
+  descending coronary artery (FJ2634), both missing in the committed file.
+  Without these two files the meta file is identical and one snapped node
+  (artery, 3 segments) lies 0.07 cm away. The OBJ set of the December run was
+  probably slightly different; the committed `intermediate/` files are the
+  reference for the model.
 
 ## Step 2: hemodynamic parameters (`model-generation/hemodynamics/`)
 
