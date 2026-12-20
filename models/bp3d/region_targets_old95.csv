@@ -1,7 +1,7 @@
 # Share of systemic flow entering the first capillary bed of each region in
-# the old 95-vessel model (mehlissa2.0/data/95_vasculature.csv with
+# the old 95-vessel model (models/old95/95_vasculature.csv with
 # 95_transitions.csv), from the stationary distribution of its transitions
-# (mehlissa2.0/tools/flow_report.py). Old organs per group:
+# (simulator/evaluation/flow_report.py). Old organs per group:
 #   head/neck: 9 Head | kidneys: 40 Kidneys
 #   abdominal organs: 30 Spleen, 36 Liver, 39 Intestine
 #   arms: 11, 15, 17, 21, 23, 27, 29, 33 (shoulders, upper arms, elbow, forearm, hands)
