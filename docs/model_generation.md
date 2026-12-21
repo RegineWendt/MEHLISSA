@@ -5,10 +5,12 @@ or change it. All scripts are in `model-generation/` (Python 3,
 `pip install -r model-generation/requirements.txt`). Each script explains its
 options with `--help` and its method in the header docstring.
 
-## Input data (not in Git)
+## Input data
 
 From https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html:
-`isa_BP3D_4.0_obj_99.zip`, `isa_parts_list_e.txt`, `isa_element_parts.txt`.
+`isa_BP3D_4.0_obj_99.zip` (not in Git). The name lists
+`isa_parts_list_e.txt` and `isa_element_parts.txt` of the same download are in
+`model-generation/data/`.
 The dural sinuses and cerebral veins are missing in this release; they come
 from the Anatomography 4.3i download (right side and midline; the left side
 is mirrored with `geometry/mirror_obj.py`). Keep these files in a local data
@@ -32,7 +34,7 @@ Research 37 (2009), D782-D785.
 Converter options and limitations: [model-generation/README.md](../model-generation/README.md).
 
 Commands (run from `model-generation/geometry/`; `D` = local data folder with
-the BP3D OBJ files and the 4.3i download, `L=../../legacy/bp3d_first_converter`
+the BP3D OBJ files and the 4.3i download, `L=../data`
 for `isa_parts_list_e.txt` and `isa_element_parts.txt`, `M=../../models/bp3d`):
 
 ```

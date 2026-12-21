@@ -1,3 +1,5 @@
+> **Archived (December 2026):** state of `main` on 26 August 2026 (commit `4f4fc5a`), before the restructuring of the repository. Links to files point to that commit.
+
 # Roadmap für eine neue MEHLISSA-Generation
 
 **Stand:** 26. August 2026  

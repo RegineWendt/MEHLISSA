@@ -17,9 +17,20 @@ and DOI; the ACM Digital Library is free to read since 1 January 2026.
 **R. Wendt and S. Fischer, "MEHLISSA: A Medical Holistic Simulation
 Architecture for Nanonetworks in Humans,"** NANOCOM 2020, pp. 1-6,
 doi: [10.1145/3411295.3411305](https://doi.org/10.1145/3411295.3411305).
-Concept of a framework that models the structures of and the processes in
-the human body and the interaction of nanobots with it, with metastasis
-prevention as use case.
+> In this paper, we present a complex framework, which is primarily designed
+> to model and simulate the structures of and the processes in the human body
+> and the interaction of nanobots with it. Medical nanobots are envisioned to
+> perform their work in the body, for example by recognizing and destroying
+> cancer cells. They are generally attributed an important role in a future
+> precision medicine-based health system. It is crucial to simulate the use of
+> nanobots in a human body before they are actually used. However, only with a
+> comprehensive body simulation framework, like the presented medical holistic
+> simulation architecture (MEHLISSA), it is possible to achieve meaningful
+> results. As we model the human body as close to reality as feasible, this
+> allows for reliable statements about the effectiveness and efficiency of the
+> use of nanobots in vivo. To illustrate the advantages of an holistic
+> simulation, we discuss the use case of metastasis prevention modelled in
+> MEHLISSA.
 
 **R. Geyer, M. Stelzner, F. Büther and S. Ebers, "BloodVoyagerS - Simulation
 of the work environment of medical nanobots,"** NANOCOM 2018,
@@ -82,3 +93,23 @@ Localization of Nanobots in the Cardiovascular System,"** IEEE Transactions
 on Molecular, Biological, and Multi-Scale Communications, vol. 12, 2026,
 pp. 1289-1302, doi: [10.1109/TMBMC.2026.3745263](https://doi.org/10.1109/TMBMC.2026.3745263)
 (open access).
+
+> Localization of nanobots within the human body is essential for effective
+> diagnostics. While current methods rely on mathematical principles, we
+> propose a novel approach utilizing local pattern recognition based on unique
+> tissue fingerprints. We explore various substances to develop distinct
+> fingerprints for major tissues, finding the human proteome most suitable due
+> to its high tissue specificity. Through our research, we identify unique
+> combinations of protein-coding genes for each body region, ensuring precise
+> localization. Our algorithm determines that using only two genes per tissue
+> yields a reasonable fingerprint with high accuracy and no overlap. We suggest
+> detecting these fingerprints using DNA-based nanonetworks, enabling targeted
+> drug delivery and facilitating the precise localization of nanobots or their
+> measurements within the human body. We simulate the formation of fingerprint
+> message molecules in combination with a disease marker initially in the
+> ktHAM simulator. Subsequently, we conduct simulations in the cardiovascular
+> system using an extension of the nanonetwork simulator BloodvoyagerS. We
+> show that successful detection of disease markers and their localization in
+> nine organs can be communicated externally within minutes using proteome
+> fingerprinting. Our approach offers a promising avenue for advancing nanobot
+> localization in medical applications.

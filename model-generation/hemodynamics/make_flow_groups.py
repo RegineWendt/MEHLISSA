@@ -164,7 +164,7 @@ def main(argv=None):
     ap.add_argument("vessels")
     ap.add_argument("meta")
     ap.add_argument("--names", default=os.path.join(
-        here, "..", "..", "legacy", "bp3d_first_converter", "isa_element_parts.txt"))
+        here, "..", "data", "isa_element_parts.txt"))
     ap.add_argument("-o", "--prefix", required=True)
     a = ap.parse_args(argv)
     kinds, starts, ends, meta = k2.read(a.vessels, a.meta)

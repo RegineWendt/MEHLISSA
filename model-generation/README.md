@@ -16,9 +16,10 @@ Origin: center of the heart. Coordinates in cm.
 ## Usage
 
 1. Download from https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html:
-   isa_BP3D_4.0_obj_99.zip, isa_parts_list_e.txt, isa_element_parts.txt
+   isa_BP3D_4.0_obj_99.zip (the name lists isa_parts_list_e.txt and
+   isa_element_parts.txt are already in data/)
 2. pip install -r requirements.txt
-3. python geometry/bp3d_to_bvs.py --obj-dir isa_BP3D_4.0_obj_99 --parts-list isa_parts_list_e.txt --element-parts isa_element_parts.txt --out vessels.csv
+3. python geometry/bp3d_to_bvs.py --obj-dir isa_BP3D_4.0_obj_99 --parts-list data/isa_parts_list_e.txt --element-parts data/isa_element_parts.txt --out vessels.csv
 
 Centre lines: by default each mesh is voxelised (0.5 mm) and thinned to a
 skeleton (`skeleton_centerline.py`, needs scipy + scikit-image); every branch

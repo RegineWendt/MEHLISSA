@@ -1,3 +1,5 @@
+> **Archived (December 2026):** state of `main` on 26 August 2026 (commit `4f4fc5a`), before the restructuring of the repository. Links to files point to that commit.
+
 # MEHLISSA – Analyse des aktuellen Stands
 
 **Analysestand:** 26. August 2026  
@@ -34,12 +36,12 @@ Der zentrale Abstand zwischen Vision und Implementierung lautet:
 
 Die Analyse beruht insbesondere auf folgenden im Repository enthaltenen Arbeiten:
 
-- [MEHLISSA: A Medical Holistic Simulation Architecture for Nanonetworks in Humans](<../literature/Mehlissa A Medical Holistic Simulation Architecture for Nanonetworks in Humans.pdf>)
-- [Dissertation – Simulationskapitel](../literature/Diss_WENDT_Simulationchapters.pdf)
-- [BloodVoyagerS – Simulation of the Work Environment of Medical Nanobots](<../literature/BloodVoyagerS - Simulation of the work environment of medical nanobots.pdf>)
-- [BVS-Vis: A Web-based Visualizer for BloodVoyagerS](<../literature/BVS-VIS_A Web-based Visualizer for Blood Voyager S.pdf>)
-- [Proteome Fingerprinting as a Localization Scheme for Nanobots](../literature/wendt_fingerprinting.pdf)
-- [MEHLISSA 2.0: Accelerating Full-body Molecular Communication Simulations](../literature/3760544.3765642.pdf)
+- [MEHLISSA: A Medical Holistic Simulation Architecture for Nanonetworks in Humans](<https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/literature/Mehlissa%20A%20Medical%20Holistic%20Simulation%20Architecture%20for%20Nanonetworks%20in%20Humans.pdf>)
+- [Dissertation – Simulationskapitel](https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/literature/Diss_WENDT_Simulationchapters.pdf)
+- [BloodVoyagerS – Simulation of the Work Environment of Medical Nanobots](<https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/literature/BloodVoyagerS%20-%20Simulation%20of%20the%20work%20environment%20of%20medical%20nanobots.pdf>)
+- [BVS-Vis: A Web-based Visualizer for BloodVoyagerS](<https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/literature/BVS-VIS_A%20Web-based%20Visualizer%20for%20Blood%20Voyager%20S.pdf>)
+- [Proteome Fingerprinting as a Localization Scheme for Nanobots](https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/literature/wendt_fingerprinting.pdf)
+- [MEHLISSA 2.0: Accelerating Full-body Molecular Communication Simulations](https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/literature/3760544.3765642.pdf)
 
 ## 3. Zielbild aus der Literatur
 
@@ -215,7 +217,7 @@ Sie ist jedoch eng mit ns-3 und mit globalen, hart codierten Dateien verbunden. 
 
 Der aktuelle Stand weist zusätzlich eindeutige Merge-/API-Probleme auf:
 
-- In [`Bloodcircuit.cc`](../mehlissa/Bloodcircuit.cc#L102) wird `circuit` unmittelbar zweimal deklariert.
+- In [`Bloodcircuit.cc`](https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/mehlissa/Bloodcircuit.cc#L102) wird `circuit` unmittelbar zweimal deklariert.
 - Der erste Aufruf verwendet `numberOfLocators`, obwohl der Parameter `numOfLocators` heißt.
 - Es wird eine nicht deklarierte Konstruktorvariante aufgerufen.
 - Die Endokrin-Erweiterung verwendet `SetHormoneType`, `GetHormoneType`, `SetInjectionTime` und `GetInjectionTime`; diese Methoden existieren in `Nanoparticle` nicht.
@@ -238,9 +240,9 @@ MEHLISSA 2.0 ist dennoch überwiegend eine Portierung der alten Körperkreislauf
 
 Der Build- und Ausführungsweg ist unvollständig:
 
-- [`CMakeLists.txt`](../mehlissa2.0/src/CMakeLists.txt#L32) erzeugt nur `MehlissaCancer`.
+- [`CMakeLists.txt`](https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/mehlissa2.0/src/CMakeLists.txt#L32) erzeugt nur `MehlissaCancer`.
 - Der allgemeine Einstieg `start-mehlissa.cc` wird nicht gebaut.
-- [`start-mehlissa.cc`](../mehlissa2.0/src/experiments/start-mehlissa.cc#L34) enthält mehrfach deklarierte Variablen und würde nicht kompilieren.
+- [`start-mehlissa.cc`](https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/mehlissa2.0/src/experiments/start-mehlissa.cc#L34) enthält mehrfach deklarierte Variablen und würde nicht kompilieren.
 - Der Standardpfad nennt `95_fingerprint.csv`, vorhanden ist `95_fingerprints.csv`.
 - Es gibt keine automatisierten Tests, keine CI und keine reproduzierbaren Referenzläufe.
 
@@ -260,7 +262,7 @@ Folgen:
 
 ### 6.2 Geometrie
 
-[`Position::CalcDistance`](../mehlissa2.0/src/utils/Position.cc#L44) verwendet für die z-Differenz `b.z - b.z` und ignoriert z vollständig. Weitere Längen- und Interaktionsberechnungen verwenden nur x und y. Organe werden über Sonderfälle in z behandelt.
+[`Position::CalcDistance`](https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/mehlissa2.0/src/utils/Position.cc#L44) verwendet für die z-Differenz `b.z - b.z` und ignoriert z vollständig. Weitere Längen- und Interaktionsberechnungen verwenden nur x und y. Organe werden über Sonderfälle in z behandelt.
 
 Die behauptete 3D-Unterstützung ist deshalb gegenwärtig eine 2D-Geometrie mit einzelnen z-Sonderfällen.
 
@@ -277,7 +279,7 @@ Mögliche Folgen:
 
 ### 6.4 Partikel- und CAR-T-Logik
 
-Bei einer CAR-T-Injektion zum Zeitpunkt null werden in [`BloodCircuit.cc`](../mehlissa2.0/src/bloodcircuit/BloodCircuit.cc#L348) versehentlich Krebszellen erzeugt.
+Bei einer CAR-T-Injektion zum Zeitpunkt null werden in [`BloodCircuit.cc`](https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/mehlissa2.0/src/bloodcircuit/BloodCircuit.cc#L348) versehentlich Krebszellen erzeugt.
 
 Weitere Einschränkungen:
 
@@ -293,7 +295,7 @@ Die CAR-T-Benchmarks bewerten daher primär Transport- und Laufzeitleistung und 
 
 Der Simulator schreibt standardmäßig jeden Partikelzustand in jedem Zeitschritt. Dies erzeugt große Datenmengen und kann die Laufzeit dominieren.
 
-In [`Printer.cc`](../mehlissa2.0/src/utils/Printer.cc#L74) wird der konfigurierte Partikelausgabemodus bei jeder Ausgabe auf null gesetzt. Spezialisierte LDL- und Liquid-Biopsy-Ausgaben funktionieren dadurch nicht wie vorgesehen.
+In [`Printer.cc`](https://github.com/RegineWendt/MEHLISSA/blob/4f4fc5a/mehlissa2.0/src/utils/Printer.cc#L74) wird der konfigurierte Partikelausgabemodus bei jeder Ausgabe auf null gesetzt. Spezialisierte LDL- und Liquid-Biopsy-Ausgaben funktionieren dadurch nicht wie vorgesehen.
 
 Parallelisierung ist nur vorbereitet. Bei `parallel > 1` läuft die Simulation weiterhin sequenziell.
 
