@@ -40,6 +40,7 @@ python3 ../gui/server.py                        # optional: web GUI at http://12
 Guides:
 - [Getting started](docs/getting_started.md): build, run, GUI, visualizer, evaluation, tests, where results go
 - [Building the BP3D model](docs/model_generation.md)
+- [Changes since main a98d1ec](docs/CHANGES.md)
 - [Simulator details and the CAR-T scenario](simulator/README.md), [Windows setup](simulator/README_Windows_setup.md)
 - Study of the MolCom 2027 letter: [studies/molcom2027-bp3d-vs-old95](studies/molcom2027-bp3d-vs-old95/README.md)
 

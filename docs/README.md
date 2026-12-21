@@ -4,6 +4,7 @@
 
 - [Getting started](getting_started.md): build, run, GUI, visualizer, evaluation, tests, where results go
 - [Building the BP3D body model](model_generation.md)
+- [Changes since main a98d1ec](CHANGES.md): what moved, which bugs were fixed, new options and defaults
 
 ## Archive (German, August 2026)
 
