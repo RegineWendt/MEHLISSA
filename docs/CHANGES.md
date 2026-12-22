@@ -46,12 +46,14 @@ Each fix is the default now. Where results change, a flag restores the old behav
 ## 4. Models
 
 - `models/old95`: vessel 9 fix (above), vessel names, ICRP 89 transition and time files.
-- `models/bp3d`: closed whole-body model from BodyParts3D 4.0 (5630 segments,
-  4449 nodes, 924 capillary transitions, 104.3 m of vessels), diameters,
+- `models/bp3d`: closed whole-body model from BodyParts3D 4.0 (5636 segments,
+  4453 nodes, 924 capillary transitions, 104.4 m of vessels), diameters,
   ICRP 89 flows, transit times, vessel names. Sensitivity variants in `variants/`,
   intermediate files in `intermediate/`.
-- Known gap: the anterior communicating artery and one LAD diagonal branch are
-  missing (rebuild planned).
+- Rebuild of 22.12.2026: the anterior communicating artery and a diagonal
+  branch of the LAD were missing in the first model (5630 segments) and are
+  now included; vessel IDs shifted (heart 4076-4084, aorta ascendens 2428).
+  Effect on the study: `studies/molcom2027-bp3d-vs-old95/CHANGES_rebuild_acoa.md`.
 
 ## 5. Model generation
 
@@ -85,4 +87,4 @@ Config and result names keep the short form `icrp_vk`.
 ## Open
 
 - Merge with branch `updates-2026` (endocrine network).
-- Model rebuild with the two missing vessels; release tag.
+- Release tag.
