@@ -1,6 +1,7 @@
 bp3d_file,klasse,names
 FJ1654,artery,anterior cerebral artery | right anterior cerebral artery | artery | r
 FJ1654M,artery,anterior cerebral artery | left anterior cerebral artery | artery | re
+FJ1655,artery,branch of anterior cerebral artery | anterior communicating artery | a
 FJ1656,artery,anterior inferior cerebellar artery | artery | region of vascular tree
 FJ1656M,artery,anterior inferior cerebellar artery | artery | region of vascular tree
 FJ1657,artery,anterior spinal artery | right anterior spinal artery | artery | regio
@@ -476,6 +477,7 @@ FJ2562,artery,splenic artery | artery | region of vascular tree organ | physical
 FJ2631,artery,trunk of branch of coronary artery | arterial trunk | systemic arteria
 FJ2632,artery,right anterior branch of anterior interventricular branch of left coro
 FJ2633,artery,diagonal branch of anterior descending branch of left coronary artery
+FJ2634,artery,diagonal branch of anterior descending branch of left coronary artery
 FJ2635,artery,diagonal branch of anterior descending branch of left coronary artery
 FJ2638,artery,diagonal branch of anterior descending branch of left coronary artery
 FJ2639,artery,diagonal branch of anterior descending branch of left coronary artery

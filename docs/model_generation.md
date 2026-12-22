@@ -68,14 +68,13 @@ Verified on 20.12.2026 (Linux, numpy/scipy/scikit-image/trimesh current):
   files byte by byte: `brain_veins*.csv`, `vessels_closed.csv`,
   `vessels_closed_meta.csv`, `bp3d_file_names.csv`. The mirrored OBJ files
   differ from the ones used in December only in one header comment line.
-- The first converter run does not reproduce `intermediate/vessels.csv`
-  exactly. A run on all 2234 OBJ files gives 2 more segments: the anterior
-  communicating artery (FJ1655) and a diagonal branch of the left anterior
-  descending coronary artery (FJ2634), both missing in the committed file.
-  Without these two files the meta file is identical and one snapped node
-  (artery, 3 segments) lies 0.07 cm away. The OBJ set of the December run was
-  probably slightly different; the committed `intermediate/` files are the
-  reference for the model.
+- `intermediate/vessels.csv` + `_meta.csv` come from a run on all 2234 OBJ
+  files (rebuild of 22.12.2026). The first model (December, 5630 segments)
+  lacked two meshes, the anterior communicating artery (FJ1655) and a
+  diagonal branch of the left anterior descending coronary artery (FJ2634);
+  both are included now (5636 segments, 4453 nodes, 1 strongly connected
+  component). The model has one flow direction in the anterior
+  communicating artery.
 
 ## Step 2: hemodynamic parameters (`model-generation/hemodynamics/`)
 
