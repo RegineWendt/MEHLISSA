@@ -1,4 +1,4 @@
-# S14: side capillary beds get the end-artery diameter (Regine 18.12.2026, option A)
+# Side capillary beds get the end-artery diameter (18.12.2026)
 
 Problem (seen in the visualizer at the knee): a capillary transition that
 leaves the side of a continuing artery got min(feeding, receiving) as its
@@ -17,7 +17,7 @@ and for the transit time (entry, and exit capped at the same value).
 `--side-diameter min` reproduces the previous files byte for byte.
 Group shares (ICRP 89) are unchanged (hybrid rule).
 
-Effect (BP3D, ICRP, knee law; 10 seeds x 1000 particles x 1800 s; before = S13):
+Effect (BP3D, ICRP, threshold law; 10 seeds x 1000 particles x 1800 s; before = `../gap_fill_diameters`):
 
 | | before | now |
 |---|---|---|

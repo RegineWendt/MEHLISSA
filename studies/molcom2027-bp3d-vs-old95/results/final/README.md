@@ -83,7 +83,7 @@ kidney 5.0-5.7 s (CEUS 2.2-9.0), lung CEUS 7.35 s (2.6-9.5), lung MRI mode
 (CEUS 4.2-12.5), intestine 23.6 s (CEUS 2.6-10.9; ICRP organ time vs.
 contrast transit, different definitions).
 
-## Changes since the protocol run S11 (for the methods)
+## Changes since the protocol run (`../../PROTOCOL_icrp89.md`) (for the methods)
 1. Skip fix default (a particle following a vessel transfer was skipped; this error was introduced in MEHLISSA 2.0 and does not occur in BVS or in the ns-3 version of MEHLISSA).
 2. Stream factor correction 1/0.916 in the ICRP calibration.
 3. Velocity law with threshold (plateau from ICRP section times, capillary anchor

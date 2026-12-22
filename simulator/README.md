@@ -105,8 +105,8 @@ doi: 10.1145/3818305.3830248
 | Scenario | Program | Status in this repository | Reference |
 |---|---|---|---|
 | Transport of particles through the whole body (old and BP3D model) | `bin/Mehlissa`, configs in `configs/` | available, see [docs/getting_started.md](../docs/getting_started.md) | MEHLISSA 2020; BP3D model paper |
-| Localization by proteome fingerprinting | `bin/Mehlissa` (`--numOfLocators`, `--numOfCollectors`, `--fingerprintFile`) | options available, example setup still to be added | Wendt et al. 2023, 2026 |
-| Health monitoring (continuous LDL surveillance) | | code still to be added | Wendt et al. 2026 |
+| Localization by proteome fingerprinting | `bin/Mehlissa` (`--numOfLocators`, `--numOfCollectors`, `--fingerprintFile`) | available, runs and evaluation in [studies/fingerprinting-tmbmc2026](../studies/fingerprinting-tmbmc2026/) | Wendt et al. 2023, 2026 |
+| Health monitoring (continuous LDL surveillance) | `bin/Mehlissa --particleMode 1` | only the release from the liver (vessel 36 of the old model, use an `old95` config); second release and detection output need changes in the code, evaluation still to be added | Wendt et al. 2026 |
 | CAR-T cell treatment of leukemia | `bin/MehlissaCancer` | available, see below | Debus et al. 2025 |
 
 ## Important Parameters

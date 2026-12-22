@@ -1,13 +1,13 @@
-# S13: literature diameters for gap fills, coverage per region, bolus as arrival times
+# Literature diameters for gap fills, coverage per region, bolus as arrival times
 
 Commit of the inputs: see `p1000/manifest.txt`. Raw logs (half circuits,
 bolus event logs) are not in Git: `s13_rohdaten.tgz` (md5 ccd337ef…), split
 into 20 MB parts in the project files and in `claude_runs/mehlissa_runs/`.
 
-## 1. Gap fills with literature diameters (rule A, Regine 18.12.2026)
+## 1. Gap fills with literature diameters (18.12.2026)
 
 A gap fill that replaces a vessel missing in BodyParts3D used to inherit the
-diameter of the BP3D vessel it leads to. Now `bp3d_import/gapfill_diameters.py`
+diameter of the BP3D vessel it leads to. Now `model-generation/geometry/gapfill_diameters.py`
 sets the literature value of the missing vessel (46 segments, all gap fills
 of the model):
 
@@ -47,13 +47,13 @@ stays a limitation of the model.
 | old, ICRP (vessel 9 corrected) | 45.6 s | 0 % | 100 % |
 | BP3D, published parameters (hybrid_d3) | 39.9 s | 26.7 % | 84.3 % |
 | BP3D, ICRP, uniform v | 48.3 s | 18.4 % | 88.9 % |
-| BP3D, ICRP, knee (standard) | 48.3 s | 18.4 % | 88.8 % |
+| BP3D, ICRP, threshold law (standard) | 48.3 s | 18.4 % | 88.8 % |
 | BP3D, ICRP, v ∝ d | 48.4 s | 18.6 % | 89.1 % |
 
-Calibration target 48.7 s. Compared with S12 (before the gap-fill change) all
+Calibration target 48.7 s. Compared with `../velocity_law` (before the gap-fill change) all
 numbers move by less than 1.2 percentage points / 0.1 s.
 
-## 3. Coverage on the same coarse grid (`tools/region_coverage.py`)
+## 3. Coverage on the same coarse grid (`simulator/evaluation/region_coverage.py`)
 
 Both models mapped to 13 body regions (old: by segment name; BP3D: by the
 flow-weighted destination / origin of each vessel, >= 50 % rule, else
@@ -62,24 +62,24 @@ BP3D, 17 s old). Differences are inside the regions: share of the region's
 vessel length entered after 30 min and time to 50 %, see
 `p1000/region_coverage.{csv,png}`.
 
-## Correction of the old model (Regine 18.12.2026)
+## Correction of the old model (18.12.2026)
 
 In the published old model the head organ (vessel 9) has no line in the
 transition file (also in the ns-3 version, `transitions95.csv`), so all
 particles leave the head through the left internal jugular vein (81) and the
-right one (83) is never used. `data/95_transitions.csv` now has `9,0.5,0.5`
+right one (83) is never used. `models/old95/95_transitions.csv` now has `9,0.5,0.5`
 (ASSUMPTION: symmetric drainage); the unchanged file is
-`data/95_transitions_published.csv` (used by the regression tests). The ICRP
+`models/old95/95_transitions_published.csv` (used by the regression tests). The ICRP
 variant `95_transitions_icrp89.csv` was regenerated (`9,81,0.5` / `9,83,0.5`).
 Effect: coverage 97.7 -> 100 %, circulation times unchanged (±0.1 s).
 Paper sentence: "In the old model, the missing transition of the head
 compartment (all blood drained through the left internal jugular vein) was
 corrected to a symmetric split."
 
-## 4. Bolus as arrival times (`tools/bolus_arrival.py`, `bolus_dots.png`)
+## 4. Bolus as arrival times (`simulator/evaluation/bolus_arrival.py`, `bolus_dots.png`)
 
 Instead of the arrival curves: first arrival and peak of the first pass per
 site and velocity law; organ transit = venous minus arterial peak
 (`bolus_transit.json`): brain 11 / 11 / 15 s, kidney 5 / 5 / 10 s, leg
-21 / 24 / – s (uniform / knee / v ∝ d; with v ∝ d no first pass reaches the
+21 / 24 / – s (uniform / threshold / v ∝ d; with v ∝ d no first pass reaches the
 left femoral vein within 40 s).

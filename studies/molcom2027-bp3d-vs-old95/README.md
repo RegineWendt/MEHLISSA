@@ -12,7 +12,7 @@ repository; it refers to a tagged state of this repository.
 | `run_all.sh` | reproduces all simulation runs of the letter (raw logs, not in Git) |
 | `analysis/run_comparison.sh` | runs several configs x seeds in parallel, writes `manifest.txt` |
 | `analysis/` | figure and analysis scripts used only for this study |
-| `PROTOCOL_icrp89.md` | fixed parameter protocol (ICRP 89), accepted 17.12.2026 (German) |
+| `PROTOCOL_icrp89.md` | fixed parameter protocol (ICRP 89), accepted 17.12.2026; ICRP tissues without own vessels in section 2.4 |
 | `results/final/` | **final numbers and figures of the letter**, see its `README.md` |
 | `results/main_runs/` | 2x2 runs (model x parameters), 10 seeds x 1000 particles x 1800 s, flow-log summaries |
 | `CHANGES_rebuild_acoa.md` | model rebuild of 22.12.2026 (two more vessels), old vs. new numbers |
@@ -50,7 +50,9 @@ of its size. It is kept locally and must be archived together with the
 release (planned: Zenodo, DOI cited in the letter). Each run can be repeated
 from config + seed (`manifest.txt` in each result folder names the commit).
 
-Intermediate development results (s8-s15) are in the Git history at commit 53699a9.
+Intermediate development results are in the Git history at commit 53699a9
+(`mehlissa2.0/results/`): early comparisons (`s8*`), calibration (`s9_calibration`,
+`s10_icrp_times`), protocol run (`s11_protocol`), circulation times per region (`s15*`).
 
 ## License
 
