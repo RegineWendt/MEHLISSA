@@ -1,5 +1,5 @@
 {
- "_comment": "Strategic injection sites for the MEHLISSA GUI. old95: vessel ID in the 95-vessel model (names in data/95_names.csv). bp3d: names that a BodyParts3D mesh must carry (bp3d_import/model/bp3d_file_names.csv); 'side' requires a name starting with 'left'/'right'. The GUI injects into the most upstream segment of the matching meshes (in flow direction), so a venous site is the peripheral end of the vein.",
+ "_comment": "Strategic injection sites for the MEHLISSA GUI. old95: vessel ID in the 95-vessel model (names in models/old95/95_names.csv). bp3d: names that a BodyParts3D mesh must carry (models/bp3d/bp3d_file_names.csv); 'side' requires a name starting with 'left'/'right'. The GUI injects into the most upstream segment of the matching meshes (in flow direction), so a venous site is the peripheral end of the vein.",
  "sites": [
   {"key": "aorta", "label": "Aorta ascendens (intra-arterial, behind the left heart)", "kind": 0,
    "old95": 1, "bp3d": {"names": ["ascending aorta"]}},

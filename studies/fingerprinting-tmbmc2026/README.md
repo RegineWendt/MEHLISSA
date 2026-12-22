@@ -12,7 +12,7 @@ BodyParts3D model.
 
 ## Scenario
 1000 nanolocators and 1000 or 10 000 nanocollectors (no plain particles),
-injected into a left arm vein (old model vessel 64, BP3D 1369 = peripheral
+injected into a left arm vein (old model vessel 64, BP3D 1370 = peripheral
 end of the left cephalic vein); 9 fingerprint tissues with the formation
 times of Table V; readout at the left wrist (old model vessel 33
 'Left hand', BP3D: 17 capillary beds of the left hand); 5 h (1000 NC) or

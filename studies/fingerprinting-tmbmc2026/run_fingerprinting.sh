@@ -16,7 +16,7 @@ run() {  # variant collectors seed
     PUB="--transitionsFile $M/old95/95_transitions_published.csv"
     OLD="--config ../configs/transport_old95.cfg --injectionVessel 64 --fingerprintReadout 33"
     TIS="--fingerprintFile $M/old95/95_fingerprints_tissues.csv"
-    BP="--config ../configs/transport_bp3d_icrp_vk.cfg --injectionVessel 1369 --fingerprintReadout $(cat "$SIM/../models/bp3d/bp3d_readout_wrist_left.txt")"
+    BP="--config ../configs/transport_bp3d_icrp_vk.cfg --injectionVessel 1370 --fingerprintReadout $(cat "$SIM/../models/bp3d/bp3d_readout_wrist_left.txt")"
     L="--legacyFingerprintCheck 1"
     case $V in
       P)   X="$OLD $PUB --legacyStreams 1 --legacySkip 0 $L";;   # ns-3 behaviour (paper)

@@ -92,7 +92,7 @@ int main(int argc, char *argv[]) {
                 "particleMode", po::value<int>(&particleMode)->default_value(0),
                 "particleMode")(
                 "injectionVessel",
-                po::value<int>(&injectionVessel)->default_value(2426),
+                po::value<int>(&injectionVessel)->default_value(2428),
                 "injectionVessel (default: BP3D aorta ascendens)")(
                 "isDeterministic",
                 po::value<bool>(&isDeterministic)->default_value(true),
@@ -136,7 +136,7 @@ int main(int argc, char *argv[]) {
                     ->default_value("none"),
                 "fingerprintFile")(
                 "heartVessels",
-                po::value<string>(&heartVessels)->default_value("4072,4073,4074,4075,4076,4077,4078,4079,4080"),
+                po::value<string>(&heartVessels)->default_value("4076,4077,4078,4079,4080,4081,4082,4083,4084"),
                 "comma-separated IDs of heart vessels")(
                 "heartTransitTime",
                 po::value<double>(&heartTransitTime)->default_value(1.005),
@@ -157,9 +157,9 @@ int main(int argc, char *argv[]) {
                 po::value<string>(&flowLogEvents)->default_value(""),
                 "comma-separated vessel IDs: every entry into them is "
                 "written to <prefix>_events.csv (needs flowLog)")(
-                "leftHeart", po::value<int>(&leftHeart)->default_value(4080),
+                "leftHeart", po::value<int>(&leftHeart)->default_value(4084),
                 "left heart pump vessel (end of the pulmonary circuit)")(
-                "rightHeart", po::value<int>(&rightHeart)->default_value(4075),
+                "rightHeart", po::value<int>(&rightHeart)->default_value(4079),
                 "right heart pump vessel (end of the systemic circuit)")(
                 "legacyFingerprintCheck",
                 po::value<bool>(&legacyFingerprintCheck)->default_value(false),
