@@ -39,9 +39,13 @@ head 15.8, kidneys 21.2, abdominal 36.8, arms 10.5, pelvis/legs 14.0, trunk
 
 Equal particle density (BP3D 9100 particles = 116.8 m / 12.8 m x 1000):
 coverage 95.6 % (vessels 95.3 %), mean circulation 48.5 s (`p9100/`).
-Runtime: measured on 18.12.2026 (4 runs in parallel); the container of
-22.12. is about twice as slow for both models (old 2.2 s, BP3D 40 s per
-run), the ratio is unchanged.
+Runtime: measured on 18.12.2026 (4 runs in parallel, cloud container).
+Absolute times and the BP3D/old ratio depend on the machine and its load:
+on 22.12. (Intel Xeon 2.8 GHz, 4 cores, 4 runs in parallel, alternating,
+3 rounds) BP3D took 35.6-39.9 s before and 36.5-40.6 s after the rebuild
+(no measurable difference), the old model 1.6-1.8 s (ratio 14 on 18.12.,
+18-23 on 22.12.; the short old runs are dominated by start-up and load).
+State runtimes only with the machine.
 
 ## Coverage per body region (`region_coverage.png`)
 Every region reached in 1-3 s in both models (lung 8 s BP3D / 17 s old).
