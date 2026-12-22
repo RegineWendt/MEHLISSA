@@ -1,413 +1,407 @@
 # make_flow_groups.py: first systemic capillary bed -> ICRP 89 flow group
 id,group
-4707,brain R
-4708,brain R
-4709,brain L
-4710,brain R
-4711,brain L
-4712,brain R
 4713,brain R
-4714,brain R
-4715,brain L
+4714,brain L
+4715,brain R
 4716,brain L
-4717,brain L
+4717,brain R
 4718,brain R
 4719,brain R
 4720,brain L
 4721,brain L
-4722,brain R
+4722,brain L
 4723,brain R
 4724,brain R
-4725,brain R
-4726,brain R
+4725,brain L
+4726,brain L
 4727,brain R
-4728,brain L
-4729,brain L
-4730,brain L
-4731,brain L
-4732,brain L
-4733,brain R
-4734,brain R
-4735,brain R
+4728,brain R
+4729,brain R
+4730,brain R
+4731,brain R
+4732,brain R
+4733,brain L
+4734,brain L
+4735,brain L
 4736,brain L
-4737,brain R
-4738,brain L
+4737,brain L
+4738,brain R
 4739,brain R
-4740,brain L
-4741,brain R
-4742,brain L
-4743,brain R
-4744,brain L
-4745,brain R
-4746,brain L
-4747,brain R
-4748,brain L
-4749,brain R
-4750,brain L
-4751,brain R
+4740,brain R
+4741,brain L
+4742,brain R
+4743,brain L
+4744,brain R
+4745,brain L
+4746,brain R
+4747,brain L
+4748,brain R
+4749,brain L
+4750,brain R
+4751,brain L
 4752,brain R
-4753,brain R
+4753,brain L
 4754,brain R
 4755,brain L
-4756,brain L
+4756,brain R
 4757,brain R
-4758,head rest R
+4758,brain R
 4759,brain R
 4760,brain L
-4761,brain R
-4762,brain L
-4763,brain R
+4761,brain L
+4762,brain R
+4763,head rest R
 4764,brain R
-4765,brain R
+4765,brain L
 4766,brain R
 4767,brain L
-4768,brain L
+4768,brain R
 4769,brain R
 4770,brain R
-4771,brain L
+4771,brain R
 4772,brain L
-4773,brain R
-4774,brain L
+4773,brain L
+4774,brain R
 4775,brain R
-4776,brain R
-4777,brain R
+4776,brain L
+4777,brain L
 4778,brain R
 4779,brain L
 4780,brain R
 4781,brain R
 4782,brain R
-4783,brain L
-4784,brain R
+4783,brain R
+4784,brain L
 4785,brain R
-4786,brain L
-4787,brain L
-4788,head rest R
-4789,head rest R
+4786,brain R
+4787,brain R
+4788,brain L
+4789,brain R
 4790,brain R
 4791,brain L
-4792,brain R
-4793,brain R
-4794,brain R
+4792,brain L
+4793,head rest R
+4794,head rest R
 4795,brain R
 4796,brain L
 4797,brain R
 4798,brain R
 4799,brain R
 4800,brain R
-4801,brain R
-4802,brain L
-4803,brain L
+4801,brain L
+4802,brain R
+4803,brain R
 4804,brain R
-4805,brain L
-4806,brain L
-4807,brain R
+4805,brain R
+4806,brain R
+4807,brain L
 4808,brain L
 4809,brain R
 4810,brain L
-4811,brain R
-4812,brain L
-4813,brain R
-4814,brain L
-4815,head rest R
-4816,head rest R
-4817,head rest R
-4818,head rest L
-4819,brain R
-4820,brain L
-4821,brain R
-4822,brain R
-4823,brain L
-4824,brain L
-4825,brain R
+4811,brain L
+4812,brain R
+4813,brain L
+4814,brain R
+4815,brain L
+4816,brain R
+4817,brain L
+4818,brain R
+4819,brain L
+4820,head rest R
+4821,head rest R
+4822,head rest R
+4823,head rest L
+4824,brain R
+4825,brain L
 4826,brain R
 4827,brain R
 4828,brain L
-4829,brain R
+4829,brain L
 4830,brain R
 4831,brain R
-4832,brain L
+4832,brain R
 4833,brain L
-4834,brain L
-4836,liver arterial
-4852,liver arterial
-4853,liver arterial
-4854,liver arterial
-4855,liver arterial
-4856,liver arterial
+4834,brain R
+4835,brain R
+4836,brain R
+4837,brain L
+4838,brain L
+4839,brain L
+4841,liver arterial
 4857,liver arterial
-4858,thorax wall R
-4859,thorax wall R
-4860,thorax wall R
-4861,stomach/oesophagus
-4862,abdominal wall R
-4863,abdominal wall R
+4858,liver arterial
+4859,liver arterial
+4860,liver arterial
+4861,liver arterial
+4862,liver arterial
+4863,thorax wall R
 4864,thorax wall R
 4865,thorax wall R
-4866,thorax wall R
+4866,stomach/oesophagus
 4867,abdominal wall R
 4868,abdominal wall R
-4869,abdominal wall R
-4870,thorax wall L
-4871,thorax wall L
-4872,thorax wall L
-4873,thorax wall L
-4874,abdominal wall L
-4875,abdominal wall L
-4876,thorax wall R
-4877,stomach/oesophagus
+4869,thorax wall R
+4870,thorax wall R
+4871,thorax wall R
+4872,abdominal wall R
+4873,abdominal wall R
+4874,abdominal wall R
+4875,thorax wall L
+4876,thorax wall L
+4877,thorax wall L
 4878,thorax wall L
-4879,thorax wall L
-4880,thorax wall L
-4881,thorax wall L
-4882,thorax wall L
+4879,abdominal wall L
+4880,abdominal wall L
+4881,thorax wall R
+4882,stomach/oesophagus
 4883,thorax wall L
 4884,thorax wall L
-4885,abdominal wall L
-4886,abdominal wall L
-4887,thorax wall R
-4888,thorax wall R
-4889,abdominal wall R
-4890,abdominal wall R
-4891,thorax wall R
-4892,abdominal wall R
-4893,abdominal wall R
-4894,thorax wall R
-4895,thorax wall R
+4885,thorax wall L
+4886,thorax wall L
+4887,thorax wall L
+4888,thorax wall L
+4889,thorax wall L
+4890,abdominal wall L
+4891,abdominal wall L
+4892,thorax wall R
+4893,thorax wall R
+4894,abdominal wall R
+4895,abdominal wall R
 4896,thorax wall R
-4897,thorax wall R
-4898,thorax wall R
-4899,abdominal wall R
-4900,abdominal wall R
-4901,small intestine
-4902,large intestine
-4903,large intestine
-4904,large intestine
-4905,large intestine
-4906,kidney R
-4907,kidney R
-4908,kidney R
-4909,kidney R
-4910,kidney L
-4911,kidney L
-4912,kidney L
-4913,kidney L
-4914,pelvis R
-4915,pelvis R
-4916,foot R
-4917,foot R
-4918,foot L
-4919,foot L
-4920,thigh/knee L
-4921,thigh/knee L
-4922,foot L
-4923,thigh/knee L
+4897,abdominal wall R
+4898,abdominal wall R
+4899,thorax wall R
+4900,thorax wall R
+4901,thorax wall R
+4902,thorax wall R
+4903,thorax wall R
+4904,abdominal wall R
+4905,abdominal wall R
+4906,small intestine
+4907,large intestine
+4908,large intestine
+4909,large intestine
+4910,large intestine
+4911,kidney R
+4912,kidney R
+4913,kidney R
+4914,kidney R
+4915,kidney L
+4916,kidney L
+4917,kidney L
+4918,kidney L
+4919,pelvis R
+4920,pelvis R
+4921,foot R
+4922,foot R
+4923,foot L
 4924,foot L
-4925,foot L
+4925,thigh/knee L
 4926,thigh/knee L
-4927,thigh/knee L
-4928,pelvis L
+4927,foot L
+4928,thigh/knee L
 4929,foot L
-4930,thigh/knee L
+4930,foot L
 4931,thigh/knee L
 4932,thigh/knee L
-4933,thigh/knee L
-4934,thigh/knee L
+4933,pelvis L
+4934,foot L
 4935,thigh/knee L
-4936,foot L
-4937,pelvis L
-4938,pelvis L
+4936,thigh/knee L
+4937,thigh/knee L
+4938,thigh/knee L
 4939,thigh/knee L
 4940,thigh/knee L
-4941,thigh/knee L
-4942,foot L
-4943,foot L
-4944,foot L
-4945,lower leg L
+4941,foot L
+4942,pelvis L
+4943,pelvis L
+4944,thigh/knee L
+4945,thigh/knee L
 4946,thigh/knee L
 4947,foot L
 4948,foot L
 4949,foot L
-4950,foot L
-4951,foot L
+4950,lower leg L
+4951,thigh/knee L
 4952,foot L
 4953,foot L
 4954,foot L
 4955,foot L
 4956,foot L
-4957,abdominal wall L
-4958,abdominal wall L
-4959,thigh/knee L
-4960,thigh/knee R
-4961,thigh/knee R
-4962,thigh/knee R
-4963,foot R
-4964,thigh/knee R
-4965,pelvis R
+4957,foot L
+4958,foot L
+4959,foot L
+4960,foot L
+4961,foot L
+4962,abdominal wall L
+4963,abdominal wall L
+4964,thigh/knee L
+4965,thigh/knee R
 4966,thigh/knee R
-4967,foot R
+4967,thigh/knee R
 4968,foot R
-4969,foot R
-4970,foot R
-4971,foot R
-4972,thigh/knee R
-4973,lower leg R
-4974,thigh/knee R
-4975,thigh/knee R
-4976,thigh/knee R
+4969,thigh/knee R
+4970,pelvis R
+4971,thigh/knee R
+4972,foot R
+4973,foot R
+4974,foot R
+4975,foot R
+4976,foot R
 4977,thigh/knee R
-4978,pelvis R
-4979,foot R
+4978,lower leg R
+4979,thigh/knee R
 4980,thigh/knee R
 4981,thigh/knee R
 4982,thigh/knee R
-4983,thigh/knee R
-4984,thigh/knee R
+4983,pelvis R
+4984,foot R
 4985,thigh/knee R
 4986,thigh/knee R
-4987,foot R
-4988,foot R
-4989,foot R
-4990,foot R
-4991,foot R
+4987,thigh/knee R
+4988,thigh/knee R
+4989,thigh/knee R
+4990,thigh/knee R
+4991,thigh/knee R
 4992,foot R
 4993,foot R
-4994,abdominal wall R
-4995,abdominal wall R
+4994,foot R
+4995,foot R
 4996,foot R
-4997,thigh/knee R
-4998,foot L
-4999,foot L
-5000,foot L
-5001,foot L
-5002,foot L
+4997,foot R
+4998,foot R
+4999,abdominal wall R
+5000,abdominal wall R
+5001,foot R
+5002,thigh/knee R
 5003,foot L
 5004,foot L
 5005,foot L
 5006,foot L
 5007,foot L
 5008,foot L
-5009,pelvis L
-5010,pelvis L
-5011,pelvis L
-5012,thigh/knee L
-5013,pelvis L
-5014,thigh/knee L
+5009,foot L
+5010,foot L
+5011,foot L
+5012,foot L
+5013,foot L
+5014,pelvis L
 5015,pelvis L
-5016,pelvis R
-5017,thigh/knee R
-5018,pelvis R
-5019,thigh/knee R
-5020,foot R
-5021,foot R
-5022,foot R
+5016,pelvis L
+5017,thigh/knee L
+5018,pelvis L
+5019,thigh/knee L
+5020,pelvis L
+5021,pelvis R
+5022,thigh/knee R
 5023,pelvis R
-5024,pelvis R
+5024,thigh/knee R
 5025,foot R
 5026,foot R
 5027,foot R
-5028,foot R
-5029,foot R
+5028,pelvis R
+5029,pelvis R
 5030,foot R
 5031,foot R
-5032,lower leg R
-5033,pelvis R
-5034,pelvis R
-5035,pelvis R
-5036,thyroid R
-5037,thyroid L
-5038,thorax wall L
-5039,upper arm L
-5040,thorax wall L
-5041,upper arm L
-5042,forearm L
+5032,foot R
+5033,foot R
+5034,foot R
+5035,foot R
+5036,foot R
+5037,lower leg R
+5038,pelvis R
+5039,pelvis R
+5040,pelvis R
+5041,thyroid R
+5042,thyroid L
 5043,thorax wall L
-5044,head rest L
-5045,hand L
-5046,forearm L
-5047,thorax wall L
-5048,forearm L
-5049,thorax wall L
-5050,thorax wall L
-5051,thorax wall L
-5052,abdominal wall L
-5053,upper arm L
-5054,hand L
-5055,hand L
-5056,hand L
-5057,hand L
-5058,hand L
-5059,thorax wall L
-5060,forearm L
-5061,thorax wall L
-5062,thorax wall L
-5063,thorax wall L
-5064,head rest L
-5065,head rest L
-5066,upper arm R
-5067,upper arm R
-5068,upper arm R
-5069,upper arm R
-5070,forearm R
-5071,thorax wall R
-5072,thorax wall R
+5044,upper arm L
+5045,thorax wall L
+5046,upper arm L
+5047,forearm L
+5048,thorax wall L
+5049,head rest L
+5050,hand L
+5051,forearm L
+5052,thorax wall L
+5053,forearm L
+5054,thorax wall L
+5055,thorax wall L
+5056,thorax wall L
+5057,abdominal wall L
+5058,upper arm L
+5059,hand L
+5060,hand L
+5061,hand L
+5062,hand L
+5063,hand L
+5064,thorax wall L
+5065,forearm L
+5066,thorax wall L
+5067,thorax wall L
+5068,thorax wall L
+5069,head rest L
+5070,head rest L
+5071,upper arm R
+5072,upper arm R
 5073,upper arm R
-5074,head rest R
-5075,hand R
-5076,forearm R
-5077,forearm R
+5074,upper arm R
+5075,forearm R
+5076,thorax wall R
+5077,thorax wall R
 5078,upper arm R
-5079,thorax wall R
-5080,thorax wall R
-5081,thorax wall R
-5082,abdominal wall R
-5083,forearm R
-5084,hand R
-5085,hand R
-5086,hand R
-5087,upper arm R
+5079,head rest R
+5080,hand R
+5081,forearm R
+5082,forearm R
+5083,upper arm R
+5084,thorax wall R
+5085,thorax wall R
+5086,thorax wall R
+5087,abdominal wall R
 5088,forearm R
-5089,forearm R
-5090,thorax wall R
-5091,thorax wall R
-5092,thorax wall R
-5093,head rest R
-5094,head rest R
-5095,hand L
-5096,hand L
-5097,hand L
-5098,hand L
-5099,hand L
+5089,hand R
+5090,hand R
+5091,hand R
+5092,upper arm R
+5093,forearm R
+5094,forearm R
+5095,thorax wall R
+5096,thorax wall R
+5097,thorax wall R
+5098,head rest R
+5099,head rest R
 5100,hand L
-5101,thorax wall L
+5101,hand L
 5102,hand L
 5103,hand L
 5104,hand L
 5105,hand L
-5106,hand L
-5107,hand R
-5108,hand R
-5109,hand R
-5110,hand R
-5111,hand R
+5106,thorax wall L
+5107,hand L
+5108,hand L
+5109,hand L
+5110,hand L
+5111,hand L
 5112,hand R
 5113,hand R
-5114,thorax wall R
+5114,hand R
 5115,hand R
 5116,hand R
 5117,hand R
 5118,hand R
-5119,hand R
+5119,thorax wall R
 5120,hand R
 5121,hand R
 5122,hand R
-5152,spleen
-5153,spleen
-5154,spleen
-5155,coronary
-5156,coronary
-5157,coronary
-5158,coronary
-5159,coronary
+5123,hand R
+5124,hand R
+5125,hand R
+5126,hand R
+5127,hand R
+5157,spleen
+5158,spleen
+5159,spleen
 5160,coronary
 5161,coronary
 5162,coronary
@@ -448,58 +442,57 @@ id,group
 5197,coronary
 5198,coronary
 5199,coronary
-5333,liver arterial
-5334,liver arterial
-5335,liver arterial
-5336,liver arterial
-5337,liver arterial
+5200,coronary
+5201,coronary
+5202,coronary
+5203,coronary
+5204,coronary
+5205,coronary
+5340,liver arterial
+5341,liver arterial
 5342,liver arterial
 5343,liver arterial
 5344,liver arterial
-5345,liver arterial
+5349,liver arterial
+5350,liver arterial
 5351,liver arterial
 5352,liver arterial
-5353,liver arterial
-5355,liver arterial
-5356,liver arterial
-5357,liver arterial
 5358,liver arterial
-5371,pancreas
-5372,large intestine
-5373,large intestine
-5374,large intestine
-5375,thorax wall R
-5376,thorax wall L
-5377,pancreas
-5378,pelvis R
-5379,pancreas
-5380,thorax wall L
-5381,thorax wall R
+5359,liver arterial
+5360,liver arterial
+5362,liver arterial
+5363,liver arterial
+5364,liver arterial
+5365,liver arterial
+5378,pancreas
+5379,large intestine
+5380,large intestine
+5381,large intestine
 5382,thorax wall R
-5383,pancreas
-5384,abdominal wall L
-5385,abdominal wall L
-5386,thorax wall L
+5383,thorax wall L
+5384,pancreas
+5385,pelvis R
+5386,pancreas
 5387,thorax wall L
-5388,thorax wall L
-5389,abdominal wall L
-5390,kidney L
-5391,kidney L
-5392,kidney L
-5393,kidney L
-5394,kidney L
-5395,kidney L
-5396,kidney L
+5388,thorax wall R
+5389,thorax wall R
+5390,pancreas
+5391,abdominal wall L
+5392,abdominal wall L
+5393,thorax wall L
+5394,thorax wall L
+5395,thorax wall L
+5396,abdominal wall L
 5397,kidney L
-5398,pelvis L
-5399,pelvis L
+5398,kidney L
+5399,kidney L
 5400,kidney L
 5401,kidney L
 5402,kidney L
 5403,kidney L
 5404,kidney L
-5405,kidney L
-5406,kidney L
+5405,pelvis L
+5406,pelvis L
 5407,kidney L
 5408,kidney L
 5409,kidney L
@@ -507,138 +500,138 @@ id,group
 5411,kidney L
 5412,kidney L
 5413,kidney L
-5414,pelvis L
-5415,pelvis R
-5416,pelvis R
-5417,pelvis R
-5418,pelvis R
-5419,stomach/oesophagus
-5420,stomach/oesophagus
-5421,stomach/oesophagus
-5422,large intestine
-5423,pelvis L
-5424,abdominal wall L
-5425,pelvis L
-5426,thorax wall R
-5427,abdominal wall L
-5428,abdominal wall L
-5429,thorax wall L
-5430,abdominal wall L
+5414,kidney L
+5415,kidney L
+5416,kidney L
+5417,kidney L
+5418,kidney L
+5419,kidney L
+5420,kidney L
+5421,pelvis L
+5422,pelvis R
+5423,pelvis R
+5424,pelvis R
+5425,pelvis R
+5426,stomach/oesophagus
+5427,stomach/oesophagus
+5428,stomach/oesophagus
+5429,large intestine
+5430,pelvis L
 5431,abdominal wall L
-5432,abdominal wall L
-5433,pelvis R
-5434,pelvis L
-5435,pelvis L
-5436,abdominal wall L
+5432,pelvis L
+5433,thorax wall R
+5434,abdominal wall L
+5435,abdominal wall L
+5436,thorax wall L
 5437,abdominal wall L
-5438,pelvis L
-5439,gonads/bladder
-5440,gonads/bladder
-5441,large intestine
+5438,abdominal wall L
+5439,abdominal wall L
+5440,pelvis R
+5441,pelvis L
 5442,pelvis L
-5443,abdominal wall R
-5444,large intestine
-5445,large intestine
-5446,small intestine
-5447,large intestine
-5448,spleen
-5449,spleen
-5450,spleen
-5451,pancreas
-5452,pancreas
-5453,kidney R
-5454,kidney R
-5455,kidney R
-5456,kidney R
-5457,kidney R
-5458,kidney R
-5459,kidney R
-5460,pelvis R
-5461,large intestine
+5443,abdominal wall L
+5444,abdominal wall L
+5445,pelvis L
+5446,gonads/bladder
+5447,gonads/bladder
+5448,large intestine
+5449,pelvis L
+5450,abdominal wall R
+5451,large intestine
+5452,large intestine
+5453,small intestine
+5454,large intestine
+5455,spleen
+5456,spleen
+5457,spleen
+5458,pancreas
+5459,pancreas
+5460,kidney R
+5461,kidney R
 5462,kidney R
 5463,kidney R
 5464,kidney R
 5465,kidney R
 5466,kidney R
-5467,kidney R
-5468,kidney R
+5467,pelvis R
+5468,large intestine
 5469,kidney R
 5470,kidney R
 5471,kidney R
 5472,kidney R
 5473,kidney R
 5474,kidney R
-5475,thorax wall R
-5476,large intestine
-5477,large intestine
-5478,pelvis R
-5479,pelvis R
-5480,pelvis R
-5481,pelvis R
-5482,large intestine
-5483,abdominal wall R
-5484,abdominal wall R
-5485,abdominal wall R
+5475,kidney R
+5476,kidney R
+5477,kidney R
+5478,kidney R
+5479,kidney R
+5480,kidney R
+5481,kidney R
+5482,thorax wall R
+5483,large intestine
+5484,large intestine
+5485,pelvis R
 5486,pelvis R
 5487,pelvis R
-5488,abdominal wall R
-5489,abdominal wall R
-5490,gonads/bladder
-5491,gonads/bladder
-5492,thorax wall R
-5493,thorax wall R
-5494,thorax wall R
+5488,pelvis R
+5489,large intestine
+5490,abdominal wall R
+5491,abdominal wall R
+5492,abdominal wall R
+5493,pelvis R
+5494,pelvis R
 5495,abdominal wall R
 5496,abdominal wall R
-5497,abdominal wall R
-5498,abdominal wall L
-5499,abdominal wall L
-5500,abdominal wall L
-5501,abdominal wall L
-5502,abdominal wall L
-5503,abdominal wall L
-5504,abdominal wall L
+5497,gonads/bladder
+5498,gonads/bladder
+5499,thorax wall R
+5500,thorax wall R
+5501,thorax wall R
+5502,abdominal wall R
+5503,abdominal wall R
+5504,abdominal wall R
 5505,abdominal wall L
-5506,abdominal wall R
-5507,abdominal wall R
-5508,abdominal wall R
-5509,abdominal wall R
-5510,abdominal wall R
-5511,large intestine
-5512,large intestine
-5513,large intestine
-5514,large intestine
-5515,large intestine
-5516,spleen
-5517,spleen
-5518,spleen
-5519,spleen
-5520,spleen
-5521,spleen
-5522,pancreas
-5523,small intestine
-5524,thorax wall R
-5525,thorax wall R
-5526,thorax wall R
-5527,thorax wall R
-5528,abdominal wall R
-5529,thorax wall R
-5530,abdominal wall R
-5531,abdominal wall R
-5532,large intestine
-5533,large intestine
-5534,brain R
-5535,brain R
-5536,brain R
-5537,brain L
-5538,brain L
-5539,brain R
-5540,brain R
+5506,abdominal wall L
+5507,abdominal wall L
+5508,abdominal wall L
+5509,abdominal wall L
+5510,abdominal wall L
+5511,abdominal wall L
+5512,abdominal wall L
+5513,abdominal wall R
+5514,abdominal wall R
+5515,abdominal wall R
+5516,abdominal wall R
+5517,abdominal wall R
+5518,large intestine
+5519,large intestine
+5520,large intestine
+5521,large intestine
+5522,large intestine
+5523,spleen
+5524,spleen
+5525,spleen
+5526,spleen
+5527,spleen
+5528,spleen
+5529,pancreas
+5530,small intestine
+5531,thorax wall R
+5532,thorax wall R
+5533,thorax wall R
+5534,thorax wall R
+5535,abdominal wall R
+5536,thorax wall R
+5537,abdominal wall R
+5538,abdominal wall R
+5539,large intestine
+5540,large intestine
 5541,brain R
 5542,brain R
 5543,brain R
-5544,brain R
-5545,brain R
+5544,brain L
+5545,brain L
 5546,brain R
 5547,brain R
 5548,brain R
@@ -646,59 +639,66 @@ id,group
 5550,brain R
 5551,brain R
 5552,brain R
-5553,head rest R
-5554,head rest L
+5553,brain R
+5554,brain R
 5555,brain R
-5556,brain L
+5556,brain R
 5557,brain R
-5558,brain L
+5558,brain R
 5559,brain R
 5560,head rest R
-5561,brain R
+5561,head rest L
 5562,brain R
-5563,brain R
-5564,brain L
-5565,head rest R
-5566,head rest L
-5567,brain R
-5568,brain L
-5569,head rest R
-5570,head rest R
-5571,brain R
-5572,brain L
-5573,brain R
-5574,head rest R
-5575,brain R
-5576,head rest L
-5577,brain L
-5578,brain L
+5563,brain L
+5564,brain R
+5565,brain L
+5566,brain R
+5567,head rest R
+5568,brain R
+5569,brain R
+5570,brain R
+5571,brain L
+5572,head rest R
+5573,head rest L
+5574,brain R
+5575,brain L
+5576,head rest R
+5577,head rest R
+5578,brain R
 5579,brain L
-5580,brain L
-5581,brain R
-5582,brain L
-5583,brain R
-5584,brain R
+5580,brain R
+5581,head rest R
+5582,brain R
+5583,head rest L
+5584,brain L
 5585,brain L
 5586,brain L
-5587,brain R
+5587,brain L
 5588,brain R
 5589,brain L
 5590,brain R
 5591,brain R
-5592,brain R
+5592,brain L
 5593,brain L
-5594,brain L
+5594,brain R
 5595,brain R
 5596,brain L
 5597,brain R
 5598,brain R
-5600,thorax wall L
-5601,thigh/knee L
-5603,foot L
-5604,foot R
-5612,coronary
-5614,kidney R
-5615,abdominal wall R
-5620,stomach/oesophagus
-5624,stomach/oesophagus
-5628,abdominal wall L
+5599,brain R
+5600,brain L
+5601,brain L
+5602,brain R
+5603,brain L
+5604,brain R
+5605,brain R
+5607,thorax wall L
+5608,thigh/knee L
+5610,foot L
+5611,foot R
+5618,coronary
+5620,kidney R
+5621,abdominal wall R
+5626,stomach/oesophagus
+5630,stomach/oesophagus
+5634,abdominal wall L

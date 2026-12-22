@@ -255,6 +255,8 @@ def bp3d(a):
     g = Graph(vessels, a.transitions)
     meta = {int(r["ID"]): r for r in csv.DictReader(open(meta_csv))}
     heart = {v for v, m in meta.items() if m["origin"] == "heart"}
+    if a.left is None:
+        a.left, = (v for v in heart if meta[v]["label"].startswith("left heart"))
     circ = lambda v: meta[v]["circuit"]
     explicit = {v for v in g.kinds if g.kinds[v] != 2 and v not in heart}
     s_art = {v for v in explicit if g.kinds[v] == 0 and circ(v) == "systemic"}
@@ -355,7 +357,9 @@ def main(argv=None):
     ap.add_argument("transitions")
     ap.add_argument("-o", "--output", required=True)
     ap.add_argument("--report")
-    ap.add_argument("--left", type=int, default=4080)
+    ap.add_argument("--left", type=int, default=None,
+                    help="vessel ID of the left heart pump (default: from "
+                         "the meta label 'left heart')")
     ap.add_argument("--gamma", type=float, default=3.0)
     ap.add_argument("--alpha", type=float, default=1.0)
     ap.add_argument("--d-c", type=float, default=0.001)
