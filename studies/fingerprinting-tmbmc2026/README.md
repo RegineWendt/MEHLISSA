@@ -47,6 +47,11 @@ python3 studies/fingerprinting-tmbmc2026/analysis/fingerprint_summary.py \
 200 runs, about 1.5 h on 4 cores. The event logs are not kept in Git.
 
 ## Results (`results/`)
+
+The BP3D variants (B, BC) in `results/` were computed on the first BP3D
+model (5630 segments, before the rebuild of 22.12.2026; injection vessel
+1369 there). The tissue files and the wrist readout are regenerated for the
+current model; rerun B and BC to update them (old-model variants unchanged).
 `fingerprint_runs.csv` (one row per run), `fingerprint_medians.csv`,
 `fig_old95_bugfixes.png`, `fig_old95_vs_bp3d.png`.
 Note: variants P, S, P9, PSt, N were run with the binary before the
