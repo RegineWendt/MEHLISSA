@@ -1,16 +1,16 @@
 {
  "uniform v": {
-  "brain (R ICA -> R IJV)": 11,
-  "kidney (R renal a. -> v.)": 7,
-  "leg (L femoral a. -> v.)": 53
- },
- "v(d) with knee": {
   "brain (R ICA -> R IJV)": 12,
   "kidney (R renal a. -> v.)": 7,
-  "leg (L femoral a. -> v.)": 53
+  "leg (L femoral a. -> v.)": 51
+ },
+ "v(d) with threshold": {
+  "brain (R ICA -> R IJV)": 13,
+  "kidney (R renal a. -> v.)": 7,
+  "leg (L femoral a. -> v.)": 51
  },
  "v \u221d d (Murray)": {
-  "brain (R ICA -> R IJV)": 14,
+  "brain (R ICA -> R IJV)": 15,
   "kidney (R renal a. -> v.)": 9,
   "leg (L femoral a. -> v.)": 53
  }

@@ -1,5 +1,5 @@
-date: 2026-12-18T11:33:38Z
-commit: 2f021190ff32391ab65561e8ceb25898764aaa1e
+date: 2026-12-22T12:51:17Z
+commit: 58355e90a7651887c24af2ef7c8dfa751b764cd0
 seeds: 1..10, particles: 1000, duration: 1800 s
 models: bp3d_icrp_vk_g27 bp3d_icrp_vk_a2 bp3d_icrp_vk_d2 bp3d_monahan_vk
 extra options: 

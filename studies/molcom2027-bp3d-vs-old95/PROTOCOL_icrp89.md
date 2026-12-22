@@ -29,7 +29,7 @@ Protokoll von Regine am 17.12. um 16:24 angenommen. Die Parameter sind seitdem e
 
 - **Altes Modell.** 95 Segmente (`data/95_vasculature.csv`) mit 25 Organsegmenten (Kind 2). Es ist unverändert. Mit `configs/transport_old95.cfg` reproduziert es den veröffentlichten Stand byte-gleich (Regressionstest `tests/regression`, ctest).
 - **BP3D-Modell.** `bp3d_import/model/vessels_closed.csv`, Modell-Commit 5ee8230.
-  - 5630 Segmente, 4449 Knoten, eine stark zusammenhängende Komponente.
+  - 5630 Segmente, 4449 Knoten, eine stark zusammenhängende Komponente (seit dem Neubau vom 22.12.2026: 5636 Segmente, 4453 Knoten, siehe CHANGES_rebuild_acoa.md).
   - 116,8 m Länge in der Simulation, einschließlich der Pseudolängen der Kapillarübergänge und des Herzens.
   - 933 Kind-2-Segmente.
 

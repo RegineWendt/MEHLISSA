@@ -1,3 +1,7 @@
+Note: since 22.12.2026 the files here are from the rebuilt model (5636
+segments, see `../../CHANGES_rebuild_acoa.md`); the text below describes how
+the stream change of 18.12. was introduced (numbers of the earlier model).
+
 # S16: streams scaled to the vessel diameter, random stream after a capillary bed
 
 Decided by Regine 18.12.2026 (stream change only in Kind-2 segments kept,

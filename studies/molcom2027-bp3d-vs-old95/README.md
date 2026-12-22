@@ -15,9 +15,14 @@ repository; it refers to a tagged state of this repository.
 | `PROTOCOL_icrp89.md` | fixed parameter protocol (ICRP 89), accepted 17.12.2026 (German) |
 | `results/final/` | **final numbers and figures of the letter**, see its `README.md` |
 | `results/main_runs/` | 2x2 runs (model x parameters), 10 seeds x 1000 particles x 1800 s, flow-log summaries |
+| `CHANGES_rebuild_acoa.md` | model rebuild of 22.12.2026 (two more vessels), old vs. new numbers |
 | `results/sensitivity/velocity_law/` | velocity law: uniform vs. v ~ d vs. threshold (called "knee" in the stored files) |
 | `results/sensitivity/gap_fill_diameters/` | gap fills with literature diameters, region coverage, bolus arrival |
 | `results/sensitivity/side_transitions/` | side capillary beds with end-artery diameter |
+
+The sensitivity folders are development steps on the earlier model (5630
+segments, before the rebuild of 22.12.2026); `results/final/` and
+`results/main_runs/` are on the current model.
 
 The scenario configs are in `simulator/configs/` (they are generic and used by
 the GUI as well). Configs of this study: `transport_old95`,

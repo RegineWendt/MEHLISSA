@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Coverage of the old and the BP3D model on the same coarse grid.
 
-The old model has 95 straight segments, the BP3D model 5630. "Share of the
+The old model has 95 straight segments, the BP3D model 5636. "Share of the
 vessel length entered" therefore compares a coarse with a fine grid. This
 tool maps every vessel of both models to the same 13 body regions and
 reports per region and run:
@@ -46,7 +46,7 @@ REGIONS = ["head/neck", "arm R", "arm L", "trunk wall/heart", "lung",
 
 LABELS = {"old95": "old model, published parameters",
           "old95_icrp": "old model (95 segments), ICRP parameters",
-          "bp3d_icrp_vk": "BP3D model (5630 segments), ICRP parameters"}
+          "bp3d_icrp_vk": "BP3D model (5636 segments), ICRP parameters"}
 
 # ICRP 89 flow groups (make_flow_groups.py) -> coarse region
 COARSE = {

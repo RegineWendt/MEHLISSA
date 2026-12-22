@@ -9,7 +9,7 @@ model built from BodyParts3D.
 ![Old 95-segment body model and new BodyParts3D-based body model](docs/images/body_models_old_vs_bp3d.png)
 
 *(a) The published 95-segment model, (b) the new 3D whole-body model from
-BodyParts3D with closed circulation (5630 segments). Based on BodyParts3D,
+BodyParts3D with closed circulation (5636 segments). Based on BodyParts3D,
 (c) The Database Center for Life Science, CC BY 4.0.*
 
 ## Repository layout

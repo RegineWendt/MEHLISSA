@@ -113,7 +113,7 @@ doi: 10.1145/3818305.3830248
 
 | | old model (`models/old95/`) | BP3D model (`models/bp3d/`) |
 |---|---|---|
-| vessel IDs | `[1-95]` (incl. 25 Kind-2 segments: organs, capillary transitions, heart) | `[1-5630]` (incl. 924 capillary transitions and 9 heart segments) |
+| vessel IDs | `[1-95]` (incl. 25 Kind-2 segments: organs, capillary transitions, heart) | `[1-5636]` (incl. 924 capillary transitions and 9 heart segments) |
 | geometry | straight 2D segments, z = +2 (arteries) / -2 (veins) | 3D centre lines from BodyParts3D, origin at the heart, cm |
 | diameters | none (fixed stream grid 0.25 cm) | per vessel (`vessels_closed_diameters.csv`), stream grid 0.8 x diameter |
 | flow split | published transitions (`95_transitions.csv`) or ICRP 89 (`95_transitions_icrp89.csv`) | d^3 within ICRP 89 organ groups (`vessels_closed_transitions_icrp89_d3.csv`) or region shares of the old model (`..._hybrid_d3.csv`) |

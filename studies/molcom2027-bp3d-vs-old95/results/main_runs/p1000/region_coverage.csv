@@ -12,16 +12,16 @@ old95_icrp,pelvis,6,63.7,3.0,4.0,43.0,1.0
 old95_icrp,leg R,9,222.5,3.0,6.0,48.5,1.0
 old95_icrp,leg L,9,222.5,3.0,6.0,48.5,1.0
 old95_icrp,central,23,159.0,1.0,11.0,46.0,1.0
-bp3d_icrp_vk,head/neck,1138,1778.4,1.0,9.5,,0.8824
-bp3d_icrp_vk,arm R,243,687.0,1.0,52.5,,0.8726
-bp3d_icrp_vk,arm L,220,694.2,1.0,55.0,,0.9149
-bp3d_icrp_vk,trunk wall/heart,1139,2598.8,1.0,70.5,,0.8346
-bp3d_icrp_vk,lung,659,1060.0,8.0,18.0,215.5,0.9898
-bp3d_icrp_vk,liver,298,460.1,2.0,24.0,171.0,0.9995
-bp3d_icrp_vk,spleen,60,85.3,2.0,21.0,39.0,1.0
-bp3d_icrp_vk,GI tract,461,821.8,2.0,24.5,126.0,0.9936
-bp3d_icrp_vk,kidneys,288,438.9,2.0,7.0,121.5,1.0
-bp3d_icrp_vk,pelvis,297,769.0,2.5,43.5,454.0,0.9605
-bp3d_icrp_vk,leg R,377,1073.2,3.0,49.5,,0.857
-bp3d_icrp_vk,leg L,384,1086.7,3.0,50.5,,0.8551
-bp3d_icrp_vk,central,66,123.5,1.0,8.0,14.0,1.0
+bp3d_icrp_vk,head/neck,1135,1771.1,1.0,8.0,,0.8933
+bp3d_icrp_vk,arm R,243,687.0,1.0,64.0,,0.8846
+bp3d_icrp_vk,arm L,220,694.2,1.0,54.5,,0.9039
+bp3d_icrp_vk,trunk wall/heart,1142,2599.2,1.0,60.5,,0.8438
+bp3d_icrp_vk,lung,662,1060.8,8.0,18.0,200.5,0.9906
+bp3d_icrp_vk,liver,298,460.1,2.0,24.0,183.0,0.997
+bp3d_icrp_vk,spleen,60,85.3,2.0,21.0,25.0,1.0
+bp3d_icrp_vk,GI tract,461,821.8,2.0,24.0,139.0,0.9947
+bp3d_icrp_vk,kidneys,288,438.9,2.0,6.5,105.0,1.0
+bp3d_icrp_vk,pelvis,297,769.0,3.0,45.5,448.5,0.9565
+bp3d_icrp_vk,leg R,377,1073.2,3.0,49.0,,0.8569
+bp3d_icrp_vk,leg L,384,1086.7,3.0,50.0,,0.8546
+bp3d_icrp_vk,central,69,130.5,1.0,7.0,14.0,1.0
